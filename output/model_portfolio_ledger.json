@@ -4,9 +4,9 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 67.49588295094624,
+  "cash": 67.52030863039445,
   "realized_pnl": -0.06828706089267475,
-  "dividend_income": 0.12149396873131187,
+  "dividend_income": 0.14591964817952727,
   "cumulative_costs": 0.20931727997956195,
   "positions": [
     {
@@ -1233,10 +1233,24 @@
       "cash_per_share": 20000.0,
       "quantity_at_event": 2.9806869838677382e-06,
       "cash_amount": 0.05961373967735477
+    },
+    {
+      "event_id": "yfinance:091170.KS:cash_dividend:2026-11-27:53",
+      "event_type": "cash_dividend",
+      "key": "etf:KR:091170",
+      "effective_date": "2026-11-27",
+      "source": "yfinance",
+      "ticker": "091170.KS",
+      "native_cash_per_share": 53.0,
+      "native_currency": "KRW",
+      "fx_rate": 1.0,
+      "cash_per_share": 53.0,
+      "quantity_at_event": 0.00046086187638142285,
+      "cash_amount": 0.02442567944821541
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-11-28",
+    "last_checked_date": "2026-11-29",
     "last_applied_date": "2026-11-27"
   },
   "snapshots": [
@@ -2723,6 +2737,17 @@
       "return_pct": -4.78616761,
       "realized_pnl": -0.06828706,
       "dividend_income": 0.12149397,
+      "cumulative_costs": 0.20931728
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "closing",
+      "cash": 67.52030863,
+      "invested_value": 27.72487162,
+      "total_value": 95.24518025,
+      "return_pct": -4.75481975,
+      "realized_pnl": -0.06828706,
+      "dividend_income": 0.14591965,
       "cumulative_costs": 0.20931728
     }
   ],
