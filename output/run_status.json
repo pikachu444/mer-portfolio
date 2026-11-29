@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "github_run_id": "46195144337",
+  "github_run_id": "46316188667",
   "mode": "scheduled",
   "run_label": "scheduled",
-  "completed_at": "2026-11-29T07:09:24.190579",
+  "completed_at": "2026-11-30T07:10:09.982312",
   "state_bundle_committed": true,
-  "report_path": "report_20261129.md",
+  "report_path": "report_20261130.md",
   "chart_path": "chart_latest.png",
   "no_changes": true,
   "telegram_delivery_required": true,
   "telegram_delivery_deferred": true,
   "telegram_delivery_accepted": null,
-  "status_note": "새 글 92건 요약 실패/없음으로 투자 분석 보류: 증안펀드 20조 증액설, 증안펀드가 커지면 피해를 보는 곳은?, 한국은행 금리인상, 두 번 더 올릴까, 여기서 멈출까? 외 90건"
+  "status_note": "새 글 94건 요약 실패/없음으로 투자 분석 보류: 삼성 휴머노이드 공개 임박, 삼성은 어떤 그림을 그리고 있을…, 증안펀드 20조 증액설, 증안펀드가 커지면 피해를 보는 곳은? 외 92건"
 }
