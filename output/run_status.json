@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "github_run_id": "47160901445",
+  "github_run_id": "47438811686",
   "mode": "scheduled",
   "run_label": "scheduled",
-  "completed_at": "2026-12-04T02:19:17.865062",
+  "completed_at": "2026-12-05T07:32:01.583160",
   "state_bundle_committed": true,
-  "report_path": "report_20261204.md",
+  "report_path": "report_20261205.md",
   "chart_path": "chart_latest.png",
   "no_changes": true,
   "telegram_delivery_required": true,
   "telegram_delivery_deferred": true,
   "telegram_delivery_accepted": null,
-  "status_note": "새 글 103건 요약 실패/없음으로 투자 분석 보류: 워렌 버핏 수익률의 비밀 (feat 플로트 투자와 식사 거절…, 아파트 관리비는 얼마까지 올라갈까? (feat 아파트 이야기… 외 101건"
+  "status_note": "새 글 105건 요약 실패/없음으로 투자 분석 보류: 일본 엔화가 요즘 왜 이럴까?, 워렌 버핏 수익률의 비밀 (feat 플로트 투자와 식사 거절… 외 103건"
 }
