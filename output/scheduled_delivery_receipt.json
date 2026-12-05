@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "kst_date": "2026-12-05",
-  "report_path": "report_20261205.md",
-  "prepared_at": "2026-12-05T07:33:31.359181+09:00",
-  "prepared_by_run_id": "47438811686",
-  "delivery_status": "delivered",
-  "delivered_at": "2026-12-05T07:33:37.208034+09:00",
-  "delivered_by_run_id": "47438811686"
+  "kst_date": "2026-12-06",
+  "report_path": "report_20261206.md",
+  "prepared_at": "2026-12-06T07:20:59.284252+09:00",
+  "prepared_by_run_id": "47576166363",
+  "delivery_status": "prepared",
+  "delivered_at": null,
+  "delivered_by_run_id": null
 }
