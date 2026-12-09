@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "github_run_id": "47986344837",
+  "github_run_id": "48203672283",
   "mode": "scheduled",
   "run_label": "scheduled",
-  "completed_at": "2026-12-08T13:25:20.747203",
+  "completed_at": "2026-12-09T10:18:53.042586",
   "state_bundle_committed": true,
-  "report_path": "report_20261208.md",
+  "report_path": "report_20261209.md",
   "chart_path": "chart_latest.png",
   "no_changes": true,
   "telegram_delivery_required": true,
   "telegram_delivery_deferred": true,
   "telegram_delivery_accepted": null,
-  "status_note": "새 글 112건 요약 실패/없음으로 투자 분석 보류: 테슬라와 스페이스X의 합병에 어떤 문제가?, SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자) 외 110건"
+  "status_note": "새 글 114건 요약 실패/없음으로 투자 분석 보류: 미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?, 한국인이 약 사러 일본까지 가는 이유?(feat 마운자로 가… 외 112건"
 }
