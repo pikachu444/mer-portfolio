@@ -218,7 +218,7 @@ def _save_decision_rejection(
     portfolio itself stays unchanged by the caller's fail-closed path.
     """
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT_DIR / f"decision_rejected_{today:%Y%m%d_%H%M%S}.json"
+    path = OUTPUT_DIR / f"decision_rejected_{today:%Y%m%d_%H%M%S}_{stage}.json"
     payload = {
         "created_at": today.isoformat(timespec="seconds"),
         "stage": stage,

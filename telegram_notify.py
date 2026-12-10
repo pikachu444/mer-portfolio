@@ -651,6 +651,8 @@ def build_structured_summary(
         return "집계 전" if value is None else f"{float(value):.2f}%"
 
     lines = ["📌 *메르AI 투자 브리핑*", f"기준일: {today_str}"]
+    if output.get("status_note"):
+        lines.append(f"ℹ️ {output['status_note']}")
     if state.get("policy_correction_notice"):
         lines += [
             "",

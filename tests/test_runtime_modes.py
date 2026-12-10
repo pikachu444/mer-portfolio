@@ -458,7 +458,7 @@ class RuntimeModesTest(unittest.TestCase):
             )
             payload = json.loads(path.read_text(encoding="utf-8"))
 
-        self.assertEqual(path.name, "decision_rejected_20261210_115330.json")
+        self.assertEqual(path.name, "decision_rejected_20261210_115330_portfolio_safety.json")
         self.assertEqual(payload["stage"], "portfolio_safety")
         self.assertEqual(payload["attempts"], attempts)
         self.assertEqual(payload["decision"], {"portfolio_decisions": []})

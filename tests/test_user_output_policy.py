@@ -181,6 +181,13 @@ class RecentPostBriefTest(unittest.TestCase):
         self.assertNotIn("옛 요약", summary)
         self.assertIn("마지막 AI 판단 2026-10-09, 62일 전 기준", summary)
 
+    def test_telegram_shows_partial_isolation_note(self):
+        note = "일부 종목은 새 근거가 확인되지 않아 기존 판단을 유지합니다: 미국국채 10년물"
+
+        summary = build_structured_summary(_state([_item()]), "2026-12-10", _performance([]), status_note=note)
+
+        self.assertIn(f"ℹ️ {note}", summary)
+
     def test_telegram_lists_new_watchlist_ideas(self):
         state = _state([_item()])
         state["watchlist"] = [{"thesis_id": "t1", "name": "양자내성암호", "observation_reason": "PQC 전환 관찰"}]
