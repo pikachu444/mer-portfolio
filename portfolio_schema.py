@@ -1338,6 +1338,49 @@ def apply_portfolio_decisions(
     return parse_portfolio_state(updated)
 
 
+def isolate_incompatible_verified_links(
+    state: PortfolioStateV2,
+    analysis: AnalysisDecisionV2,
+) -> tuple[AnalysisDecisionV2, list[dict[str, Any]]]:
+    """Keep a verified holding unchanged instead of discarding the whole decision.
+
+    A decision that links unverified signals while maintaining or increasing a
+    verified long is removed from this run.  ``apply_portfolio_decisions`` never
+    removes unmentioned positions, so that holding keeps its previous weight,
+    evidence and decision date.  Every other decision is still validated and
+    applied, and the caller's later cash, coverage and ledger checks still
+    reject the whole run if anything else fails.
+    """
+    by_key = {_item_key(item): item for item in state.portfolio}
+    kept: list[dict[str, Any]] = []
+    isolated: list[dict[str, Any]] = []
+    for index, raw_decision in enumerate(analysis.portfolio_decisions):
+        decision = _with_decision_provenance_defaults(raw_decision)
+        current = by_key.get(_item_key(decision))
+        if current is not None:
+            try:
+                _reject_incompatible_linked_origin_update(
+                    current,
+                    decision,
+                    f"decisions[{index}]",
+                )
+            except PortfolioSchemaError as exc:
+                isolated.append({
+                    "name": decision.get("name", ""),
+                    "code": decision.get("code", ""),
+                    "reason": str(exc),
+                    "decision": deepcopy(raw_decision),
+                    "kept_weight": current.get("proposed_weight"),
+                })
+                continue
+        kept.append(raw_decision)
+    if not isolated:
+        return analysis, []
+    payload = analysis.to_dict()
+    payload["portfolio_decisions"] = kept
+    return parse_analysis_decision(payload), isolated
+
+
 def _preserve_position_origin(
     current: dict[str, Any],
     decision: dict[str, Any],

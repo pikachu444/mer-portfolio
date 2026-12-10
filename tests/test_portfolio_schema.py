@@ -12,6 +12,7 @@ from portfolio_schema import (
     apply_portfolio_decisions,
     append_signal_events,
     evidence_sha256,
+    isolate_incompatible_verified_links,
     load_portfolio_state_file,
     load_or_migrate_portfolio_state,
     migrate_legacy_state,
@@ -1042,6 +1043,72 @@ class PortfolioSchemaTest(unittest.TestCase):
         )
         with self.assertRaisesRegex(PortfolioSchemaError, "signals incompatible"):
             apply_portfolio_decisions(state, [discarded_link])
+
+    def test_isolates_only_the_incompatible_verified_hold(self):
+        bullish = signal_event()
+        bearish = signal_event(
+            evidence_text="Alcoa는 공급 정상화로 피해를 받을 수 있다.",
+            direction="bearish",
+            thesis_id="alcoa-bearish",
+        )
+        state = append_signal_events(
+            parse_portfolio_state(state_payload()),
+            [bullish, bearish],
+        )
+        payload = state.to_dict()
+        payload["portfolio"][0].update({
+            "provenance_status": "verified",
+            "origin_signal_type": "MER_DIRECT",
+            "origin_signal_ids": [bullish["signal_id"]],
+            "linked_signal_ids": [bullish["signal_id"]],
+            "thesis_id": bullish["thesis_id"],
+            "decision_date": "2026-05-28",
+        })
+        state = parse_portfolio_state(payload)
+        analysis = parse_analysis_decision({
+            "analysis_date": "2026-06-01",
+            "run_type": "rebalance",
+            "insights": [insight()],
+            "portfolio_decisions": [
+                decision(
+                    action="보유",
+                    previous_weight=8.0,
+                    proposed_weight=8.0,
+                    decision_date="2026-06-01",
+                    linked_signal_ids=[bearish["signal_id"]],
+                ),
+            ],
+            "watchlist": state_payload()["watchlist"],
+        })
+
+        kept, isolated = isolate_incompatible_verified_links(state, analysis)
+        updated = apply_analysis_decision(state, kept)
+
+        self.assertEqual([item["name"] for item in isolated], ["Alcoa"])
+        self.assertIn("unverified signal links", isolated[0]["reason"])
+        self.assertEqual(kept.portfolio_decisions, [])
+        self.assertEqual(updated.portfolio[0]["proposed_weight"], 8.0)
+        self.assertEqual(updated.portfolio[0]["decision_date"], "2026-05-28")
+        self.assertEqual(updated.portfolio[0]["origin_signal_ids"], [bullish["signal_id"]])
+        self.assertEqual(updated.last_rebalanced_date, "2026-06-01")
+        self.assertEqual(updated.insights[0]["id"], insight()["id"])
+
+    def test_isolation_keeps_compatible_decisions_untouched(self):
+        state = parse_portfolio_state(state_payload())
+        analysis = parse_analysis_decision({
+            "analysis_date": "2026-06-01",
+            "run_type": "rebalance",
+            "insights": [insight()],
+            "portfolio_decisions": [
+                decision(action="보유", previous_weight=8.0, proposed_weight=8.0),
+            ],
+            "watchlist": state_payload()["watchlist"],
+        })
+
+        kept, isolated = isolate_incompatible_verified_links(state, analysis)
+
+        self.assertIs(kept, analysis)
+        self.assertEqual(isolated, [])
 
     def test_repeated_existing_signal_does_not_block_verified_hold(self):
         event = signal_event()

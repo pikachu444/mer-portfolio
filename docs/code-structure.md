@@ -12,3 +12,6 @@
 `output/portfolio_state.json`은 현재 참고 포트폴리오 상태이고, `output/model_portfolio_ledger.json`은 과거 거래·NAV 이력을 보존한다. 광범위 지수 ETF 자동 편입 정책에서 제외된 기존 기록은 원장에 행정적 정책 제거 기록으로 남긴다.
 
 판단이 형식 검증이나 포트폴리오 안전 검증에서 거절되면 `output/decision_rejected_<시각>.json`에 거절 사유, 판단 모델의 원본 응답, 파싱된 판단을 남긴다. 진단 전용이라 다시 입력으로 읽지 않는다. git에는 커밋하지 않고(`.gitignore`) 운영 실행에서는 Actions artifact `mer-ai-decision-rejected-<run_id>`로 30일 보관한다.
+
+판단 반영 직전 `main.py`는 `isolate_incompatible_verified_links`로 검증된 보유 종목에 미검증 신호를 붙인 판단만 빼고
+(그 종목은 기존 상태 유지) 나머지를 `apply_analysis_decision`에 넘긴다. 격리 내역은 `decision_rejected_*.json`에 기록된다.

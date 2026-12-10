@@ -67,6 +67,7 @@ from portfolio_schema import (
     AnalysisDecisionV2,
     advance_watchlist_lifecycle,
     apply_analysis_decision,
+    isolate_incompatible_verified_links,
     load_portfolio_state_file,
     parse_analysis_decision,
     parse_portfolio_state,
@@ -1028,6 +1029,27 @@ def main() -> int:
                     os.environ.get("GEMINI_DECISION_MODEL", "gemini-3.5-flash"),
                 ),
             )
+            enriched_decision, isolated_decisions = isolate_incompatible_verified_links(
+                policy_state,
+                enriched_decision,
+            )
+            if isolated_decisions:
+                isolated_names = ", ".join(
+                    str(item.get("name") or item.get("code")) for item in isolated_decisions
+                )
+                print(f"  종목별 격리: 새 근거가 검증되지 않아 기존 판단 유지 - {isolated_names}")
+                _save_decision_rejection(
+                    "; ".join(item["reason"] for item in isolated_decisions),
+                    today,
+                    stage="isolated_decision",
+                    decision={"isolated": isolated_decisions},
+                )
+                isolation_note = (
+                    f"일부 종목은 새 근거가 확인되지 않아 기존 판단을 유지합니다: {isolated_names}"
+                )
+                deferred_note = (
+                    f"{deferred_note} / {isolation_note}" if deferred_note else isolation_note
+                )
             projected_state = apply_analysis_decision(
                 policy_state,
                 enriched_decision,
