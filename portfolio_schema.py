@@ -1400,6 +1400,8 @@ def _reject_incompatible_linked_origin_update(
     ):
         raise PortfolioSchemaError(
             f"{path} links signals incompatible with maintaining or increasing the verified long"
+            f" ({decision.get('name') or decision.get('code') or '?'}: unverified signal links "
+            f"{sorted(unresolved_ids)})"
         )
 
 
