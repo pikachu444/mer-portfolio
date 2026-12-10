@@ -22,7 +22,10 @@
   요약이 매 실행 보류되어 판단과 비중은 유지되고 성과만 갱신됐으며, Actions는 `success`로 끝났다.
 - 합의됨: 유료 크레딧 충전 대신 결제가 연결되지 않은 프로젝트의 무료 등급 API 키로 전환한다.
   무료 등급 입력은 Google 제품 개선에 사용될 수 있다.
-- 논의 필요: 판단 모델 `gemini-3.5-flash`의 무료 등급 사용 가능 여부. 시험 실행 결과로 결정한다.
+- 확인됨 (2026-12-10 full_verify): `gemini-3.5-flash`, `gemini-3.8-flash` 모두 무료 키로 응답한다. 판단 모델 기본값은
+  `gemini-3.5-flash`로 유지한다. 다만 두 모델 모두 이번 실행에서 판단이 채택되지 않았다. 3.8-flash는
+  `portfolio_schema.py`의 검증된 보유 종목 신호 연결 규칙으로 전체 거절, 3.5-flash는 형식 교정 재시도가 시간 초과됐다.
+- 논의 필요: 거절된 판단의 원본 응답을 남기는 진단 기록, 그리고 신호 연결 위반 시 전체 거절 규칙의 유지 여부.
 - 논의 필요: 402를 일시 장애(`GEMINI_RATE_LIMIT`)와 구분해 실패로 표시하는 방식과 Telegram 문구.
 - 합의됨 (2026-12-10): 요약을 못 한 글은 판단 근거 기간(최근 14일, `REBALANCE_SOURCE_WINDOW_DAYS`) 안에서만
   재시도한다. 기간을 지난 글은 `summary_status`/`analysis_status`를 `expired`로 바꾸고 `summary_expired_at`을
