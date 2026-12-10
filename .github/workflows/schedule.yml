@@ -385,7 +385,9 @@ jobs:
           import sys
           from datetime import datetime
           from pathlib import Path
+          from zoneinfo import ZoneInfo
 
+          from portfolio_output import recent_post_briefs
           from telegram_notify import send_photo, send_structured_summary
 
           output_root = Path(os.environ["OUTPUT_DIR"]).resolve()
@@ -419,6 +421,14 @@ jobs:
               run_label = str(receipt.get("run_label") or receipt.get("mode") or os.environ["RUN_MODE"])
               no_changes = receipt.get("no_changes") is True
               status_note = str(receipt.get("status_note") or "")
+              posts = json.loads(output_file("posts_db.json", "posts_db").read_text(encoding="utf-8"))
+              if not isinstance(posts, list):
+                  raise ValueError("invalid_posts_db")
+              # main.py records completed_at as naive KST wall time.
+              completed_kst = datetime.fromisoformat(completed_at.replace("Z", "+00:00"))
+              if completed_kst.tzinfo is not None:
+                  completed_kst = completed_kst.astimezone(ZoneInfo("Asia/Seoul"))
+              post_briefs = recent_post_briefs(posts, completed_kst.date())
           except (OSError, ValueError, TypeError, json.JSONDecodeError) as error:
               print(f"::error::Persisted Telegram delivery inputs invalid: {type(error).__name__}")
               sys.exit(1)
@@ -432,6 +442,7 @@ jobs:
               status_note=status_note,
               include_dashboard_link=True,
               run_label=run_label,
+              post_briefs=post_briefs,
           )
           if not (photo_ok and summary_ok):
               missing = []

@@ -20,6 +20,7 @@ import hashlib
 import os
 import re
 import time
+from datetime import datetime
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -586,6 +587,41 @@ def _legacy_build_structured_summary(
     return "\n".join(lines)
 
 
+def _post_brief_lines(post_briefs: dict) -> list[str]:
+    """Per-post AI summaries, shown even when no portfolio decision was adopted."""
+    lines = ["", "*오늘 읽은 글* (글별 AI 요약)"]
+    items = post_briefs.get("items") or []
+    for item in items:
+        lines += [f"• *{item.get('title', '')}* ({str(item.get('date', ''))[5:]})", f"  {item.get('excerpt', '')}"]
+        for group in item.get("signals") or []:
+            lines.append(f"  └ {group['label']}: {', '.join(group['entities'])}")
+    if not items:
+        lines.append("• 새 투자 관련 글 없음")
+    extras = []
+    if post_briefs.get("omitted"):
+        extras.append(f"투자 관련 글 {post_briefs['omitted']}건 더 있음(상세 HTML)")
+    if post_briefs.get("unrelated"):
+        extras.append(f"투자 무관 글 {post_briefs['unrelated']}건 생략")
+    if post_briefs.get("pending"):
+        extras.append(f"요약 대기 {post_briefs['pending']}건")
+    if extras:
+        lines.append("• " + " · ".join(extras))
+    return lines
+
+
+def _insight_heading(state: dict, post_briefs: dict | None) -> str:
+    """Mark portfolio insights that come from an earlier adopted decision."""
+    last = str(state.get("last_rebalanced_date") or "")[:10]
+    reference = str((post_briefs or {}).get("end") or "")[:10]
+    if not last or not reference or last >= reference:
+        return "*투자 인사이트*"
+    try:
+        days = (datetime.fromisoformat(reference) - datetime.fromisoformat(last)).days
+    except ValueError:
+        return f"*투자 인사이트* (마지막 AI 판단 {last} 기준)"
+    return f"*투자 인사이트* (마지막 AI 판단 {last}, {days}일 전 기준)"
+
+
 def build_structured_summary(
     state: dict,
     today_str: str,
@@ -596,6 +632,7 @@ def build_structured_summary(
     include_dashboard_link: bool = True,
     run_label: str | None = None,
     insight_limit: int = 3,
+    post_briefs: dict | None = None,
 ) -> str:
     """Build the compact, article-first Telegram briefing."""
 
@@ -620,16 +657,19 @@ def build_structured_summary(
         ]
 
     insights = output.get("insights", []) or []
-    lines += ["", "*오늘 읽은 글*"]
-    if insights:
-        for item in insights[: max(1, insight_limit)]:
-            evidence = (item.get("evidence_posts") or [{}])[0]
-            title = evidence.get("title") or item.get("title") or "새 글 분석"
-            lines += [f"• *{title}*", f"  {item.get('summary', '')}"]
+    if post_briefs is not None:
+        lines += _post_brief_lines(post_briefs)
     else:
-        lines.append("• 새 투자 관련 글 없음")
+        lines += ["", "*오늘 읽은 글*"]
+        if insights:
+            for item in insights[: max(1, insight_limit)]:
+                evidence = (item.get("evidence_posts") or [{}])[0]
+                title = evidence.get("title") or item.get("title") or "새 글 분석"
+                lines += [f"• *{title}*", f"  {item.get('summary', '')}"]
+        else:
+            lines.append("• 새 투자 관련 글 없음")
 
-    lines += ["", "*투자 인사이트*"]
+    lines += ["", _insight_heading(state, post_briefs)]
     if insights:
         for item in insights[: max(1, insight_limit)]:
             lines.append(f"• {item.get('title', '핵심 논지')}: {item.get('investment_implication', '')}")
@@ -656,6 +696,18 @@ def build_structured_summary(
             )
     else:
         lines.append("• 변경 없음")
+
+    watchlist_changes = output.get("watchlist_changes_display", []) or []
+    new_ideas = [item for item in watchlist_changes if item.get("category") in {"added", "promoted"}]
+    other_changes = len(watchlist_changes) - len(new_ideas)
+    if new_ideas or other_changes:
+        lines += ["", "*관심 아이디어* (비중 없음)"]
+        for item in new_ideas:
+            code = f" ({item['code']})" if item.get("code") else ""
+            reason = f" — {item['reason']}" if item.get("reason") else ""
+            lines.append(f"• {item['label']}: {item['name']}{code}{reason}")
+        if other_changes:
+            lines.append(f"• 기존 관심종목 {other_changes}건 관찰 조건 갱신(상세 HTML)")
 
     actual = output.get("actual_allocation_available")
     stock = output.get("actual_stock_weight") if actual else output.get("target_stock_weight")
@@ -703,6 +755,7 @@ def send_structured_summary(
     status_note: str = "",
     include_dashboard_link: bool = True,
     run_label: str | None = None,
+    post_briefs: dict | None = None,
 ) -> bool:
     token, chat_id = _get_credentials()
     if not token or not chat_id:
@@ -725,6 +778,7 @@ def send_structured_summary(
             include_dashboard_link=include_dashboard_link,
             run_label=run_label,
             insight_limit=insight_limit,
+            post_briefs=post_briefs,
         )
         summary = candidate
         if len(candidate) <= MAX_MSG_LEN:

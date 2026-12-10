@@ -8,7 +8,7 @@ provenance, validator 메시지는 내부 상태/로그에 남아도 Telegram·M
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from portfolio_actions import RebalancePolicy, derive_portfolio_actions
@@ -314,6 +314,97 @@ def _public_item(item: dict) -> dict:
         if key in value:
             value[key] = _clean_user_text(value[key])
     return value
+
+
+# Telegram "오늘 읽은 글" 표시 범위. 투자 판단과 무관한 표시 정책이다.
+RECENT_POST_BRIEF_DAYS = 2
+RECENT_POST_BRIEF_LIMIT = 5
+_BRIEF_EXCERPT_CHARS = 180
+_BRIEF_SIGNAL_LABELS = {
+    "MER_DIRECT": "메르 직접",
+    "DIRECTIONAL_THESIS": "글의 논지",
+}
+
+
+def _summary_excerpt(summary: str) -> str:
+    text = " ".join(str(summary or "").split())
+    if len(text) <= _BRIEF_EXCERPT_CHARS:
+        return text
+    cut = text[:_BRIEF_EXCERPT_CHARS]
+    end = max(cut.rfind(". "), cut.rfind("함. "), cut.rfind("음. "))
+    if end >= _BRIEF_EXCERPT_CHARS // 2:
+        return cut[: end + 1]
+    return cut.rstrip() + "…"
+
+
+def _brief_signal_groups(post: dict) -> list[dict]:
+    raw = post.get("signal_candidates") or []
+    groups: dict[str, list[str]] = {}
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        label = _BRIEF_SIGNAL_LABELS.get(str(item.get("classification") or ""))
+        name = str(item.get("entity_name") or "").strip()
+        if not label or not name:
+            continue
+        direction = str(item.get("direction") or "").strip()
+        entry = f"{name}({direction})" if direction else name
+        if entry not in groups.setdefault(label, []):
+            groups[label].append(entry)
+    return [
+        {"label": label, "entities": groups[label]}
+        for label in _BRIEF_SIGNAL_LABELS.values()
+        if groups.get(label)
+    ]
+
+
+def recent_post_briefs(
+    posts: list[dict],
+    reference_date: date,
+    *,
+    days: int = RECENT_POST_BRIEF_DAYS,
+    limit: int = RECENT_POST_BRIEF_LIMIT,
+) -> dict:
+    """기준일 직전 글의 글별 AI 요약을 포트폴리오 판단 채택 여부와 무관하게 고른다."""
+    start = reference_date - timedelta(days=max(1, days) - 1)
+    window = []
+    for post in posts or []:
+        if not isinstance(post, dict):
+            continue
+        try:
+            post_date = date.fromisoformat(str(post.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if start <= post_date <= reference_date:
+            window.append((post_date, post))
+    window.sort(key=lambda pair: pair[0], reverse=True)
+    summarized = [
+        post for _, post in window
+        if post.get("summary_status") == "ok" and str(post.get("summary") or "").strip()
+    ]
+    relevant = [post for post in summarized if post.get("investment_relevant") is not False]
+    pending = sum(
+        1 for _, post in window
+        if post.get("summary_status") != "ok" and post.get("analysis_status") != "expired"
+    )
+    items = [
+        {
+            "title": str(post.get("title") or "").strip(),
+            "url": str(post.get("url") or ""),
+            "date": str(post.get("date") or "")[:10],
+            "excerpt": _summary_excerpt(post.get("summary", "")),
+            "signals": _brief_signal_groups(post),
+        }
+        for post in relevant[: max(0, limit)]
+    ]
+    return {
+        "items": items,
+        "omitted": max(0, len(relevant) - len(items)),
+        "unrelated": len(summarized) - len(relevant),
+        "pending": pending,
+        "start": start.isoformat(),
+        "end": reference_date.isoformat(),
+    }
 
 
 def build_output_model(

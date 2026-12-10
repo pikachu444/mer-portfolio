@@ -260,6 +260,14 @@ def _defer_telegram_delivery_to_workflow() -> bool:
     )
 
 
+def _recent_post_briefs(today: datetime) -> dict:
+    """Per-post summaries for Telegram, independent of the portfolio decision."""
+    from fetch_mer import load_cached_posts
+    from portfolio_output import recent_post_briefs
+
+    return recent_post_briefs(load_cached_posts(), today.date())
+
+
 def _send_user_report(
     png_path: Path | None,
     state: dict,
@@ -294,6 +302,7 @@ def _send_user_report(
         status_note=status_note,
         include_dashboard_link=RUN_POLICY.persist_operating_state,
         run_label=run_label or _delivery_run_label(),
+        post_briefs=_recent_post_briefs(today),
     )
     if photo_ok and summary_ok:
         return True

@@ -1,6 +1,8 @@
 import unittest
 
-from portfolio_output import build_output_model, build_markdown_report, public_status_note
+from datetime import date
+
+from portfolio_output import build_output_model, build_markdown_report, public_status_note, recent_post_briefs
 from telegram_notify import build_structured_summary, split_telegram_message
 
 
@@ -121,6 +123,71 @@ class UserOutputPolicyTest(unittest.TestCase):
         self.assertIn("오늘의 변경", summary)
         self.assertIn("변경 없음", summary)
         self.assertNotIn("비중축소 검토", summary)
+
+
+class RecentPostBriefTest(unittest.TestCase):
+    def _post(self, title, day, **extra):
+        return {
+            "title": title,
+            "date": day,
+            "url": f"https://blog.naver.com/ranto28/{title}",
+            "summary": f"{title} 요약 본문.",
+            "summary_status": "ok",
+            "investment_relevant": True,
+            "signal_candidates": [],
+            "analysis_status": "completed",
+            **extra,
+        }
+
+    def test_selects_recent_summaries_and_counts_skipped_posts(self):
+        posts = [
+            self._post("오래된 글", "2026-12-07"),
+            self._post(
+                "새 글",
+                "2026-12-09",
+                signal_candidates=[
+                    {"classification": "DIRECTIONAL_THESIS", "entity_name": "블랙스톤", "direction": "수혜"},
+                    {"classification": "MENTION_ONLY", "entity_name": "KKR", "direction": ""},
+                    {"classification": "MER_DIRECT", "entity_name": "삼성전자", "direction": "매수"},
+                ],
+            ),
+            self._post("잡담", "2026-12-10", investment_relevant=False),
+            self._post("보류 글", "2026-12-10", summary_status="deferred", summary=""),
+        ]
+
+        briefs = recent_post_briefs(posts, date(2026, 12, 10))
+
+        self.assertEqual([item["title"] for item in briefs["items"]], ["새 글"])
+        self.assertEqual(
+            briefs["items"][0]["signals"],
+            [
+                {"label": "메르 직접", "entities": ["삼성전자(매수)"]},
+                {"label": "글의 논지", "entities": ["블랙스톤(수혜)"]},
+            ],
+        )
+        self.assertEqual((briefs["unrelated"], briefs["pending"], briefs["omitted"]), (1, 1, 0))
+
+    def test_telegram_shows_post_briefs_and_marks_stale_insights(self):
+        state = _state([_item()])
+        state["last_rebalanced_date"] = "2026-10-09"
+        state["insights"] = [{"title": "10월 논지", "summary": "옛 요약", "investment_implication": "옛 조건"}]
+        briefs = recent_post_briefs([self._post("오늘 글", "2026-12-10")], date(2026, 12, 10))
+
+        summary = build_structured_summary(state, "2026-12-10", _performance([]), post_briefs=briefs)
+
+        self.assertIn("*오늘 글* (12-10)", summary)
+        self.assertNotIn("옛 요약", summary)
+        self.assertIn("마지막 AI 판단 2026-10-09, 62일 전 기준", summary)
+
+    def test_telegram_lists_new_watchlist_ideas(self):
+        state = _state([_item()])
+        state["watchlist"] = [{"thesis_id": "t1", "name": "양자내성암호", "observation_reason": "PQC 전환 관찰"}]
+        state["last_watchlist_changes"]["added"] = ["t1"]
+
+        summary = build_structured_summary(state, "2026-12-10", _performance([]))
+
+        self.assertIn("*관심 아이디어* (비중 없음)", summary)
+        self.assertIn("신규: 양자내성암호 — PQC 전환 관찰", summary)
 
 
 if __name__ == "__main__":
