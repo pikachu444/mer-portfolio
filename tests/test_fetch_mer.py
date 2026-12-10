@@ -2,7 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -289,10 +289,13 @@ class FetchMerTest(unittest.TestCase):
         self.assertNotIn("요약 실패", note)
 
     def test_fetch_recent_posts_persists_deferred_summary(self):
+        # fetch_recent_posts uses the real clock; keep the post inside the
+        # source window so it is retried rather than expired.
+        published = datetime.now() - timedelta(days=1)
         entry = FeedEntry(
             title="신규 글",
             link="https://blog.naver.com/ranto28/223456789012",
-            published_parsed=(2026, 6, 1, 0, 0, 0, 0, 0, 0),
+            published_parsed=published.timetuple(),
             summary="RSS 요약",
         )
         feed = Mock(bozo=False, entries=[entry])
@@ -322,9 +325,8 @@ class FetchMerTest(unittest.TestCase):
         summarize.assert_called_once()
 
     def test_refresh_recent_summary_cache_retries_deferred_summary(self):
-        # A blocked pending post must remain retryable even after the ordinary
-        # 14-day cache-upgrade window, otherwise it would block every run forever.
-        posts = [post("2026-05-01", "https://blog.naver.com/ranto28/223456789012")]
+        # A blocked pending post inside the source window is retried.
+        posts = [post("2026-05-25", "https://blog.naver.com/ranto28/223456789012")]
         posts[0]["summary_version"] = None
         posts[0]["summary_status"] = "deferred"
         posts[0]["analysis_status"] = "not_relevant"
@@ -394,7 +396,7 @@ class FetchMerTest(unittest.TestCase):
 
     def test_refresh_recent_summary_cache_honors_deferred_retry_cooldown(self):
         now = datetime(2026, 7, 13, 0, 0, 0)
-        posts = [post("2026-05-01", "https://blog.naver.com/ranto28/223456789012")]
+        posts = [post("2026-07-10", "https://blog.naver.com/ranto28/223456789012")]
         posts[0].update({
             "summary": fetch_mer.SUMMARY_DEFERRED_TEXT,
             "summary_version": None,
@@ -413,10 +415,10 @@ class FetchMerTest(unittest.TestCase):
         summary_fields.assert_not_called()
         self.assertEqual(posts[0]["analysis_status"], "pending")
 
-    def test_refresh_recent_summary_cache_limits_deferred_retries(self):
+    def test_refresh_recent_summary_cache_stops_retries_at_first_failure(self):
         now = datetime(2026, 7, 13, 0, 0, 0)
         posts = [
-            post("2026-05-01", f"https://blog.naver.com/ranto28/2234567890{index:02d}")
+            post("2026-07-10", f"https://blog.naver.com/ranto28/2234567890{index:02d}")
             for index in range(3)
         ]
         for item in posts:
@@ -438,7 +440,6 @@ class FetchMerTest(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmpdir, \
              patch.object(fetch_mer, "DB_FILE", str(Path(tmpdir) / "posts_db.json")), \
-             patch.object(fetch_mer, "SUMMARY_DEFERRED_RETRY_MAX_PER_RUN", 1), \
              patch.object(fetch_mer, "fetch_full_post", return_value=None), \
              patch.object(fetch_mer, "_summary_fields", return_value=deferred) as summary_fields:
             changed = fetch_mer._refresh_recent_summary_cache(posts, now)
@@ -451,6 +452,88 @@ class FetchMerTest(unittest.TestCase):
             now,
         )
         self.assertNotIn("summary_retry_count", posts[1])
+
+
+    def test_refresh_recent_summary_cache_retries_all_recent_deferred_posts(self):
+        now = datetime(2026, 7, 13, 0, 0, 0)
+        posts = [
+            post(f"2026-07-{day:02d}", f"https://blog.naver.com/ranto28/2234567890{day:02d}")
+            for day in (12, 11, 10)
+        ]
+        for item in posts:
+            item.update({
+                "summary": fetch_mer.SUMMARY_DEFERRED_TEXT,
+                "summary_version": None,
+                "summary_status": "deferred",
+                "analysis_status": "pending",
+            })
+        refreshed = {
+            "summary": "새 요약",
+            "investment_relevant": True,
+            "relevance_reason": "투자 관련",
+            "summary_version": fetch_mer.SUMMARY_VERSION,
+            "summary_status": "ok",
+            "summary_error": "",
+            "signal_candidates": [],
+        }
+        with tempfile.TemporaryDirectory() as tmpdir, \
+             patch.object(fetch_mer, "DB_FILE", str(Path(tmpdir) / "posts_db.json")), \
+             patch.object(fetch_mer, "fetch_full_post", return_value=None), \
+             patch.object(fetch_mer, "_summary_fields", return_value=refreshed) as summary_fields:
+            changed = fetch_mer._refresh_recent_summary_cache(posts, now)
+
+        self.assertTrue(changed)
+        self.assertEqual(summary_fields.call_count, 3)
+        self.assertTrue(all(item["analysis_status"] == "pending" for item in posts))
+        self.assertTrue(all(item["summary"] == "새 요약" for item in posts))
+
+    def test_refresh_recent_summary_cache_expires_posts_outside_source_window(self):
+        now = datetime(2026, 7, 13, 0, 0, 0)
+        stale = post("2026-06-01", "https://blog.naver.com/ranto28/223456789001")
+        stale.update({
+            "summary": fetch_mer.SUMMARY_DEFERRED_TEXT,
+            "summary_version": None,
+            "summary_status": "deferred",
+            "summary_error": "GEMINI_RATE_LIMIT 402",
+            "analysis_status": "pending",
+            "summary_retry_count": 4,
+            "summary_next_retry_at": "2026-07-01T00:00:00",
+        })
+        stale_pending = post("2026-06-02", "https://blog.naver.com/ranto28/223456789002")
+        stale_pending.update({"summary": "", "analysis_status": "pending"})
+        completed_old = post("2026-06-03", "https://blog.naver.com/ranto28/223456789003")
+        completed_old.update({
+            "summary_version": fetch_mer.SUMMARY_VERSION,
+            "summary_status": "ok",
+            "analysis_status": "completed",
+        })
+        posts = [stale, stale_pending, completed_old]
+
+        with tempfile.TemporaryDirectory() as tmpdir, \
+             patch.object(fetch_mer, "DB_FILE", str(Path(tmpdir) / "posts_db.json")), \
+             patch.object(fetch_mer, "_summary_fields") as summary_fields:
+            changed = fetch_mer._refresh_recent_summary_cache(posts, now)
+            saved = json.loads(Path(fetch_mer.DB_FILE).read_text(encoding="utf-8"))
+
+        self.assertTrue(changed)
+        summary_fields.assert_not_called()
+        for item in (stale, stale_pending):
+            self.assertEqual(item["summary_status"], "expired")
+            self.assertEqual(item["analysis_status"], "expired")
+            self.assertEqual(item["summary_expired_at"], "2026-07-13T00:00:00")
+            self.assertNotIn("summary_next_retry_at", item)
+            self.assertFalse(fetch_mer.is_ready_for_analysis(item))
+        self.assertEqual(stale["summary_error"], "GEMINI_RATE_LIMIT 402")
+        self.assertEqual(completed_old["analysis_status"], "completed")
+        self.assertEqual([item["analysis_status"] for item in saved], ["expired", "expired", "completed"])
+
+        # An expired post stays expired on later runs and is never retried.
+        with tempfile.TemporaryDirectory() as tmpdir, \
+             patch.object(fetch_mer, "DB_FILE", str(Path(tmpdir) / "posts_db.json")), \
+             patch.object(fetch_mer, "_summary_fields") as summary_fields:
+            changed_again = fetch_mer._refresh_recent_summary_cache(posts, now + timedelta(days=30))
+        self.assertFalse(changed_again)
+        summary_fields.assert_not_called()
 
 
 if __name__ == "__main__":

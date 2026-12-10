@@ -47,16 +47,13 @@ MODEL_INPUT_TOKEN_LIMIT = 1_048_576
 MODEL_INPUT_SAFE_RATIO = 0.8
 SUMMARY_OUTPUT_TOKEN_LIMIT = 2_048
 # A cache-schema upgrade must never turn one scheduled run into a large batch of
-# free-tier requests.  New RSS entries are still summarized immediately; these
-# limits apply only to upgrading already-persisted summaries and retrying a
-# previously deferred summary.
+# free-tier requests.  New RSS entries are still summarized immediately; this
+# limit applies only to upgrading already-persisted summaries.  Deferred
+# summaries inside the source window are retried without a count cap, but a
+# run stops retrying at the first failure (see _refresh_recent_summary_cache).
 SUMMARY_CACHE_UPGRADE_MAX_PER_RUN = max(
     0,
     int(os.environ.get("SUMMARY_CACHE_UPGRADE_MAX_PER_RUN", "4")),
-)
-SUMMARY_DEFERRED_RETRY_MAX_PER_RUN = max(
-    0,
-    int(os.environ.get("SUMMARY_DEFERRED_RETRY_MAX_PER_RUN", "1")),
 )
 SUMMARY_RETRY_BASE_SECONDS = max(
     60,
@@ -67,6 +64,7 @@ SUMMARY_RETRY_MAX_SECONDS = max(
     int(os.environ.get("SUMMARY_RETRY_MAX_SECONDS", str(7 * 24 * 60 * 60))),
 )
 SUMMARY_DEFERRED_TEXT = "글별 Flash-Lite 요약 실패로 투자 분석 보류"
+SUMMARY_EXPIRED_STATUS = "expired"
 _SUMMARY_CLIENT: genai.Client | None = None
 SUMMARY_RESPONSE_SCHEMA = {
     "type": "object",
@@ -641,35 +639,80 @@ def _apply_refreshed_summary(
         post.pop("analysis_completed_date", None)
 
 
+def _is_summary_blocked_pending(post: dict) -> bool:
+    """Return whether a source post still waits for a usable summary."""
+    if post.get("analysis_status") == SUMMARY_EXPIRED_STATUS:
+        return False
+    return (
+        post.get("summary_status") == "deferred"
+        or (
+            post.get("analysis_status") == "pending"
+            and not str(post.get("summary") or "").strip()
+            and post.get("investment_relevant") is not False
+        )
+    )
+
+
+def _expire_stale_unsummarized_posts(posts: list[dict], now: datetime) -> list[dict]:
+    """Expire unsummarized posts that left the decision source window.
+
+    A post older than the rebalance source window can no longer be decision
+    evidence, so waiting for its summary must not block current analysis.
+    The post is kept in the cache with an explicit expired status instead of
+    being treated as summarized or silently dropped.
+    """
+    cutoff = now - timedelta(days=REBALANCE_SOURCE_WINDOW_DAYS)
+    expired = []
+    for post in posts:
+        if not _is_summary_blocked_pending(post):
+            continue
+        try:
+            post_date = datetime.fromisoformat(post["date"])
+        except Exception:
+            continue
+        if post_date >= cutoff:
+            continue
+        post["summary_status"] = SUMMARY_EXPIRED_STATUS
+        post["analysis_status"] = SUMMARY_EXPIRED_STATUS
+        post["summary_expired_at"] = now.isoformat(timespec="seconds")
+        post.pop("analysis_completed_date", None)
+        _clear_summary_retry_metadata(post)
+        expired.append(post)
+    return expired
+
+
 def _refresh_recent_summary_cache(posts: list[dict], now: datetime) -> bool:
-    """Boundedly upgrade recent cache entries and retry deferred source posts.
+    """Expire stale deferred posts, retry recent ones, and upgrade recent cache.
 
     Older cache schema upgrades are intentionally not treated as current
     analysis work.  This prevents a rollout from both exhausting the free API
     quota and making a decision from only a fraction of the historical window.
-    A genuinely pending/deferred input remains fail-closed and is retried even
-    after the normal 14-day upgrade window, but only in a capped retry slot.
+    A deferred input older than the source window expires.  A deferred input
+    inside the window remains fail-closed and is retried every run (subject to
+    its cooldown) until the first failure of that run.
     """
     if not ENABLE_POST_SUMMARIES:
         return False
+
+    expired = _expire_stale_unsummarized_posts(posts, now)
+    if expired:
+        print(
+            f"  요약 보류 글 {len(expired)}건이 최근 {REBALANCE_SOURCE_WINDOW_DAYS}일 "
+            "판단 근거 기간을 지나 만료 처리되었습니다."
+        )
+        _write_posts_db(posts)
 
     cutoff = now - timedelta(days=REBALANCE_SOURCE_WINDOW_DAYS)
     retries: list[tuple[datetime, int, dict]] = []
     upgrades: list[tuple[datetime, int, dict]] = []
     for index, post in enumerate(posts):
+        if post.get("analysis_status") == SUMMARY_EXPIRED_STATUS:
+            continue
         try:
             post_date = datetime.fromisoformat(post["date"])
         except Exception:
             continue
-        retry_blocked_pending = (
-            post.get("summary_status") == "deferred"
-            or (
-                post.get("analysis_status") == "pending"
-                and not str(post.get("summary") or "").strip()
-                and post.get("investment_relevant") is not False
-            )
-        )
-        if retry_blocked_pending:
+        if _is_summary_blocked_pending(post):
             if _summary_retry_due(post, now):
                 retries.append((post_date, index, post))
             continue
@@ -684,14 +727,17 @@ def _refresh_recent_summary_cache(posts: list[dict], now: datetime) -> bool:
     upgrades.sort(key=lambda item: (item[0], -item[1]), reverse=True)
     selected = [
         (post, True)
-        for _, _, post in retries[:SUMMARY_DEFERRED_RETRY_MAX_PER_RUN]
+        for _, _, post in retries
     ] + [
         (post, False)
         for _, _, post in upgrades[:SUMMARY_CACHE_UPGRADE_MAX_PER_RUN]
     ]
 
-    changed = False
+    changed = bool(expired)
+    retry_stopped = False
     for post, was_pending_retry in selected:
+        if was_pending_retry and retry_stopped:
+            continue
         post_id = extract_post_id(post.get("url", ""))
         if post_id:
             refreshed = fetch_full_post(post_id, post.get("title", ""))
@@ -710,6 +756,10 @@ def _refresh_recent_summary_cache(posts: list[dict], now: datetime) -> bool:
         )
         _write_posts_db(posts)
         changed = True
+        if was_pending_retry and summary_fields.get("summary_status") == "deferred":
+            # Stop at the first failed retry so an API outage does not turn
+            # every deferred post into a burst of failing calls.
+            retry_stopped = True
     return changed
 
 

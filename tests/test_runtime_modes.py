@@ -319,6 +319,33 @@ class RuntimeModesTest(unittest.TestCase):
 
         self.assertEqual(scoped, [pending])
 
+    def test_expired_post_does_not_block_either_analysis_scope(self):
+        expired = {
+            "title": "만료 글",
+            "url": "https://blog.naver.com/ranto28/expired",
+            "date": "2026-06-01",
+            "summary": "",
+            "analysis_status": "expired",
+            "summary_status": "expired",
+        }
+
+        with patch.object(main, "get_last_fetch_new_post_urls", return_value=set()):
+            for is_rebalance in (False, True):
+                blocked = main._blocked_summary_posts_for_run(
+                    [expired],
+                    is_rebalance=is_rebalance,
+                    state=main._empty_state(),
+                    today=datetime(2026, 6, 10),
+                )
+                self.assertEqual(blocked, [])
+                legacy = main._legacy_summary_upgrade_blocks_for_rebalance(
+                    [expired],
+                    is_rebalance=True,
+                    state=main._empty_state(),
+                    today=datetime(2026, 6, 10),
+                )
+                self.assertEqual(legacy, [])
+
     def test_any_blocked_summary_prevents_partial_source_decision(self):
         state = main._empty_state()
         ready = {"url": "https://blog.naver.com/ranto28/ready"}

@@ -402,6 +402,9 @@ def _posts_in_current_analysis_scope(
     state,
     today: datetime,
 ) -> list[dict]:
+    # An expired post left the source window without a usable summary.  It is
+    # no longer decision evidence and must not block current analysis.
+    posts = [post for post in posts if post.get("analysis_status") != "expired"]
     if is_rebalance:
         try:
             cutoff = _rebalance_cutoff_date(state, today)
