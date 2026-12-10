@@ -238,6 +238,32 @@ class StructuredAnalysisTest(unittest.TestCase):
 
         call.assert_called_once()
 
+    def test_records_raw_decision_attempts_for_diagnosis(self):
+        invalid = json.dumps({"bad": True})
+        with patch.object(analyze, "_get_client", return_value=object()), \
+             patch.object(analyze, "_call_model_text", side_effect=[invalid, invalid]):
+            with self.assertRaises(RuntimeError):
+                analyze.analyze_posts_structured(
+                    POSTS,
+                    "2026-06-01",
+                    {
+                        "schema_version": "2.0",
+                        "portfolio": [],
+                        "watchlist": [],
+                        "closed_positions": [],
+                        "decision_history": [],
+                        "insights": [],
+                        "last_rebalanced_date": "2026-05-14",
+                    },
+                )
+
+        attempts = analyze.get_last_decision_attempts()
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["response_text"], invalid)
+        self.assertIn("validation_error", attempts[0])
+        self.assertTrue(attempts[1]["repair"])
+        self.assertIn("validation_error", attempts[1])
+
     def test_builds_deterministic_report_without_second_llm_call(self):
         responses = [json.dumps(DECISION_RESPONSE, ensure_ascii=False)]
 

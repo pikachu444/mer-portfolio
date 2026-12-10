@@ -21,3 +21,5 @@ Thumbs.db
 # 로컬 테스트 출력 (output/ 폴더는 GitHub Actions가 커밋)
 # output/ 주석처리 — Actions에서 커밋 필요
 output/error_*.log
+# 판단 거절 진단 기록 (Actions artifact로만 보관)
+output/decision_rejected_*.json

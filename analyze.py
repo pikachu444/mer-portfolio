@@ -471,6 +471,20 @@ def _call_model_text(
     return text
 
 
+# Raw decision-model responses of the most recent decision call, kept so a
+# rejected decision can be diagnosed.  Diagnostics only: never an input.
+_LAST_DECISION_ATTEMPTS: list[dict] = []
+
+
+def clear_decision_attempts() -> None:
+    _LAST_DECISION_ATTEMPTS.clear()
+
+
+def get_last_decision_attempts() -> list[dict]:
+    """Return the raw responses and validation errors of the last decision call."""
+    return [dict(item) for item in _LAST_DECISION_ATTEMPTS]
+
+
 def _call_investment_decision(
     client: genai.Client,
     user_message: str,
@@ -480,6 +494,7 @@ def _call_investment_decision(
     stage_name = "1차 포트폴리오 판단"
     model_name = _decision_model()
     started_at = time.monotonic()
+    _LAST_DECISION_ATTEMPTS.clear()
 
     def remaining_budget() -> float:
         return max(0.0, RETRY_BUDGET_SECONDS - (time.monotonic() - started_at))
@@ -496,9 +511,11 @@ def _call_investment_decision(
             response_json_schema=DECISION_RESPONSE_SCHEMA,
             retry_budget_seconds=remaining_budget(),
         )
+        _LAST_DECISION_ATTEMPTS.append({"model": model_name, "response_text": text})
         try:
             return validator(text)
         except Exception as validation_error:
+            _LAST_DECISION_ATTEMPTS[-1]["validation_error"] = str(validation_error)
             print(
                 f"    {stage_name} 형식 교정 재시도 1/1: {model_name} - "
                 f"{str(validation_error)[:180]}"
@@ -516,7 +533,14 @@ def _call_investment_decision(
                 response_json_schema=DECISION_RESPONSE_SCHEMA,
                 retry_budget_seconds=remaining_budget(),
             )
-            return validator(repaired_text)
+            _LAST_DECISION_ATTEMPTS.append(
+                {"model": model_name, "response_text": repaired_text, "repair": True}
+            )
+            try:
+                return validator(repaired_text)
+            except Exception as repair_error:
+                _LAST_DECISION_ATTEMPTS[-1]["validation_error"] = str(repair_error)
+                raise
     except Exception as exc:
         message = str(exc)
         print(f"    {stage_name} 보류: {model_name} - {message[:180]}")

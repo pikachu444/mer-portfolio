@@ -194,6 +194,43 @@ def _save_error_log(message: str, today: datetime) -> None:
     print(f"  오류 로그: {path}")
 
 
+def _clear_decision_attempts() -> None:
+    from analyze import clear_decision_attempts
+    clear_decision_attempts()
+
+
+def _decision_attempts() -> list[dict]:
+    from analyze import get_last_decision_attempts
+    return get_last_decision_attempts()
+
+
+def _save_decision_rejection(
+    reason: str,
+    today: datetime,
+    *,
+    stage: str,
+    decision: dict | None = None,
+) -> Path:
+    """Persist a rejected decision with the model's raw output for diagnosis.
+
+    Diagnostics only: the file is never read back as portfolio input, and the
+    portfolio itself stays unchanged by the caller's fail-closed path.
+    """
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = OUTPUT_DIR / f"decision_rejected_{today:%Y%m%d_%H%M%S}.json"
+    payload = {
+        "created_at": today.isoformat(timespec="seconds"),
+        "stage": stage,
+        "reason": reason,
+        "decision_model": os.environ.get("GEMINI_DECISION_MODEL", "gemini-3.5-flash"),
+        "attempts": _decision_attempts(),
+        "decision": decision,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"  판단 거절 진단 기록: {path}")
+    return path
+
+
 def _notify_status(title: str, body: str) -> None:
     if RUN_POLICY.send_telegram:
         send_status(title, body)
@@ -930,6 +967,7 @@ def main() -> int:
                 allow_maintenance=True,
             )
 
+        _clear_decision_attempts()
         try:
             prepared_posts, source_signal_events = prepare_post_signal_events(
                 posts,
@@ -950,6 +988,12 @@ def main() -> int:
                 note += f" / {deferred_note}"
             print(f"  {note}: 기존 포트폴리오 상태로 출력만 갱신합니다.")
             _save_error_log(f"{type(exc).__name__}: {exc}", today)
+            if _decision_attempts():
+                _save_decision_rejection(
+                    f"{type(exc).__name__}: {exc}",
+                    today,
+                    stage="model_validation",
+                )
             return _run_no_change_update(
                 state,
                 today,
@@ -1039,6 +1083,12 @@ def main() -> int:
         except (PortfolioPolicyBlocked, ValueError) as exc:
             note = f"포트폴리오 안전 검증으로 변경 보류: {exc}"
             _save_error_log(f"{type(exc).__name__}: {exc}", today)
+            _save_decision_rejection(
+                f"{type(exc).__name__}: {exc}",
+                today,
+                stage="portfolio_safety",
+                decision=result.decision.to_dict(),
+            )
             return _run_no_change_update(
                 state,
                 today,

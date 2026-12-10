@@ -421,7 +421,9 @@ class RuntimeModesTest(unittest.TestCase):
              patch.object(
                  main,
                  "analyze_posts_structured",
-                 return_value=SimpleNamespace(decision=object()),
+                 return_value=SimpleNamespace(
+                     decision=SimpleNamespace(to_dict=lambda: {"portfolio_decisions": []}),
+                 ),
              ), \
              patch.object(
                  main,
@@ -429,12 +431,37 @@ class RuntimeModesTest(unittest.TestCase):
                  side_effect=main.PortfolioPolicyBlocked("blocked"),
              ), \
              patch.object(main, "_save_error_log"), \
+             patch.object(main, "_save_decision_rejection") as save_rejection, \
              patch.object(main, "_run_no_change_update", return_value=0) as no_change:
             result = main.main()
 
         self.assertEqual(result, 0)
         self.assertTrue(no_change.call_args.kwargs["advance_lifecycle"])
         self.assertFalse(no_change.call_args.kwargs["allow_maintenance"])
+        save_rejection.assert_called_once()
+        self.assertEqual(save_rejection.call_args.kwargs["stage"], "portfolio_safety")
+        self.assertEqual(
+            save_rejection.call_args.kwargs["decision"],
+            {"portfolio_decisions": []},
+        )
+
+    def test_save_decision_rejection_writes_raw_attempts(self):
+        attempts = [{"model": "m", "response_text": "{}", "validation_error": "bad"}]
+        with tempfile.TemporaryDirectory() as tmpdir, \
+             patch.object(main, "OUTPUT_DIR", Path(tmpdir)), \
+             patch.object(main, "_decision_attempts", return_value=attempts):
+            path = main._save_decision_rejection(
+                "PortfolioSchemaError: x",
+                datetime(2026, 12, 10, 11, 53, 30),
+                stage="portfolio_safety",
+                decision={"portfolio_decisions": []},
+            )
+            payload = json.loads(path.read_text(encoding="utf-8"))
+
+        self.assertEqual(path.name, "decision_rejected_20261210_115330.json")
+        self.assertEqual(payload["stage"], "portfolio_safety")
+        self.assertEqual(payload["attempts"], attempts)
+        self.assertEqual(payload["decision"], {"portfolio_decisions": []})
 
     def test_rebalance_waits_for_all_in_scope_summary_schema_upgrades(self):
         state = main._empty_state()

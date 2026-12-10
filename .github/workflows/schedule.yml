@@ -331,6 +331,15 @@ jobs:
           print(f"Scheduled delivery receipt prepared for {receipt['kst_date']}")
           PY
 
+      - name: Upload rejected decision diagnostics
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mer-ai-decision-rejected-${{ github.run_id }}
+          path: output/decision_rejected_*.json
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Commit and push live report
         id: persist
         if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && (github.event_name != 'schedule' || steps.scheduled_delivery_prepare.outcome == 'success') }}
