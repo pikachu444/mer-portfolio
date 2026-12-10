@@ -4,10 +4,10 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 67.52030863039445,
+  "cash": 65.29346892864979,
   "realized_pnl": -0.06828706089267475,
   "dividend_income": 0.14591964817952727,
-  "cumulative_costs": 0.20931727997956195,
+  "cumulative_costs": 0.2159778174723177,
   "positions": [
     {
       "key": "stock:KR:005930",
@@ -54,8 +54,8 @@
       "code": "000660",
       "market": "KR",
       "asset_type": "stock",
-      "quantity": 2.9806869838677382e-06,
-      "average_cost": 1828641.7932438785,
+      "quantity": 3.772234139636615e-06,
+      "average_cost": 1713902.3212300492,
       "decision_actor": "AI",
       "opened_date": "2026-07-16",
       "episode_realized_pnl": 0.0,
@@ -80,8 +80,8 @@
       "code": "233160",
       "market": "KR",
       "asset_type": "etf",
-      "quantity": 0.0003408840564967739,
-      "average_cost": 7627.815,
+      "quantity": 0.0005855362628083719,
+      "average_cost": 6510.968502614253,
       "decision_actor": "AI",
       "opened_date": "2026-09-02",
       "episode_realized_pnl": 0.06930187425623344,
@@ -1161,6 +1161,36 @@
       "target_weight": 10.0,
       "drift_bps_before": 1000.0,
       "reason": "블로거 메르가 본인의 원글에서 미국 10년물 국채를 5.28% 수준에서 실제 분할 매수 진입했음을 명확히 확인해 줌에 따라 관심종목에서 모델 포트폴리오로 승격하여 신규 매수를 결정함. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "추가 매수",
+      "key": "etf:KR:233160",
+      "name": "KODEX 은선물(H)",
+      "decision_actor": "AI",
+      "price": 4940.0,
+      "quantity": 0.0002446522063115979,
+      "value": 1.2085818991792936,
+      "trade_cost": 0.003625745697537881,
+      "realized_pnl": 0.0,
+      "target_weight": 3.0,
+      "drift_bps_before": 125.35982911336754,
+      "reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없어 이전 비중 보유. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "추가 매수",
+      "key": "stock:KR:000660",
+      "name": "SK하이닉스",
+      "decision_actor": "AI",
+      "price": 1278000.0,
+      "quantity": 7.91547155768877e-07,
+      "value": 1.0115972650726248,
+      "trade_cost": 0.0030347917952178744,
+      "realized_pnl": 0.0,
+      "target_weight": 5.0,
+      "drift_bps_before": 104.94484394251282,
+      "reason": "솔리다임 뉴욕 공장 철회로 낸드 다운사이클에 따른 자본 지출 부담을 완화하고, HBM 주도권에 집중하는 재무 유연성을 확보하여 기존 비중 유지. / 결정론적 슬리브·변동성·상한 정책 적용"
     }
   ],
   "corporate_events": [
@@ -1250,7 +1280,7 @@
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-09",
+    "last_checked_date": "2026-12-10",
     "last_applied_date": "2026-11-27"
   },
   "snapshots": [
@@ -2859,6 +2889,17 @@
       "realized_pnl": -0.06828706,
       "dividend_income": 0.14591965,
       "cumulative_costs": 0.20931728
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "closing",
+      "cash": 65.29346893,
+      "invested_value": 31.12483568,
+      "total_value": 96.41830461,
+      "return_pct": -3.58169539,
+      "realized_pnl": -0.06828706,
+      "dividend_income": 0.14591965,
+      "cumulative_costs": 0.21597782
     }
   ],
   "legacy_epochs": [
