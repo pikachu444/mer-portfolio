@@ -595,6 +595,8 @@ def _post_brief_lines(post_briefs: dict) -> list[str]:
         lines += [f"• *{item.get('title', '')}* ({str(item.get('date', ''))[5:]})", f"  {item.get('excerpt', '')}"]
         for group in item.get("signals") or []:
             lines.append(f"  └ {group['label']}: {', '.join(group['entities'])}")
+            for quote in group.get("quotes") or []:
+                lines.append(f"     원문: “{quote}”")
     if not items:
         lines.append("• 새 투자 관련 글 없음")
     extras = []

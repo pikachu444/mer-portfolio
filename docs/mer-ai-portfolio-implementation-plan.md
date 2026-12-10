@@ -17,8 +17,10 @@
 - 사용자 화면에는 validator, schema, provenance 등 내부 용어를 노출하지 않는다.
 - 구현 (2026-12-10): Telegram "오늘 읽은 글"은 판단 채택 여부와 무관하게 `posts_db.json`의 글별 AI 요약에서
   만든다(`portfolio_output.recent_post_briefs`). 범위는 기준일과 전날(`RECENT_POST_BRIEF_DAYS=2`), 투자 관련 글 최대
-  5건(`RECENT_POST_BRIEF_LIMIT`, 표시 정책이며 투자 판단 숫자가 아님)이다. 글마다 요약 앞부분과 `메르 직접`
-  (`MER_DIRECT`)·`글의 논지`(`DIRECTIONAL_THESIS`) 대상을 구분해 보이고, 단순 언급은 표시하지 않는다.
+  5건(`RECENT_POST_BRIEF_LIMIT`, 표시 정책이며 투자 판단 숫자가 아님)이다. 글마다 요약 앞부분과 `AI 분류: 메르 직접 언급`
+  (`MER_DIRECT`)·`AI 분류: 글의 논지`(`DIRECTIONAL_THESIS`) 대상을 구분해 보이고, 단순 언급은 표시하지 않는다.
+  분류는 요약 AI의 판단이므로 "AI 분류"를 밝히고, 메르 직접 언급에는 원문 대조된 `exact_text`를 함께 보여 독자가
+  직접 확인하게 한다.
   배경: 2026-10-09~12-09 판단이 한 번도 채택되지 않아 "오늘 읽은 글"이 매일 10월 9일 인사이트로 고정돼 있었다.
 - 구현 (2026-12-10): "투자 인사이트" 제목에 마지막으로 채택된 판단일(`last_rebalanced_date`)이 기준일보다 이전이면
   "(마지막 AI 판단 날짜, N일 전 기준)"을 붙인다.

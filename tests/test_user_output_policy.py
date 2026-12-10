@@ -148,7 +148,7 @@ class RecentPostBriefTest(unittest.TestCase):
                 signal_candidates=[
                     {"classification": "DIRECTIONAL_THESIS", "entity_name": "블랙스톤", "direction": "수혜"},
                     {"classification": "MENTION_ONLY", "entity_name": "KKR", "direction": ""},
-                    {"classification": "MER_DIRECT", "entity_name": "삼성전자", "direction": "매수"},
+                    {"classification": "MER_DIRECT", "entity_name": "삼성전자", "direction": "매수", "exact_text": "나는 삼성전자를 샀다."},
                 ],
             ),
             self._post("잡담", "2026-12-10", investment_relevant=False),
@@ -161,10 +161,12 @@ class RecentPostBriefTest(unittest.TestCase):
         self.assertEqual(
             briefs["items"][0]["signals"],
             [
-                {"label": "메르 직접", "entities": ["삼성전자(매수)"]},
-                {"label": "글의 논지", "entities": ["블랙스톤(수혜)"]},
+                {"label": "AI 분류: 메르 직접 언급", "entities": ["삼성전자(매수)"], "quotes": ["나는 삼성전자를 샀다."]},
+                {"label": "AI 분류: 글의 논지", "entities": ["블랙스톤(수혜)"], "quotes": []},
             ],
         )
+        summary = build_structured_summary(_state([_item()]), "2026-12-10", _performance([]), post_briefs=briefs)
+        self.assertIn("└ AI 분류: 메르 직접 언급: 삼성전자(매수)\n     원문: “나는 삼성전자를 샀다.”", summary)
         self.assertEqual((briefs["unrelated"], briefs["pending"], briefs["omitted"]), (1, 1, 0))
 
     def test_telegram_shows_post_briefs_and_marks_stale_insights(self):

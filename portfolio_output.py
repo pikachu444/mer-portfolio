@@ -320,10 +320,12 @@ def _public_item(item: dict) -> dict:
 RECENT_POST_BRIEF_DAYS = 2
 RECENT_POST_BRIEF_LIMIT = 5
 _BRIEF_EXCERPT_CHARS = 180
+# 분류는 요약 AI의 판단이므로 라벨에 "AI 분류"를 밝힌다. 원문 대조가 끝난 것은 exact_text뿐이다.
 _BRIEF_SIGNAL_LABELS = {
-    "MER_DIRECT": "메르 직접",
-    "DIRECTIONAL_THESIS": "글의 논지",
+    "MER_DIRECT": "AI 분류: 메르 직접 언급",
+    "DIRECTIONAL_THESIS": "AI 분류: 글의 논지",
 }
+_BRIEF_QUOTE_CHARS = 120
 
 
 def _summary_excerpt(summary: str) -> str:
@@ -340,6 +342,7 @@ def _summary_excerpt(summary: str) -> str:
 def _brief_signal_groups(post: dict) -> list[dict]:
     raw = post.get("signal_candidates") or []
     groups: dict[str, list[str]] = {}
+    quotes: dict[str, list[str]] = {}
     for item in raw if isinstance(raw, list) else []:
         if not isinstance(item, dict):
             continue
@@ -351,8 +354,14 @@ def _brief_signal_groups(post: dict) -> list[dict]:
         entry = f"{name}({direction})" if direction else name
         if entry not in groups.setdefault(label, []):
             groups[label].append(entry)
+        quote = " ".join(str(item.get("exact_text") or "").split())
+        if item.get("classification") == "MER_DIRECT" and quote:
+            if len(quote) > _BRIEF_QUOTE_CHARS:
+                quote = quote[:_BRIEF_QUOTE_CHARS].rstrip() + "…"
+            if quote not in quotes.setdefault(label, []):
+                quotes[label].append(quote)
     return [
-        {"label": label, "entities": groups[label]}
+        {"label": label, "entities": groups[label], "quotes": quotes.get(label, [])}
         for label in _BRIEF_SIGNAL_LABELS.values()
         if groups.get(label)
     ]
