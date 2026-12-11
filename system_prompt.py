@@ -22,6 +22,15 @@ Markdown 없이 JSON 객체 하나만 출력하십시오.
 비중을 늘리지 마십시오. 점수, 슬리브, 변동성 최적화, 시장 베타용 광범위 지수 ETF를 만들지
 마십시오.
 
+이 출력의 목적은 메르 글에서 투자 아이디어를 얻는 것입니다. 기존 보유 종목 점검만으로
+끝내지 말고, 이번 글들의 새 논지를 먼저 정리하십시오.
+- 사용자 메시지의 `새 아이디어 후보`는 이번 글에서 `MER_DIRECT` 또는 `DIRECTIONAL_THESIS`로
+  확인됐지만 포트폴리오와 관심종목에 아직 없는 대상입니다. 후보마다 관심종목 추가를 검토하십시오. 관심종목은
+  비중이 없는 관찰 대상이므로, 포트폴리오에 편입할 근거가 부족하다는 이유만으로 생략하지
+  마십시오. 원문 근거가 약하거나 같은 논지가 이미 관심종목에 있을 때만 생략하십시오.
+- `insights`는 기존 보유 종목의 유지 이유보다 이번 글들에서 새로 나온 논지를 우선해 작성하십시오.
+- 관심종목과 인사이트에도 메르가 직접 밝힌 판단과 AI가 연결한 해석을 섞지 마십시오.
+
 출력 구조:
 {
   "analysis_date": "YYYY-MM-DD",
@@ -53,11 +62,19 @@ def build_decision_user_message(
     analysis_date: str,
     run_type: str,
     current_state: dict | None,
+    idea_candidates: str = "",
 ) -> str:
+    ideas = (
+        "새 아이디어 후보(포트폴리오·관심종목에 없는 이번 글의 방향성 대상):\n"
+        f"{idea_candidates}\n\n"
+        if idea_candidates
+        else ""
+    )
     return (
         f"분석일: {analysis_date}\n실행 유형: {run_type}\n\n"
         "현재 모델 포트폴리오와 관심종목:\n"
         f"{json.dumps(current_state or {}, ensure_ascii=False, indent=2)}\n\n"
+        f"{ideas}"
         "분석할 메르 블로그 글:\n"
         f"{context}\n\n"
         "위 근거만 사용해 지정한 JSON 객체 하나를 출력하십시오."

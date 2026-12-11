@@ -363,6 +363,11 @@
           "title": "30년물 미국국채 입찰결과도 뜯어보자",
           "url": "https://blog.naver.com/ranto28/224435867065?fromRss=true&trackingCode=rss",
           "published_date": "2026-10-08"
+        },
+        {
+          "title": "미국국채를 매수하는 단골 고객이 약해지고 있다.",
+          "url": "https://blog.naver.com/ranto28/224426600100?fromRss=true&trackingCode=rss",
+          "published_date": "2026-09-30"
         }
       ],
       "source_mentioned": true,
@@ -383,7 +388,9 @@
         "INSIGHT-20261210-2",
         "INSIGHT-20261211-2"
       ],
-      "linked_signal_ids": [],
+      "linked_signal_ids": [
+        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
+      ],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
       "issuer_id": "IEF_US_10Y",
       "theme_ids": [

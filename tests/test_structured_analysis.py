@@ -435,5 +435,35 @@ class StructuredAnalysisTest(unittest.TestCase):
         self.assertIn("Alcoa", result.report)
 
 
+class IdeaCandidateTest(unittest.TestCase):
+    def test_lists_only_untracked_directional_targets_once(self):
+        posts = [{
+            "title": "로봇 글",
+            "date": "2026-12-10",
+            "signal_candidates": [
+                {"signal_id": "s1", "classification": "DIRECTIONAL_THESIS", "entity_name": "레인보우로보틱스", "direction": "수혜"},
+                {"signal_id": "s2", "classification": "DIRECTIONAL_THESIS", "entity_name": "레인보우 로보틱스", "direction": "수혜"},
+                {"signal_id": "s3", "classification": "MENTION_ONLY", "entity_name": "두산로보틱스", "direction": ""},
+                {"signal_id": "s4", "classification": "MER_DIRECT", "entity_name": "삼성전자", "direction": "매수"},
+                {"classification": "DIRECTIONAL_THESIS", "entity_name": "서명 없음", "direction": "수혜"},
+            ],
+        }]
+        state = {"portfolio": [{"name": "삼성전자", "code": "005930"}], "watchlist": []}
+
+        text = analyze._idea_candidates(posts, state)
+
+        self.assertEqual(text.count("\n") + 1, 1)
+        self.assertIn("레인보우로보틱스 | DIRECTIONAL_THESIS | 방향: 수혜 | 글: 로봇 글 (2026-12-10) | signal_id: s1", text)
+
+    def test_user_message_includes_candidates_only_when_present(self):
+        from system_prompt import build_decision_user_message
+
+        with_ideas = build_decision_user_message("본문", "2026-12-10", "regular", {}, idea_candidates="- 후보")
+        without = build_decision_user_message("본문", "2026-12-10", "regular", {})
+
+        self.assertIn("새 아이디어 후보", with_ideas)
+        self.assertNotIn("새 아이디어 후보", without)
+
+
 if __name__ == "__main__":
     unittest.main()

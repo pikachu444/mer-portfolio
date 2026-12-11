@@ -621,6 +621,44 @@ def _structured_context(posts: List[Dict]) -> str:
     return "\n\n".join(blocks)
 
 
+_IDEA_SIGNAL_TYPES = {"MER_DIRECT", "DIRECTIONAL_THESIS"}
+
+
+def _identity_text(value: object) -> str:
+    return re.sub(r"[\s()·,./&-]", "", str(value or "")).lower()
+
+
+def _idea_candidates(posts: List[Dict], state: dict | None) -> str:
+    """List directional signal targets not yet tracked, so new ideas are not skipped."""
+    known = [
+        _identity_text(item.get(field))
+        for item in (state or {}).get("portfolio", []) + (state or {}).get("watchlist", [])
+        for field in ("name", "code")
+        if _identity_text(item.get(field))
+    ]
+    lines: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for post in posts:
+        for candidate in post.get("signal_candidates", []) or []:
+            if not isinstance(candidate, dict) or not candidate.get("signal_id"):
+                continue
+            if candidate.get("classification") not in _IDEA_SIGNAL_TYPES:
+                continue
+            name = str(candidate.get("entity_name") or "").strip()
+            identity = _identity_text(name)
+            if not identity or any(identity in item or item in identity for item in known):
+                continue
+            direction = str(candidate.get("direction") or "").strip()
+            if (identity, direction) in seen:
+                continue
+            seen.add((identity, direction))
+            lines.append(
+                f"- {name} | {candidate['classification']} | 방향: {direction or '불명확'} | "
+                f"글: {post.get('title', '')} ({post.get('date', '')}) | signal_id: {candidate['signal_id']}"
+            )
+    return "\n".join(lines)
+
+
 def _count_tokens(client: genai.Client, model: str, contents: str) -> int | None:
     """Return request tokens when the live client supports token counting."""
     models = getattr(client, "models", None)
@@ -739,11 +777,13 @@ def analyze_posts_structured(
     client = _get_client()
     inference_state = _compact_state_for_inference(current_state)
 
+    idea_candidates = _idea_candidates(posts, inference_state)
     decision_builder = lambda request_context: build_decision_user_message(
         context=request_context,
         analysis_date=analysis_date,
         run_type=run_type,
         current_state=inference_state,
+        idea_candidates=idea_candidates,
     )
     context = _fit_context_to_budget(client, context, decision_builder)
     decision_message = decision_builder(context)
