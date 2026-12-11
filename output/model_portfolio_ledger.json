@@ -4,10 +4,10 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 65.29346892864979,
-  "realized_pnl": -0.06828706089267475,
+  "cash": 65.41379253335944,
+  "realized_pnl": -0.06555753381231894,
   "dividend_income": 0.14591964817952727,
-  "cumulative_costs": 0.2159778174723177,
+  "cumulative_costs": 0.21998536222301748,
   "positions": [
     {
       "key": "stock:KR:005930",
@@ -41,8 +41,8 @@
       "code": "305720",
       "market": "KR",
       "asset_type": "etf",
-      "quantity": 0.0003301474035778921,
-      "average_cost": 13866.474999999999,
+      "quantity": 0.0003732869486520208,
+      "average_cost": 13740.708948456606,
       "decision_actor": "AI",
       "opened_date": "2026-07-16",
       "episode_realized_pnl": 0.04688420403397224,
@@ -93,11 +93,11 @@
       "code": "IEF",
       "market": "US",
       "asset_type": "etf",
-      "quantity": 8.39090285966582e-05,
+      "quantity": 7.835702397842716e-05,
       "average_cost": 120468.32113398379,
       "decision_actor": "메르",
       "opened_date": "2026-10-09",
-      "episode_realized_pnl": 0.0,
+      "episode_realized_pnl": 0.0027295270803558156,
       "target_weight": 10.0
     }
   ],
@@ -1191,6 +1191,36 @@
       "target_weight": 5.0,
       "drift_bps_before": 104.94484394251282,
       "reason": "솔리다임 뉴욕 공장 철회로 낸드 다운사이클에 따른 자본 지출 부담을 완화하고, HBM 주도권에 집중하는 재무 유연성을 확보하여 기존 비중 유지. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "일부 매도",
+      "key": "etf:US:IEF",
+      "name": "미국국채 10년물",
+      "decision_actor": "메르",
+      "price": 121384.79703200702,
+      "quantity": 5.552004618231038e-06,
+      "value": -0.6739289537047402,
+      "trade_cost": 0.0023587513379665906,
+      "realized_pnl": 0.0027295270803558156,
+      "target_weight": 10.0,
+      "drift_bps_before": -70.81010781543604,
+      "reason": "해외 지정학 및 유럽 국채 불안으로 미국 국채 간접입찰 수요 탄탄함이 지속 확인되며 메르가 직접 분할 매수를 밝힌 포지션을 10% 유지함. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "추가 매수",
+      "key": "etf:KR:305720",
+      "name": "KODEX 2차전지산업",
+      "decision_actor": "AI",
+      "price": 12740.0,
+      "quantity": 4.3139545074128684e-05,
+      "value": 0.5495978042443994,
+      "trade_cost": 0.0016487934127331983,
+      "realized_pnl": 0.0,
+      "target_weight": 5.0,
+      "drift_bps_before": 57.80198743273495,
+      "reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없어 기존 5% 비중을 보유함. / 결정론적 슬리브·변동성·상한 정책 적용"
     }
   ],
   "corporate_events": [
@@ -1280,7 +1310,7 @@
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-10",
+    "last_checked_date": "2026-12-11",
     "last_applied_date": "2026-11-27"
   },
   "snapshots": [
@@ -2900,6 +2930,17 @@
       "realized_pnl": -0.06828706,
       "dividend_income": 0.14591965,
       "cumulative_costs": 0.21597782
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "closing",
+      "cash": 65.41379253,
+      "invested_value": 29.69972198,
+      "total_value": 95.11351452,
+      "return_pct": -4.88648548,
+      "realized_pnl": -0.06555753,
+      "dividend_income": 0.14591965,
+      "cumulative_costs": 0.21998536
     }
   ],
   "legacy_epochs": [
