@@ -613,7 +613,14 @@ def _post_brief_lines(post_briefs: dict) -> list[str]:
 
 def _insight_heading(state: dict, post_briefs: dict | None) -> str:
     """Mark portfolio insights that come from an earlier adopted decision."""
-    last = str(state.get("last_rebalanced_date") or "")[:10]
+    # Insights are replaced by every adopted decision, rebalance or not, so the
+    # newest decision_history date marks them; last_rebalanced_date does not.
+    decided = [
+        str(item.get("decision_date") or "")[:10]
+        for item in state.get("decision_history", []) or []
+        if isinstance(item, dict)
+    ]
+    last = max([value for value in decided if value] or [str(state.get("last_rebalanced_date") or "")[:10]])
     reference = str((post_briefs or {}).get("end") or "")[:10]
     if not last or not reference or last >= reference:
         return "*투자 인사이트*"

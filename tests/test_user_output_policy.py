@@ -188,6 +188,17 @@ class RecentPostBriefTest(unittest.TestCase):
 
         self.assertIn(f"ℹ️ {note}", summary)
 
+    def test_insight_age_uses_latest_adopted_decision_not_rebalance_date(self):
+        state = _state([_item()])
+        state["last_rebalanced_date"] = "2026-12-10"
+        state["decision_history"] = [{"decision_date": "2026-12-10"}, {"decision_date": "2026-12-11"}]
+        state["insights"] = [{"title": "논지", "summary": "요약", "investment_implication": "조건"}]
+        briefs = recent_post_briefs([], date(2026, 12, 12))
+
+        summary = build_structured_summary(state, "2026-12-12", _performance([]), post_briefs=briefs)
+
+        self.assertIn("마지막 AI 판단 2026-12-11, 1일 전 기준", summary)
+
     def test_telegram_lists_new_watchlist_ideas(self):
         state = _state([_item()])
         state["watchlist"] = [{"thesis_id": "t1", "name": "양자내성암호", "observation_reason": "PQC 전환 관찰"}]
