@@ -24,6 +24,8 @@ from gemini_utils import (
     generate_content_with_retry,
     is_permanent_error,
     is_transient_error,
+    operator_action_reason,
+    record_operator_action,
 )
 from runtime_modes import REBALANCE_SOURCE_WINDOW_DAYS
 
@@ -546,6 +548,8 @@ def _summary_fields(content: str, title: str, source_key: str = "") -> dict:
         message = str(exc)
         if not is_transient_error(message) and not is_permanent_error(message):
             raise
+        # Token counting fails outside the shared retry wrapper.
+        record_operator_action(message)
         print(f"      글별 요약 API 실패, 보류: {type(exc).__name__}: {exc}")
         return _deferred_summary_fields(exc)
     return {
@@ -571,6 +575,10 @@ def _retry_count(post: dict) -> int:
 
 def _summary_retry_due(post: dict, now: datetime) -> bool:
     """Return whether a deferred summary may consume this run's retry slot."""
+    if operator_action_reason(post.get("summary_error", "")):
+        # The cooldown protects a busy API.  A billing/key/model error ends the
+        # moment it is fixed, and the run stops at the first failed retry.
+        return True
     next_retry = post.get("summary_next_retry_at")
     if not isinstance(next_retry, str) or not next_retry.strip():
         # Legacy deferred cache entries predate retry scheduling.  They remain

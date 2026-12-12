@@ -9,8 +9,11 @@ from gemini_utils import (
     RATE_LIMIT_ERROR,
     TRANSIENT_ERROR,
     classify_gemini_error,
+    clear_operator_action,
     generate_content_with_retry,
+    get_operator_action,
     is_transient_error,
+    operator_action_reason,
 )
 
 
@@ -28,6 +31,35 @@ class GeminiUtilsTest(unittest.TestCase):
         self.assertEqual(classify_gemini_error("404 NOT_FOUND model"), PERMANENT_ERROR)
         self.assertEqual(classify_gemini_error("429 RESOURCE_EXHAUSTED"), RATE_LIMIT_ERROR)
         self.assertEqual(classify_gemini_error("503 UNAVAILABLE"), TRANSIENT_ERROR)
+
+    def test_operator_action_is_separate_from_busy_and_quota_errors(self):
+        credit = "402 RESOURCE_EXHAUSTED. Your prepayment credits are depleted."
+        self.assertIn("결제·크레딧", operator_action_reason(credit))
+        self.assertEqual(classify_gemini_error(credit), PERMANENT_ERROR)
+        self.assertIn("키·권한", operator_action_reason("403 PERMISSION_DENIED"))
+        self.assertIn("키·권한", operator_action_reason("400 INVALID_ARGUMENT. API key not valid."))
+        self.assertIn("모델", operator_action_reason("404 NOT_FOUND model"))
+        self.assertIn("모델", operator_action_reason("429 RESOURCE_EXHAUSTED quota, limit: 0, model: x"))
+        for message in (
+            "503 UNAVAILABLE high demand",
+            "429 RESOURCE_EXHAUSTED quota exceeded, limit: 20, model: x",
+            "400 INVALID_ARGUMENT schema",
+            "Read timeout",
+        ):
+            self.assertEqual(operator_action_reason(message), "")
+
+    def test_credit_depletion_is_recorded_without_retry(self):
+        self.addCleanup(clear_operator_action)
+        clear_operator_action()
+        client = Mock()
+        client.models.generate_content.side_effect = RuntimeError(
+            "402 RESOURCE_EXHAUSTED. prepayment credits are depleted"
+        )
+        with patch("gemini_utils.wait_for_model_slot"), self.assertRaisesRegex(RuntimeError, PERMANENT_ERROR):
+            generate_content_with_retry(client, "credit-test-model", "x", None)
+
+        self.assertEqual(client.models.generate_content.call_count, 1)
+        self.assertIn("결제·크레딧", get_operator_action())
 
     def test_permanent_model_error_is_not_retried(self):
         client = Mock()

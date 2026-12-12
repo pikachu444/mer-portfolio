@@ -15,3 +15,6 @@
 
 판단 반영 직전 `main.py`는 `isolate_incompatible_verified_links`로 검증된 보유 종목에 미검증 신호를 붙인 판단만 빼고
 (그 종목은 기존 상태 유지) 나머지를 `apply_analysis_decision`에 넘긴다. 격리 내역은 `decision_rejected_*.json`에 기록된다.
+
+AI 상태 경고: `gemini_utils`가 운영 조치가 필요한 오류를 기록하고, `main._build_ai_status`가 마지막 판단일과 함께
+`run_status.json`의 `ai_status`로 저장한다. Telegram 맨 위 경고와 워크플로 `Enforce AI availability` 단계가 이 값을 쓴다.

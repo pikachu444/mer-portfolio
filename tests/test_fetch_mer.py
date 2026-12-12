@@ -394,6 +394,16 @@ class FetchMerTest(unittest.TestCase):
         # a newly pending investment signal.
         self.assertTrue(all(item["analysis_status"] == "legacy_untracked" for item in posts))
 
+    def test_operator_error_ignores_cooldown_so_a_fixed_key_recovers_immediately(self):
+        from fetch_mer import _summary_retry_due
+
+        now = datetime(2026, 12, 10, 0, 17)
+        post = {"summary_next_retry_at": "2026-12-16T00:00:00"}
+        self.assertFalse(_summary_retry_due({**post, "summary_error": "503 UNAVAILABLE"}, now))
+        self.assertTrue(
+            _summary_retry_due({**post, "summary_error": "402 RESOURCE_EXHAUSTED. credits"}, now)
+        )
+
     def test_refresh_recent_summary_cache_honors_deferred_retry_cooldown(self):
         now = datetime(2026, 7, 13, 0, 0, 0)
         posts = [post("2026-07-10", "https://blog.naver.com/ranto28/223456789012")]

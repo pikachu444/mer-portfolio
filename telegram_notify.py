@@ -611,7 +611,31 @@ def _post_brief_lines(post_briefs: dict) -> list[str]:
     return lines
 
 
-def _insight_heading(state: dict, post_briefs: dict | None) -> str:
+def _ai_status_lines(ai_status: dict | None) -> list[str]:
+    """Warn at the very top when the AI part of the report is not working."""
+    status = ai_status or {}
+    lines = []
+    if status.get("operator_action"):
+        lines.append(f"🚨 *AI 분석 중단*: {status['operator_action']}")
+    if status.get("decision_stale"):
+        lines.append(
+            f"⚠️ AI 판단이 {status['decision_age_days']}일째 갱신되지 않았습니다 "
+            f"(마지막 판단 {status['last_decision_date']})."
+        )
+        waiting = status.get("waiting_posts") or 0
+        lines.append(
+            f"  분석을 기다리는 글이 {waiting}건 있습니다."
+            if waiting
+            else "  그동안 분석할 새 투자 글이 없었습니다. 블로그에 새 글이 있다면 수집 오류입니다."
+        )
+    return lines + [""] if lines else []
+
+
+def _insight_heading(
+    state: dict,
+    post_briefs: dict | None,
+    ai_status: dict | None = None,
+) -> str:
     """Mark portfolio insights that come from an earlier adopted decision."""
     # Insights are replaced by every adopted decision, rebalance or not, so the
     # newest decision_history date marks them; last_rebalanced_date does not.
@@ -620,6 +644,7 @@ def _insight_heading(state: dict, post_briefs: dict | None) -> str:
         for item in state.get("decision_history", []) or []
         if isinstance(item, dict)
     ]
+    decided.append(str((ai_status or {}).get("last_decision_date") or ""))
     last = max([value for value in decided if value] or [str(state.get("last_rebalanced_date") or "")[:10]])
     reference = str((post_briefs or {}).get("end") or "")[:10]
     if not last or not reference or last >= reference:
@@ -642,6 +667,7 @@ def build_structured_summary(
     run_label: str | None = None,
     insight_limit: int = 3,
     post_briefs: dict | None = None,
+    ai_status: dict | None = None,
 ) -> str:
     """Build the compact, article-first Telegram briefing."""
 
@@ -657,7 +683,8 @@ def build_structured_summary(
     def pct(value: Any) -> str:
         return "집계 전" if value is None else f"{float(value):.2f}%"
 
-    lines = ["📌 *메르AI 투자 브리핑*", f"기준일: {today_str}"]
+    lines = _ai_status_lines(ai_status)
+    lines += ["📌 *메르AI 투자 브리핑*", f"기준일: {today_str}"]
     if output.get("status_note"):
         lines.append(f"ℹ️ {output['status_note']}")
     if state.get("policy_correction_notice"):
@@ -680,7 +707,7 @@ def build_structured_summary(
         else:
             lines.append("• 새 투자 관련 글 없음")
 
-    lines += ["", _insight_heading(state, post_briefs)]
+    lines += ["", _insight_heading(state, post_briefs, ai_status)]
     if insights:
         for item in insights[: max(1, insight_limit)]:
             lines.append(f"• {item.get('title', '핵심 논지')}: {item.get('investment_implication', '')}")
@@ -767,6 +794,7 @@ def send_structured_summary(
     include_dashboard_link: bool = True,
     run_label: str | None = None,
     post_briefs: dict | None = None,
+    ai_status: dict | None = None,
 ) -> bool:
     token, chat_id = _get_credentials()
     if not token or not chat_id:
@@ -790,6 +818,7 @@ def send_structured_summary(
             run_label=run_label,
             insight_limit=insight_limit,
             post_briefs=post_briefs,
+            ai_status=ai_status,
         )
         summary = candidate
         if len(candidate) <= MAX_MSG_LEN:

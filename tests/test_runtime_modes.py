@@ -238,6 +238,28 @@ class RuntimeModesTest(unittest.TestCase):
         self.assertFalse(receipt["telegram_delivery_deferred"])
         self.assertFalse(receipt["telegram_delivery_accepted"])
 
+    def test_ai_status_becomes_stale_on_third_day_and_counts_regular_decisions(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "decision_latest.json"
+            # A regular run can adopt insights without any holding decision.
+            path.write_text('{"analysis_date": "2026-12-11"}', encoding="utf-8")
+            state = {"decision_history": [{"decision_date": "2026-12-01"}]}
+            posts = [
+                {"analysis_status": "pending"},
+                {"summary_status": "deferred"},
+                {"analysis_status": "expired", "summary_status": "expired"},
+                {"analysis_status": "completed", "summary_status": "ok"},
+            ]
+            with patch.object(main, "DECISION_PATH", path), \
+                 patch.object(main, "load_cached_posts", return_value=posts):
+                second = main._build_ai_status(state, datetime(2026, 12, 13, 0, 17))
+                third = main._build_ai_status(state, datetime(2026, 12, 14, 0, 17))
+
+        self.assertEqual(second["last_decision_date"], "2026-12-11")
+        self.assertFalse(second["decision_stale"])
+        self.assertTrue(third["decision_stale"])
+        self.assertEqual(third["waiting_posts"], 2)
+
     def test_live_action_defers_telegram_until_workflow_persists_output(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             report_path = Path(temp_dir) / "report.md"

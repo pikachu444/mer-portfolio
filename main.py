@@ -269,6 +269,42 @@ def _recent_post_briefs(today: datetime) -> dict:
     return recent_post_briefs(load_cached_posts(), today.date())
 
 
+AI_DECISION_STALE_DAYS = 3
+
+
+def _build_ai_status(state: dict, today: datetime) -> dict:
+    """Describe AI health for the report top and the final Actions result."""
+    from gemini_utils import get_operator_action
+
+    # A regular run may adopt insights without any holding decision, so the
+    # committed decision file is checked as well as the holding history.
+    dates = [
+        str(item.get("decision_date") or "")[:10]
+        for item in state.get("decision_history", []) or []
+    ]
+    if DECISION_PATH.exists():
+        latest = json.loads(DECISION_PATH.read_text(encoding="utf-8"))
+        dates.append(str(latest.get("analysis_date") or "")[:10])
+    last = max((value for value in dates if value), default="")
+    age = (today.date() - datetime.fromisoformat(last).date()).days if last else None
+    waiting = sum(
+        1
+        for post in load_cached_posts()
+        if post.get("analysis_status") != "expired"
+        and (
+            post.get("analysis_status") == "pending"
+            or post.get("summary_status") == "deferred"
+        )
+    )
+    return {
+        "operator_action": get_operator_action(),
+        "last_decision_date": last,
+        "decision_age_days": age,
+        "decision_stale": age is not None and age >= AI_DECISION_STALE_DAYS,
+        "waiting_posts": waiting,
+    }
+
+
 def _send_user_report(
     png_path: Path | None,
     state: dict,
@@ -278,6 +314,7 @@ def _send_user_report(
     no_changes: bool = False,
     status_note: str = "",
     run_label: str | None = None,
+    ai_status: dict | None = None,
 ) -> bool:
     """Deliver both Telegram artifacts or make the Action visibly fail.
 
@@ -304,6 +341,7 @@ def _send_user_report(
         include_dashboard_link=RUN_POLICY.persist_operating_state,
         run_label=run_label or _delivery_run_label(),
         post_briefs=_recent_post_briefs(today),
+        ai_status=ai_status,
     )
     if photo_ok and summary_ok:
         return True
@@ -338,6 +376,7 @@ def _write_run_status(
     delivery_deferred: bool,
     delivery_accepted: bool | None,
     status_note: str,
+    ai_status: dict | None = None,
 ) -> None:
     """Persist an Actions-only receipt after state and report generation complete.
 
@@ -366,6 +405,7 @@ def _write_run_status(
             else None
         ),
         "status_note": str(status_note or "")[:2_000],
+        "ai_status": ai_status or {},
     }
     RUN_STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
     temporary = RUN_STATUS_PATH.with_suffix(".json.tmp")
@@ -389,6 +429,9 @@ def _finalize_user_report(
 ) -> int:
     """Deliver a generated report and record a safe Actions completion receipt."""
     effective_label = run_label or _delivery_run_label()
+    ai_status = _build_ai_status(state, today)
+    if ai_status["operator_action"]:
+        print(f"  !! AI 분석 중단, 운영 조치 필요: {ai_status['operator_action']}")
     delivery_required = bool(RUN_POLICY.send_telegram)
     delivery_deferred = (
         delivery_required and _defer_telegram_delivery_to_workflow()
@@ -409,6 +452,7 @@ def _finalize_user_report(
             no_changes=no_changes,
             status_note=status_note,
             run_label=effective_label,
+            ai_status=ai_status,
         )
     _write_run_status(
         today=today,
@@ -420,6 +464,7 @@ def _finalize_user_report(
         delivery_deferred=delivery_deferred,
         delivery_accepted=delivery_accepted,
         status_note=status_note,
+        ai_status=ai_status,
     )
     return (
         TELEGRAM_DELIVERY_FAILURE_EXIT_CODE
@@ -905,6 +950,8 @@ def main() -> int:
 
     try:
         _reset_run_status()
+        from gemini_utils import clear_operator_action
+        clear_operator_action()
         state = _load_state()
         if RUN_MODE == "verify":
             return _run_no_change_update(

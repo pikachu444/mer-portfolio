@@ -36,6 +36,50 @@ DEFAULT_MIN_INTERVAL = 8.0
 
 _last_call_at = defaultdict(float)
 
+# Errors that only the operator can fix.  Waiting or retrying never helps.
+_OPERATOR_ACTIONS = (
+    (
+        re.compile(r"\b402\s+[A-Z_]{4,}|prepayment credits|credits are depleted", re.IGNORECASE),
+        "Gemini 결제·크레딧 문제 (AI Studio에서 결제 상태 또는 API 키 확인 필요)",
+    ),
+    (
+        re.compile(
+            r"\b40[13]\s+[A-Z_]{4,}|permission_denied|unauthenticated|"
+            r"api_key_invalid|api key not valid|api key expired",
+            re.IGNORECASE,
+        ),
+        "Gemini API 키·권한 문제 (GitHub Secret의 GEMINI_API_KEY 확인 필요)",
+    ),
+    (
+        re.compile(r"\b404\s+[A-Z_]{4,}|\blimit:\s*0\b", re.IGNORECASE),
+        "Gemini 모델을 사용할 수 없음 (모델 종료 또는 무료 제공 중단, 모델 설정 변경 필요)",
+    ),
+)
+_operator_action = ""
+
+
+def operator_action_reason(message: str) -> str:
+    """Return a user-facing cause when only the operator can fix the error."""
+    for pattern, reason in _OPERATOR_ACTIONS:
+        if pattern.search(str(message or "")):
+            return reason
+    return ""
+
+
+def record_operator_action(message: str) -> None:
+    """Remember the first operator-only failure seen in this process."""
+    global _operator_action
+    _operator_action = _operator_action or operator_action_reason(message)
+
+
+def get_operator_action() -> str:
+    return _operator_action
+
+
+def clear_operator_action() -> None:
+    global _operator_action
+    _operator_action = ""
+
 
 def get_min_interval(model: str) -> float:
     return MODEL_MIN_INTERVALS.get(model, DEFAULT_MIN_INTERVAL)
@@ -48,6 +92,8 @@ def is_rate_limit_error(message: str) -> bool:
 
 def is_permanent_error(message: str) -> bool:
     """Return true for configuration/auth/model errors that retries cannot fix."""
+    if operator_action_reason(message):
+        return True
     msg = message.lower()
     return any(
         token in msg
@@ -170,6 +216,7 @@ def mark_model_called(model: str) -> None:
 
 def _raise_classified_error(model: str, message: str, error: Exception) -> None:
     category = classify_gemini_error(message)
+    record_operator_action(message)
     raise RuntimeError(f"{category} model={model}: {message}") from error
 
 

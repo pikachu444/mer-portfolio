@@ -421,6 +421,9 @@ jobs:
               run_label = str(receipt.get("run_label") or receipt.get("mode") or os.environ["RUN_MODE"])
               no_changes = receipt.get("no_changes") is True
               status_note = str(receipt.get("status_note") or "")
+              ai_status = receipt.get("ai_status")
+              if not isinstance(ai_status, dict):
+                  raise ValueError("invalid_ai_status")
               posts = json.loads(output_file("posts_db.json", "posts_db").read_text(encoding="utf-8"))
               if not isinstance(posts, list):
                   raise ValueError("invalid_posts_db")
@@ -443,6 +446,7 @@ jobs:
               include_dashboard_link=True,
               run_label=run_label,
               post_briefs=post_briefs,
+              ai_status=ai_status,
           )
           if not (photo_ok and summary_ok):
               missing = []
@@ -589,6 +593,25 @@ jobs:
             echo "::error::The analysis step failed before a validated live report/state receipt was available."
           fi
           exit 1
+
+      - name: Enforce AI availability
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' }}
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+
+          with open("output/run_status.json", encoding="utf-8") as handle:
+              ai_status = json.load(handle)["ai_status"]
+          if ai_status["operator_action"]:
+              print(f"::error::AI analysis stopped, operator action required: {ai_status['operator_action']}")
+              sys.exit(1)
+          if ai_status["decision_stale"]:
+              print(
+                  f"::warning::No AI decision adopted for {ai_status['decision_age_days']} days "
+                  f"(last: {ai_status['last_decision_date']}, waiting posts: {ai_status['waiting_posts']})"
+              )
+          PY
 
       - name: Write run summary
         if: ${{ always() }}

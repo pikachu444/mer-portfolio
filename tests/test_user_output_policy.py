@@ -199,6 +199,28 @@ class RecentPostBriefTest(unittest.TestCase):
 
         self.assertIn("마지막 AI 판단 2026-12-11, 1일 전 기준", summary)
 
+    def test_telegram_warns_first_when_ai_is_stopped_or_stale(self):
+        status = {
+            "operator_action": "Gemini 결제·크레딧 문제",
+            "last_decision_date": "2026-10-09",
+            "decision_age_days": 62,
+            "decision_stale": True,
+            "waiting_posts": 25,
+        }
+        summary = build_structured_summary(
+            _state([_item()]), "2026-12-10", _performance([]), ai_status=status
+        )
+
+        self.assertTrue(summary.startswith("🚨 *AI 분석 중단*: Gemini 결제·크레딧 문제"))
+        self.assertIn("AI 판단이 62일째 갱신되지 않았습니다 (마지막 판단 2026-10-09)", summary)
+        self.assertIn("기다리는 글이 25건", summary)
+
+        healthy = {**status, "operator_action": "", "decision_stale": False}
+        summary = build_structured_summary(
+            _state([_item()]), "2026-12-10", _performance([]), ai_status=healthy
+        )
+        self.assertTrue(summary.startswith("📌 *메르AI 투자 브리핑*"))
+
     def test_telegram_lists_new_watchlist_ideas(self):
         state = _state([_item()])
         state["watchlist"] = [{"thesis_id": "t1", "name": "양자내성암호", "observation_reason": "PQC 전환 관찰"}]
