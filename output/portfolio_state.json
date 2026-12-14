@@ -9,7 +9,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -70,7 +70,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "일론 머스크의 뇌 임플란트, 뉴럴링크 근황",
@@ -78,16 +78,16 @@
           "published_date": "2026-12-04"
         },
         {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "메모리 과점 구조 및 주요 파트너십(뉴럴링크 차세대 칩 파운드리 공급 등) 모멘텀을 감안하여 기존 코어 비중 유지.",
+      "change_reason": "메모리 가격 고점 논란과 마이크론 가이던스 확인 필요성 속에서도 메모리 과점 구조 및 파운드리 확장성이 유지되므로 기존 코어 비중 보유.",
       "allocation_role": "core",
       "source_scope": "previous_decision",
       "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
@@ -97,7 +97,8 @@
         "외국인 수급 유출입에 따른 변동성"
       ],
       "linked_insight_ids": [
-        "INSIGHT-20261211-1"
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
       ],
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
@@ -121,9 +122,7 @@
         "recency": 0.9
       },
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [
-        "sig_5d4d22fd5dd95f096d6eeca7e6c320b460e2d931e22ef252b5e3ff64e1347beb"
-      ],
+      "rejected_linked_signal_ids": [],
       "allocation_method": "deterministic_risk_adjusted_v1",
       "policy_action": "비중축소",
       "policy_change_reason": "슬리브·품질·변동성·MDD·집중도 한도 적용 / 일반 거래 총 명목 15% 회전율 상한 적용"
@@ -136,7 +135,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자)",
@@ -144,16 +143,16 @@
           "published_date": "2026-12-07"
         },
         {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "솔리다임 투자 철회로 대규모 CAPEX 부담을 철회하고 HBM 주도권에 집중하는 재무 유연성이 유지되므로 기존 5% 보유.",
+      "change_reason": "NAND 가격 우려에도 불구하고 HBM 주도권과 CAPEX 절감을 통한 현금흐름 보존 논지가 유효하여 기존 5% 비중을 보유함.",
       "allocation_role": "satellite",
       "source_scope": "source_named_security",
       "investment_rationale": "대규모 설비투자 축소로 리스크 관리 역량 입증 및 독보적 HBM/DRAM 지배력 유효.",
@@ -164,7 +163,8 @@
       ],
       "linked_insight_ids": [
         "INSIGHT-20261210-3",
-        "INSIGHT-20261211-1"
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
       ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
@@ -189,9 +189,7 @@
         "sig_72709e9b66b5708c5c911ec0c295292e60f9a4dd87499d1efdce03b1fb51c296"
       ],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [
-        "sig_63e50b93b8fd24da846ffa356d8814893f750d0b70923db5b0beeca1ea969589"
-      ]
+      "rejected_linked_signal_ids": []
     },
     {
       "name": "KODEX 2차전지산업",
@@ -201,13 +199,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없어 기존 5% 비중을 보유함.",
+      "change_reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없으므로 기존 5% 비중 보유.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
@@ -248,7 +246,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리)",
@@ -260,7 +258,7 @@
       "previous_weight": 7.0,
       "proposed_weight": 7.0,
       "weight_source": "AI 제안",
-      "change_reason": "연준의 금리 인상 및 고금리 장기화 기조로 은행의 NIM 안정성과 배당 메리트가 지지되므로 기존 7%를 유지함.",
+      "change_reason": "고금리 기조 유지와 NIM 안정성 및 고배당 메리트가 지속되므로 기존 7% 비중 보유.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
@@ -304,13 +302,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
       "proposed_weight": 3.0,
       "weight_source": "AI 제안",
-      "change_reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없으므로 기존 비중을 유지함.",
+      "change_reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없으므로 기존 비중 유지.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
@@ -352,29 +350,19 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?",
           "url": "https://blog.naver.com/ranto28/224509383397?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-08"
-        },
-        {
-          "title": "30년물 미국국채 입찰결과도 뜯어보자",
-          "url": "https://blog.naver.com/ranto28/224435867065?fromRss=true&trackingCode=rss",
-          "published_date": "2026-10-08"
-        },
-        {
-          "title": "미국국채를 매수하는 단골 고객이 약해지고 있다.",
-          "url": "https://blog.naver.com/ranto28/224426600100?fromRss=true&trackingCode=rss",
-          "published_date": "2026-09-30"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 10.0,
       "proposed_weight": 10.0,
       "weight_source": "메르 직접 발언 기반",
-      "change_reason": "해외 지정학 및 유럽 국채 불안으로 미국 국채 간접입찰 수요 탄탄함이 지속 확인되며 메르가 직접 분할 매수를 밝힌 포지션을 10% 유지함.",
+      "change_reason": "유럽 재정 불안과 지정학 변동 속에 무위험 자산 입찰 수요 탄탄함이 지속 입증되어 메르의 직접 매수 포지션 10% 유지.",
       "allocation_role": "defensive",
       "source_scope": "blogger_trade_disclosure",
       "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
@@ -388,9 +376,7 @@
         "INSIGHT-20261210-2",
         "INSIGHT-20261211-2"
       ],
-      "linked_signal_ids": [
-        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
-      ],
+      "linked_signal_ids": [],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
       "issuer_id": "IEF_US_10Y",
       "theme_ids": [
@@ -412,7 +398,9 @@
         "sig_f904b181e5b67eb50578581acbbf04c179ef8af0019f47d0ed3651024f2e4266"
       ],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": []
+      "rejected_linked_signal_ids": [
+        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
+      ]
     }
   ],
   "watchlist": [
@@ -439,7 +427,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-09",
       "latest_evidence_date": "2026-07-31",
-      "watchlist_duration_days": 126,
+      "watchlist_duration_days": 127,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -480,7 +468,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-14",
       "latest_evidence_date": "2026-08-12",
-      "watchlist_duration_days": 121,
+      "watchlist_duration_days": 122,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -520,7 +508,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-20",
-      "watchlist_duration_days": 102,
+      "watchlist_duration_days": 103,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -573,7 +561,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-30",
-      "watchlist_duration_days": 102,
+      "watchlist_duration_days": 103,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -612,7 +600,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-07",
-      "watchlist_duration_days": 95,
+      "watchlist_duration_days": 96,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -652,7 +640,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 95,
+      "watchlist_duration_days": 96,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -692,7 +680,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 95,
+      "watchlist_duration_days": 96,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -730,7 +718,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-09-21",
-      "watchlist_duration_days": 77,
+      "watchlist_duration_days": 78,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -775,12 +763,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 77,
+      "watchlist_duration_days": 78,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "물류망 경쟁력과 일시적 서버 장애에 따른 복구 속도 및 고객 락인력을 지속 모니터링함.",
+      "observation_reason": "서버 장애에 따른 일시적 물류 올스톱 여파 및 풀필먼트 지배력 복원력을 주시함.",
       "linked_signal_ids": [
         "sig_4a30107f891d2c839731d2481313793e86bb6b99faed48ca8eded8846c3d9637"
       ],
@@ -815,7 +803,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-29",
       "latest_evidence_date": "2026-09-28",
-      "watchlist_duration_days": 75,
+      "watchlist_duration_days": 76,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -853,7 +841,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-30",
       "latest_evidence_date": "2026-09-29",
-      "watchlist_duration_days": 74,
+      "watchlist_duration_days": 75,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -892,7 +880,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 77,
+      "watchlist_duration_days": 78,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -938,7 +926,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-10",
       "latest_evidence_date": "2026-12-06",
-      "watchlist_duration_days": 3,
+      "watchlist_duration_days": 4,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -987,7 +975,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-12-10",
-      "watchlist_duration_days": 95,
+      "watchlist_duration_days": 96,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1009,6 +997,88 @@
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-10",
       "expires_on": "2027-05-27",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "마이크론",
+      "code": "MU",
+      "market": "US",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "basis": "종목 분석",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
+        }
+      ],
+      "source_mentioned": true,
+      "watchlist_entry_date": "2026-12-14",
+      "latest_evidence_date": "2026-12-13",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "source_named_security",
+      "observation_reason": "12월 18일 실적 발표에서 제시될 차기 매출총이익률 가이던스(86.25% 기준) 및 장기공급계약(LTA) 확대 여부를 통한 메모리 반도체 가격 사이클을 모니터링함.",
+      "linked_signal_ids": [
+        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
+        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
+      ],
+      "thesis_id": "thesis_ff6e8e4ea4bb1a76eea61b2c",
+      "watchlist_kind": "cyclical",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
+        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-13",
+      "expires_on": "2027-03-05",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "Pickle, Inc.",
+      "code": "",
+      "market": "US",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "basis": "종목 분석",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "피클 이야기",
+          "url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
+        }
+      ],
+      "source_mentioned": true,
+      "watchlist_entry_date": "2026-12-14",
+      "latest_evidence_date": "2026-12-14",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "source_named_security",
+      "observation_reason": "AI 비서 서비스인 피클의 기업-고객 간 대리 자동화 시장 창출 및 기업들의 AI 대리 상담 제한 차단 정책 간의 충돌 구도를 모니터링함.",
+      "linked_signal_ids": [
+        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
+      ],
+      "thesis_id": "thesis_7d7b7885af82f053c67662d1",
+      "watchlist_kind": "structural",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-14",
+      "expires_on": "2027-05-31",
       "archived_date": null,
       "archive_reason": null
     }
@@ -13280,47 +13350,447 @@
       ],
       "decision_model_id": "gemini-3.6-flash",
       "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "한화오션",
+      "code": "042660",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "알래스카 LNG 프로젝트에 대해 알아보자",
+          "url": "https://blog.naver.com/ranto28/224428298482?fromRss=true&trackingCode=rss",
+          "published_date": "2026-10-01"
+        }
+      ],
+      "source_mentioned": false,
+      "previous_weight": 1.5,
+      "proposed_weight": 1.5,
+      "weight_source": "AI 제안",
+      "change_reason": "LNG 수송선 및 특수선/MRO 수주 파이프라인 논지가 유지되고 있으므로 기존 비중을 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "글로벌 지정학 위기 및 미 알래스카 LNG 해상 인프라 수주 가능성 장기 보존.",
+      "current_entry_reason": "특수선/MRO 경쟁력에 기반한 세터라이트 성장 포지션 지지.",
+      "key_risks": [
+        "조선 가공 인력 수급 병목 현상",
+        "알래스카 프로젝트 FID 추진 지연 가능성"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261009-2"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
+      "issuer_id": "HANWHA_OCEAN",
+      "theme_ids": [
+        "naval_mro_defense",
+        "lng_carriers"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.7,
+        "causality": 0.8,
+        "catalyst": 0.7,
+        "confirmation": 0.7,
+        "invalidation": 0.5,
+        "recency": 0.8
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_801c6b21e36a044835339691ccadb7cc6de20303a7db303fadf7932baee6c88f"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "삼성전자",
+      "code": "005930",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "일론 머스크의 뇌 임플란트, 뉴럴링크 근황",
+          "url": "https://blog.naver.com/ranto28/224504751534?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-04"
+        },
+        {
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 1.5,
+      "proposed_weight": 1.5,
+      "weight_source": "AI 제안",
+      "change_reason": "메모리 가격 고점 논란과 마이크론 가이던스 확인 필요성 속에서도 메모리 과점 구조 및 파운드리 확장성이 유지되므로 기존 코어 비중 보유.",
+      "allocation_role": "core",
+      "source_scope": "previous_decision",
+      "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
+      "current_entry_reason": "국내 테크 코어 포지션으로서 밸류에이션 하단 지지 매력 유효.",
+      "key_risks": [
+        "대중 반도체 장비 통제 장기화 리스크",
+        "외국인 수급 유출입에 따른 변동성"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_d440cb53229e025ace44361f",
+      "issuer_id": "SAMSUNG_ELECTRONICS",
+      "theme_ids": [
+        "memory_semiconductors",
+        "shareholder_return"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.8,
+        "causality": 0.8,
+        "catalyst": 0.9,
+        "confirmation": 0.8,
+        "invalidation": 0.5,
+        "recency": 0.9
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_ad2170fd380757f5f112202a0ac941ea2eacfc278ef655d2d973541fbde830df"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "SK하이닉스",
+      "code": "000660",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자)",
+          "url": "https://blog.naver.com/ranto28/224507167574?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-07"
+        },
+        {
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 5.0,
+      "proposed_weight": 5.0,
+      "weight_source": "AI 제안",
+      "change_reason": "NAND 가격 우려에도 불구하고 HBM 주도권과 CAPEX 절감을 통한 현금흐름 보존 논지가 유효하여 기존 5% 비중을 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "source_named_security",
+      "investment_rationale": "대규모 설비투자 축소로 리스크 관리 역량 입증 및 독보적 HBM/DRAM 지배력 유효.",
+      "current_entry_reason": "투자 철회를 통한 현금 흐름 보존과 초고성능 메모리 집중 효과 선호.",
+      "key_risks": [
+        "낸드 플래시 가격 추가 하락에 따른 손익 영향",
+        "중국 다롄 공장 장비 업그레이드 제한 리스크"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261210-3",
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
+      "issuer_id": "SK_HYNIX",
+      "theme_ids": [
+        "memory_semiconductors",
+        "shareholder_return"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.8,
+        "causality": 0.9,
+        "catalyst": 0.9,
+        "confirmation": 0.8,
+        "invalidation": 0.6,
+        "recency": 0.9
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_b0812f75a9616ba8e4f75e9487de58939c5cdb5d359161dd9478861b75f9c410",
+        "sig_72709e9b66b5708c5c911ec0c295292e60f9a4dd87499d1efdce03b1fb51c296"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 2차전지산업",
+      "code": "305720",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [],
+      "source_mentioned": false,
+      "previous_weight": 5.0,
+      "proposed_weight": 5.0,
+      "weight_source": "AI 제안",
+      "change_reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없으므로 기존 5% 비중 보유.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
+      "current_entry_reason": "핵심 셀 업체의 구조적 과점력 관망.",
+      "key_risks": [
+        "전기차 수요 회복 속도 지연",
+        "원자재 유통 가격 하락 우려"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
+      "issuer_id": "SAMSUNG_SDI_LG_ENS_SK_ON",
+      "theme_ids": [
+        "battery_regulatory_benefit"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.7,
+        "causality": 0.8,
+        "catalyst": 0.7,
+        "confirmation": 0.6,
+        "invalidation": 0.5,
+        "recency": 0.8
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_3de60dd2e605343b1d57923b550b5dfa91c3e238ae725c4ed35cfa17bc3e3c0b"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 은행",
+      "code": "091170",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리)",
+          "url": "https://blog.naver.com/ranto28/224510675510?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-09"
+        }
+      ],
+      "source_mentioned": false,
+      "previous_weight": 7.0,
+      "proposed_weight": 7.0,
+      "weight_source": "AI 제안",
+      "change_reason": "고금리 기조 유지와 NIM 안정성 및 고배당 메리트가 지속되므로 기존 7% 비중 보유.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
+      "current_entry_reason": "매파적 통화정책 사이클에서 자산 방어력 지속 주시.",
+      "key_risks": [
+        "가계 및 자영업 차주 대손 부담 증가",
+        "금융당국의 예대금리 차 규제 및 수수료 통제"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261210-1"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
+      "issuer_id": "KODEX_BANKS",
+      "theme_ids": [
+        "banking_deregulation",
+        "interest_rate_upcycle"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.8,
+        "causality": 0.8,
+        "catalyst": 0.8,
+        "confirmation": 0.8,
+        "invalidation": 0.6,
+        "recency": 0.8
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_2d653a55b8db675f42bf0499d05631af76cc1fb1747bb6a4ddb006be38d28c01"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 은선물(H)",
+      "code": "233160",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [],
+      "source_mentioned": false,
+      "previous_weight": 3.0,
+      "proposed_weight": 3.0,
+      "weight_source": "AI 제안",
+      "change_reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없으므로 기존 비중 유지.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
+      "current_entry_reason": "산업용 대체재 전환 장벽이 지속되는 동인 확인 관망.",
+      "key_risks": [
+        "고금리 장기화에 따른 원자재 단기 변동성",
+        "은 박막 정밀 가공 기술 도입에 따른 세대당 사용량 축소"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_2a0301e7cc713d74708d03be",
+      "issuer_id": "KODEX_SILVER",
+      "theme_ids": [
+        "commodity_deficit",
+        "ai_hardware_materials"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.8,
+        "causality": 0.8,
+        "catalyst": 0.8,
+        "confirmation": 0.7,
+        "invalidation": 0.5,
+        "recency": 0.8
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_39123850642707242596d046adaa2a15235ed6a86bf25477b55ae5a80d9efd97"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "미국국채 10년물",
+      "code": "IEF",
+      "market": "US",
+      "asset_type": "etf",
+      "decision_actor": "메르",
+      "action": "보유",
+      "basis": "직접 발언",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?",
+          "url": "https://blog.naver.com/ranto28/224509383397?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-08"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 10.0,
+      "proposed_weight": 10.0,
+      "weight_source": "메르 직접 발언 기반",
+      "change_reason": "유럽 재정 불안과 지정학 변동 속에 무위험 자산 입찰 수요 탄탄함이 지속 입증되어 메르의 직접 매수 포지션 10% 유지.",
+      "allocation_role": "defensive",
+      "source_scope": "blogger_trade_disclosure",
+      "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
+      "current_entry_reason": "블로거 직접 매수 진입 공개 및 국채 시장의 강한 하방 안정성 확인.",
+      "key_risks": [
+        "미 재무부의 추가 대규모 국채 발행 재개",
+        "고용지표 재반등 시 금리 상승 압력"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261009-1",
+        "INSIGHT-20261210-2",
+        "INSIGHT-20261211-2"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
+      "issuer_id": "IEF_US_10Y",
+      "theme_ids": [
+        "us_treasury_peak_yield",
+        "defensive_asset_allocation"
+      ],
+      "country_code": "US",
+      "quality_components": {
+        "explicitness": 1.0,
+        "causality": 0.9,
+        "catalyst": 0.9,
+        "confirmation": 0.9,
+        "invalidation": 0.6,
+        "recency": 1.0
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_f904b181e5b67eb50578581acbbf04c179ef8af0019f47d0ed3651024f2e4266"
+      ],
+      "decision_model_id": "gemini-3.6-flash",
+      "rejected_linked_signal_ids": [
+        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
+      ]
     }
   ],
   "insights": [
     {
-      "id": "INSIGHT-20261211-1",
-      "title": "엔비디아 10-Q 보고서 공개와 AI 데이터센터 건설 지연 리스크",
-      "summary": "엔비디아의 3분기 10-Q 보고서 제출을 통해 네오클라우드 파트너사(엔스케일 등)의 자금 조달 난항 및 데이터센터 공사 중단 현상이 확인되었습니다. 엔비디아의 데이터센터 지급보증(1,180억 달러)과 미래지출 약정(5,180억 달러) 급증, 매출채권 회수일수(DSO 64일) 악화는 AI 생태계 전반의 신용 및 투자 이행 리스크가 구체화되고 있음을 시사합니다.",
-      "investment_implication": "AI 하드웨어 생태계의 자금 집행 가시성과 신용 전이 리스크를 점검할 필요가 있으며, 메모리 반도체 공급 망 및 서버 인프라 수주 파트너들의 재무 건전성 모니터링이 요구됩니다.",
+      "id": "INSIGHT-20261214-1",
+      "title": "마이크론 실적 발표 및 메모리 반도체(NAND/DRAM) 사이클 분기점 점검",
+      "summary": "12월 18일 예정된 마이크론 실적 발표를 앞두고 NAND 현물가 하락과 중국 YMTC의 확장으로 인한 공급 과잉 우려, DRAM 가격 상승세 둔화가 포착되었습니다. 차기 매출총이익률 가이던스(86.25% 기준)와 장기공급계약(LTA) 확대 여부가 메모리 다운사이클 방어력을 판가름할 핵심 변수입니다.",
+      "investment_implication": "메모리 반도체 기업들의 단기 가이던스 및 LTA 비중을 점검하여 실적 방어력을 확인하고 국내외 테크 섹터(삼성전자, SK하이닉스, 마이크론)에 대한 모니터링이 요구됩니다.",
       "evidence_posts": [
         {
-          "title": "데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)",
-          "url": "https://blog.naver.com/ranto28/224511886788?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
-        },
-        {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "related_decision_codes": [
-        "NVDA",
         "000660",
-        "005930"
+        "005930",
+        "MU"
       ]
     },
     {
-      "id": "INSIGHT-20261211-2",
-      "title": "미국 30년물 국채 입찰 견조 및 유럽 국채 불안에 따른 안전자산 자금 유입",
-      "summary": "미국 30년물 국채 입찰에서 낙찰금리 5.618% 기록에도 불구하고 간접입찰 비중 72.3%로 해외 수요가 견조함이 입증되었습니다. 프랑스 국채 시장의 재정·정치적 불안으로 인해 미국 및 독일 국채 등 우량 안전자산으로 자금 이동 흐름이 강화되었습니다.",
-      "investment_implication": "글로벌 지정학 및 해외 재정 불안 요소가 무위험 자산 수요를 뒷받침함에 따라 기존 미국 국채 포지션의 하방 경직성 및 투자 유효성이 장기화되고 있습니다.",
+      "id": "INSIGHT-20261214-2",
+      "title": "AI 대리 서비스(Pickle 등) 등장과 기업-고객 간 자동화 권한 충돌",
+      "summary": "피클(Pickle, Inc.) 등 AI가 고객을 대리해 예약 및 고객센터 상담을 수행하는 서비스가 등장해 업무 자동화 시장을 여는 가운데, 기업들이 AI 대리 접속을 제한하고 차단하는 등 기술적·상업적 충돌이 확대되고 있습니다.",
+      "investment_implication": "AI 에이전트 서비스 상용화 과정에서 발생하는 기업 정책과의 마찰 및 자동화 챗봇 생태계의 규제 변수를 관찰할 필요가 있습니다.",
       "evidence_posts": [
         {
-          "title": "30년물 미국국채 입찰결과도 뜯어보자",
-          "url": "https://blog.naver.com/ranto28/224435867065?fromRss=true&trackingCode=rss",
-          "published_date": "2026-10-08"
+          "title": "피클 이야기",
+          "url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
         }
       ],
-      "related_decision_codes": [
-        "IEF"
-      ]
+      "related_decision_codes": []
+    },
+    {
+      "id": "INSIGHT-20261214-3",
+      "title": "이스라엘 정권 교체 및 미 하원 결의안에 따른 중동 지정학 완화와 유가 하방 압력",
+      "summary": "이스라엘 총리 교체와 미 하원의 이란 전쟁 종전 결의안 통과로 중동 지역 군사 리스크가 완화 흐름을 보이고 있으며, 이는 국제 유가에 직접적인 하방 압력으로 작용하고 있습니다.",
+      "investment_implication": "지정학적 리스크 프리미엄 축소에 따른 에너지 섹터 변동성 및 유가 관련 마진 영향을 지속 추적해야 합니다.",
+      "evidence_posts": [
+        {
+          "title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
+          "url": "https://blog.naver.com/ranto28/224513205608?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-11"
+        }
+      ],
+      "related_decision_codes": []
     }
   ],
   "signal_events": [
@@ -26057,12 +26527,319 @@
       "created_at": "2026-12-11T16:37:51.112108",
       "source_classification": "DIRECTIONAL_THESIS",
       "signal_id": "sig_6632e8b0c12cc3ee65bf2242b84ac3b4ef9bd54cdad6495d0d744451b8d0823c"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224515194749",
+      "post_title": "피클 이야기",
+      "post_url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-14",
+      "evidence_text": "피클을 활용하는 방법은 아래와 같이 다양하게 나오고 있다.",
+      "evidence_sha256": "b89e75cb40829a8731f59f0b47ac57c8cc26036a95548eed8a8e50ec0edd1cd4",
+      "entity": {
+        "name": "Pickle, Inc.",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "bullish",
+      "horizon": {
+        "min_days": 60,
+        "max_days": 365
+      },
+      "catalysts": [
+        "AI 자동화 서비스 수요 증가",
+        "식당 예약 및 고객센터 업무 효율화"
+      ],
+      "invalidation_conditions": [
+        "기업들의 AI 대리 상담 제한 및 차단 정책 강화"
+      ],
+      "thesis_id": "thesis_7d7b7885af82f053c67662d1",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224514164257",
+      "post_title": "제주도 귤 이야기 (feat 천혜향, 만다린, 황금향, 레드향, 조생)",
+      "post_url": "https://blog.naver.com/ranto28/224514164257?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-13",
+      "evidence_text": "2026년부터 제주 감귤 농가에는 새로운 경쟁자가 등장함.",
+      "evidence_sha256": "086edf5f64aa44fc9513b2e727b74e3716567060dc78a25ac2145f02f3d92d35",
+      "entity": {
+        "name": "제주 감귤 산업",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "bearish",
+      "horizon": {
+        "min_days": 60,
+        "max_days": 365
+      },
+      "catalysts": [
+        "2026년 미국산 만다린 관세 완전 철폐"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_431b7d3e154ebcd39d7045b1",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_f8d0bdc9327f977a885a9c82fbf13c5d2ed84162ffbf88eec6d656b17fc2e42f"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224514578748",
+      "post_title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+      "post_url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-13",
+      "evidence_text": "이번 마이크론 실적은 잘 나올 것 같음.",
+      "evidence_sha256": "c3eeca17c89ac745bbde5ebd1f8b6773bad6dbc6c228faa5ab70ca1d3c276e41",
+      "entity": {
+        "name": "마이크론",
+        "code": "",
+        "market": "",
+        "asset_type": "stock"
+      },
+      "direction": "bullish",
+      "horizon": {
+        "min_days": 0,
+        "max_days": 20
+      },
+      "catalysts": [
+        "분기 매출 컨센서스 달성"
+      ],
+      "invalidation_conditions": [
+        "다음 분기 매출총이익률 가이던스가 86.25% 이하로 하락"
+      ],
+      "thesis_id": "thesis_ff6e8e4ea4bb1a76eea61b2c",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224514578748",
+      "post_title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+      "post_url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-13",
+      "evidence_text": "이번에 봐야할것은 이번 분기가 아니라, 다음분기 매출총이익률 가이던스임.",
+      "evidence_sha256": "a0bc272b7f6ad23b680e3157b48c54b9a0740cd21fcc0de4cbb59f21eb498cf0",
+      "entity": {
+        "name": "마이크론",
+        "code": "",
+        "market": "",
+        "asset_type": "stock"
+      },
+      "direction": "neutral",
+      "horizon": {
+        "min_days": 20,
+        "max_days": 180
+      },
+      "catalysts": [
+        "다음 분기 가이던스 발표"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_2639a2f4e460850b8d2dbeae",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224514578748",
+      "post_title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+      "post_url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-13",
+      "evidence_text": "이번 실적발표에서 장기계약 규모가 어느정도 더 늘어났는지를 확인할 필요가 있음.",
+      "evidence_sha256": "99b4f8ea12374d3988e7e794c3e2f1aee3667c4637c7ff22910b0011b4e27d45",
+      "entity": {
+        "name": "마이크론",
+        "code": "",
+        "market": "",
+        "asset_type": "stock"
+      },
+      "direction": "bullish",
+      "horizon": {
+        "min_days": 60,
+        "max_days": 365
+      },
+      "catalysts": [
+        "장기공급계약 규모 증가"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_3f8f9c40149376a5e91ed621",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_6de29dde7c589ecc67a42ce29a58c31be690e1fb2072d13b32383a6a89630a81"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224513594931",
+      "post_title": "2027년, 전월세시장은 괜찮을까?",
+      "post_url": "https://blog.naver.com/ranto28/224513594931?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-12",
+      "evidence_text": "갭투자를 어렵게 만들면 집을 파는 사람이 늘어날 수 있음. 하지만, 전월세가격에는 상승 압력을 줄 수 있는 규제임.",
+      "evidence_sha256": "89287ef03978b9a875c1f371dd37e6eb9b869be20eaea5a5c1b9d8078b227830",
+      "entity": {
+        "name": "부동산 시장",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "neutral",
+      "horizon": {
+        "min_days": 60,
+        "max_days": 365
+      },
+      "catalysts": [
+        "2027년 1월 1일 전세대출 규제 시행",
+        "신규 아파트 입주 물량 감소",
+        "재건축 이주 수요 발생"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_3d376e24336f7b2359edcc9b",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_6cb4d1e2bc36f12605e9e30527409929a3f838b874b32f104654bac7116b07d7"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224513205608",
+      "post_title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
+      "post_url": "https://blog.naver.com/ranto28/224513205608?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-11",
+      "evidence_text": "이런 상황이 유가에 영향을 미치고 있는 모습임.",
+      "evidence_sha256": "e991eb98b8b563999c377bc2ab2ff5c55b7f07568d0f6ec7e289315c291b2162",
+      "entity": {
+        "name": "유가",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "bearish",
+      "horizon": {
+        "min_days": 0,
+        "max_days": 20
+      },
+      "catalysts": [
+        "이스라엘 정권 교체",
+        "미국 하원 이란전쟁 종전 결의안 통과"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_efb1013e6b7081e505d9e83d",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_8ec4a3f317e0e2233597256ad3cd3e4d68986bc648244daceeee916a26252ed6"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224512395482",
+      "post_title": "겨울 굴과 노로바이러스, 그리고 남포동 포장마차",
+      "post_url": "https://blog.naver.com/ranto28/224512395482?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-11",
+      "evidence_text": "2012년 3월, 미국 FDA가 한국 남해안의 수출용 패류 생산해역에 대한 위생점검을 실시함.",
+      "evidence_sha256": "7534324e58a24d084e041c8981ddec5c4e48f9fa51a7514c5cda8ce86b7a7987",
+      "entity": {
+        "name": "한국 수산물 수출 산업",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "bearish",
+      "horizon": {
+        "min_days": 0,
+        "max_days": 20
+      },
+      "catalysts": [
+        "미국 FDA 위생점검 및 규제"
+      ],
+      "invalidation_conditions": [
+        "위생관리 기준 충족 및 규제 완화"
+      ],
+      "thesis_id": "thesis_f7ea7610dbe31cd65e74d60a",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_d67872957b5d2e815294200b1532d68f90b19dd2b15f3f586f4d7bb21197682a"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224512395482",
+      "post_title": "겨울 굴과 노로바이러스, 그리고 남포동 포장마차",
+      "post_url": "https://blog.naver.com/ranto28/224512395482?fromRss=true&trackingCode=rss",
+      "published_date": "2026-12-11",
+      "evidence_text": "2026년 6월 11일, 미국이 아니라 EU에서 문제가 발생함.",
+      "evidence_sha256": "a4cee4d32d7dfa1e3c4bed5e3cc972237b919d0fa70154c829d6198dddd461e6",
+      "entity": {
+        "name": "한국산 냉동굴",
+        "code": "",
+        "market": "",
+        "asset_type": "sector"
+      },
+      "direction": "bearish",
+      "horizon": {
+        "min_days": 0,
+        "max_days": 20
+      },
+      "catalysts": [
+        "EU 노로바이러스 경보 및 회수조치"
+      ],
+      "invalidation_conditions": [
+        "노로바이러스 관리 기준 강화 및 검출 감소"
+      ],
+      "thesis_id": "thesis_ece4ead0816215095b390597",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-3.1-flash-lite",
+      "created_at": "2026-12-14T14:41:27.820478",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_584c6be208d8e6764dca677ef1639e5fbd923f792492a4641b0171510173be8f"
     }
   ],
   "last_watchlist_changes": {
-    "date": "2026-12-13",
-    "added": [],
-    "updated": [],
+    "date": "2026-12-14",
+    "added": [
+      "thesis_ff6e8e4ea4bb1a76eea61b2c",
+      "thesis_7d7b7885af82f053c67662d1"
+    ],
+    "updated": [
+      "thesis_705f2a4ca4f67be5cc2d5c54",
+      "thesis_545e765806ba3a0b5b92451d",
+      "thesis_b9928fa22366e6b3e6306263",
+      "thesis_e45dc7e016fb980bd71fe994",
+      "thesis_5027996f4ddceef31f7670de",
+      "thesis_863413c300d2ff99765d6e6d",
+      "thesis_0984ff216cdfaa8cf903aace",
+      "thesis_9e3b825a33e57787b9fad892",
+      "thesis_67bb558bb2a90cd31390a899",
+      "thesis_6bf88b7c4f987325003681c1",
+      "thesis_8296a2fd69718052758b137b",
+      "thesis_7b1d2a57131b7188a51c73c1"
+    ],
     "promoted": [],
     "rejected": [],
     "expired": [],

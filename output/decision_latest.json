@@ -1,45 +1,52 @@
 {
-  "analysis_date": "2026-12-11",
+  "analysis_date": "2026-12-14",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261211-1",
-      "title": "엔비디아 10-Q 보고서 공개와 AI 데이터센터 건설 지연 리스크",
-      "summary": "엔비디아의 3분기 10-Q 보고서 제출을 통해 네오클라우드 파트너사(엔스케일 등)의 자금 조달 난항 및 데이터센터 공사 중단 현상이 확인되었습니다. 엔비디아의 데이터센터 지급보증(1,180억 달러)과 미래지출 약정(5,180억 달러) 급증, 매출채권 회수일수(DSO 64일) 악화는 AI 생태계 전반의 신용 및 투자 이행 리스크가 구체화되고 있음을 시사합니다.",
-      "investment_implication": "AI 하드웨어 생태계의 자금 집행 가시성과 신용 전이 리스크를 점검할 필요가 있으며, 메모리 반도체 공급 망 및 서버 인프라 수주 파트너들의 재무 건전성 모니터링이 요구됩니다.",
+      "id": "INSIGHT-20261214-1",
+      "title": "마이크론 실적 발표 및 메모리 반도체(NAND/DRAM) 사이클 분기점 점검",
+      "summary": "12월 18일 예정된 마이크론 실적 발표를 앞두고 NAND 현물가 하락과 중국 YMTC의 확장으로 인한 공급 과잉 우려, DRAM 가격 상승세 둔화가 포착되었습니다. 차기 매출총이익률 가이던스(86.25% 기준)와 장기공급계약(LTA) 확대 여부가 메모리 다운사이클 방어력을 판가름할 핵심 변수입니다.",
+      "investment_implication": "메모리 반도체 기업들의 단기 가이던스 및 LTA 비중을 점검하여 실적 방어력을 확인하고 국내외 테크 섹터(삼성전자, SK하이닉스, 마이크론)에 대한 모니터링이 요구됩니다.",
       "evidence_posts": [
         {
-          "title": "데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)",
-          "url": "https://blog.naver.com/ranto28/224511886788?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
-        },
-        {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "related_decision_codes": [
-        "NVDA",
         "000660",
-        "005930"
+        "005930",
+        "MU"
       ]
     },
     {
-      "id": "INSIGHT-20261211-2",
-      "title": "미국 30년물 국채 입찰 견조 및 유럽 국채 불안에 따른 안전자산 자금 유입",
-      "summary": "미국 30년물 국채 입찰에서 낙찰금리 5.618% 기록에도 불구하고 간접입찰 비중 72.3%로 해외 수요가 견조함이 입증되었습니다. 프랑스 국채 시장의 재정·정치적 불안으로 인해 미국 및 독일 국채 등 우량 안전자산으로 자금 이동 흐름이 강화되었습니다.",
-      "investment_implication": "글로벌 지정학 및 해외 재정 불안 요소가 무위험 자산 수요를 뒷받침함에 따라 기존 미국 국채 포지션의 하방 경직성 및 투자 유효성이 장기화되고 있습니다.",
+      "id": "INSIGHT-20261214-2",
+      "title": "AI 대리 서비스(Pickle 등) 등장과 기업-고객 간 자동화 권한 충돌",
+      "summary": "피클(Pickle, Inc.) 등 AI가 고객을 대리해 예약 및 고객센터 상담을 수행하는 서비스가 등장해 업무 자동화 시장을 여는 가운데, 기업들이 AI 대리 접속을 제한하고 차단하는 등 기술적·상업적 충돌이 확대되고 있습니다.",
+      "investment_implication": "AI 에이전트 서비스 상용화 과정에서 발생하는 기업 정책과의 마찰 및 자동화 챗봇 생태계의 규제 변수를 관찰할 필요가 있습니다.",
       "evidence_posts": [
         {
-          "title": "30년물 미국국채 입찰결과도 뜯어보자",
-          "url": "https://blog.naver.com/ranto28/224435867065?fromRss=true&trackingCode=rss",
-          "published_date": "2026-10-08"
+          "title": "피클 이야기",
+          "url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
         }
       ],
-      "related_decision_codes": [
-        "IEF"
-      ]
+      "related_decision_codes": []
+    },
+    {
+      "id": "INSIGHT-20261214-3",
+      "title": "이스라엘 정권 교체 및 미 하원 결의안에 따른 중동 지정학 완화와 유가 하방 압력",
+      "summary": "이스라엘 총리 교체와 미 하원의 이란 전쟁 종전 결의안 통과로 중동 지역 군사 리스크가 완화 흐름을 보이고 있으며, 이는 국제 유가에 직접적인 하방 압력으로 작용하고 있습니다.",
+      "investment_implication": "지정학적 리스크 프리미엄 축소에 따른 에너지 섹터 변동성 및 유가 관련 마진 영향을 지속 추적해야 합니다.",
+      "evidence_posts": [
+        {
+          "title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
+          "url": "https://blog.naver.com/ranto28/224513205608?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-11"
+        }
+      ],
+      "related_decision_codes": []
     }
   ],
   "portfolio_decisions": [
@@ -51,7 +58,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -108,7 +115,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "일론 머스크의 뇌 임플란트, 뉴럴링크 근황",
@@ -116,16 +123,16 @@
           "published_date": "2026-12-04"
         },
         {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "메모리 과점 구조 및 주요 파트너십(뉴럴링크 차세대 칩 파운드리 공급 등) 모멘텀을 감안하여 기존 코어 비중 유지.",
+      "change_reason": "메모리 가격 고점 논란과 마이크론 가이던스 확인 필요성 속에서도 메모리 과점 구조 및 파운드리 확장성이 유지되므로 기존 코어 비중 보유.",
       "allocation_role": "core",
       "source_scope": "previous_decision",
       "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
@@ -135,7 +142,8 @@
         "외국인 수급 유출입에 따른 변동성"
       ],
       "linked_insight_ids": [
-        "INSIGHT-20261211-1"
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
       ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d440cb53229e025ace44361f",
@@ -157,9 +165,7 @@
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [
-        "sig_5d4d22fd5dd95f096d6eeca7e6c320b460e2d931e22ef252b5e3ff64e1347beb"
-      ],
+      "rejected_linked_signal_ids": [],
       "allocation_method": "deterministic_risk_adjusted_v1",
       "policy_action": "비중축소",
       "policy_change_reason": "슬리브·품질·변동성·MDD·집중도 한도 적용 / 일반 거래 총 명목 15% 회전율 상한 적용"
@@ -172,7 +178,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자)",
@@ -180,16 +186,16 @@
           "published_date": "2026-12-07"
         },
         {
-          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-10"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "솔리다임 투자 철회로 대규모 CAPEX 부담을 철회하고 HBM 주도권에 집중하는 재무 유연성이 유지되므로 기존 5% 보유.",
+      "change_reason": "NAND 가격 우려에도 불구하고 HBM 주도권과 CAPEX 절감을 통한 현금흐름 보존 논지가 유효하여 기존 5% 비중을 보유함.",
       "allocation_role": "satellite",
       "source_scope": "source_named_security",
       "investment_rationale": "대규모 설비투자 축소로 리스크 관리 역량 입증 및 독보적 HBM/DRAM 지배력 유효.",
@@ -200,7 +206,8 @@
       ],
       "linked_insight_ids": [
         "INSIGHT-20261210-3",
-        "INSIGHT-20261211-1"
+        "INSIGHT-20261211-1",
+        "INSIGHT-20261214-1"
       ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
@@ -222,9 +229,7 @@
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [
-        "sig_63e50b93b8fd24da846ffa356d8814893f750d0b70923db5b0beeca1ea969589"
-      ],
+      "rejected_linked_signal_ids": [],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -237,13 +242,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없어 기존 5% 비중을 보유함.",
+      "change_reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없으므로 기존 5% 비중 보유.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
@@ -285,7 +290,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리)",
@@ -297,7 +302,7 @@
       "previous_weight": 7.0,
       "proposed_weight": 7.0,
       "weight_source": "AI 제안",
-      "change_reason": "연준의 금리 인상 및 고금리 장기화 기조로 은행의 NIM 안정성과 배당 메리트가 지지되므로 기존 7%를 유지함.",
+      "change_reason": "고금리 기조 유지와 NIM 안정성 및 고배당 메리트가 지속되므로 기존 7% 비중 보유.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
@@ -342,13 +347,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
       "proposed_weight": 3.0,
       "weight_source": "AI 제안",
-      "change_reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없으므로 기존 비중을 유지함.",
+      "change_reason": "AI 인프라 연산 서버용 산업용 실물 은 수요의 구조적 우상향 사이클에 훼손 요인이 없으므로 기존 비중 유지.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
@@ -391,24 +396,19 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
           "title": "미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?",
           "url": "https://blog.naver.com/ranto28/224509383397?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-08"
-        },
-        {
-          "title": "30년물 미국국채 입찰결과도 뜯어보자",
-          "url": "https://blog.naver.com/ranto28/224435867065?fromRss=true&trackingCode=rss",
-          "published_date": "2026-10-08"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 10.0,
       "proposed_weight": 10.0,
       "weight_source": "메르 직접 발언 기반",
-      "change_reason": "해외 지정학 및 유럽 국채 불안으로 미국 국채 간접입찰 수요 탄탄함이 지속 확인되며 메르가 직접 분할 매수를 밝힌 포지션을 10% 유지함.",
+      "change_reason": "유럽 재정 불안과 지정학 변동 속에 무위험 자산 입찰 수요 탄탄함이 지속 입증되어 메르의 직접 매수 포지션 10% 유지.",
       "allocation_role": "defensive",
       "source_scope": "blogger_trade_disclosure",
       "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
@@ -442,7 +442,9 @@
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
+      ],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -472,7 +474,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-09",
       "latest_evidence_date": "2026-07-31",
-      "watchlist_duration_days": 124,
+      "watchlist_duration_days": 129,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -508,7 +510,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-14",
       "latest_evidence_date": "2026-08-12",
-      "watchlist_duration_days": 119,
+      "watchlist_duration_days": 124,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -544,7 +546,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-20",
-      "watchlist_duration_days": 100,
+      "watchlist_duration_days": 105,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -585,7 +587,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-30",
-      "watchlist_duration_days": 100,
+      "watchlist_duration_days": 105,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -631,25 +633,18 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-12-10",
-      "watchlist_duration_days": 93,
+      "watchlist_duration_days": 98,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
       "observation_reason": "네오클라우드 파트너의 데이터센터 건설 지연 및 엔비디아의 대규모 지급보증(1,180억 달러), 미래지출 약정(5,180억 달러), 매출채권 회수일수(DSO 64일) 악화 등 재무 리스크 전이 여부를 추적함.",
-      "linked_signal_ids": [
-        "sig_1c59a116331afad31266b79254f616cc10ce30384584f143fbff20f0fc651ca9",
-        "sig_4401d571b80766ed9033f053e663a0702efcaf4662bb67dc11f3057f3fe72ec7",
-        "sig_5cb411916b0f9b0f9d12ca66de50e61810f707ddc8156cd22da9c6c2374cb87c"
-      ],
+      "linked_signal_ids": [],
       "thesis_id": "thesis_7b1d2a57131b7188a51c73c1",
       "watchlist_kind": "structural",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_4401d571b80766ed9033f053e663a0702efcaf4662bb67dc11f3057f3fe72ec7",
-        "sig_5cb411916b0f9b0f9d12ca66de50e61810f707ddc8156cd22da9c6c2374cb87c"
-      ],
+      "provenance_status": "legacy_unvalidated",
+      "origin_signal_type": "LEGACY_UNVALIDATED",
+      "origin_signal_ids": [],
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-10",
       "expires_on": "2027-05-27",
@@ -674,7 +669,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 93,
+      "watchlist_duration_days": 98,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -710,7 +705,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 93,
+      "watchlist_duration_days": 98,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -746,7 +741,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-09-21",
-      "watchlist_duration_days": 75,
+      "watchlist_duration_days": 80,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -787,12 +782,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 75,
+      "watchlist_duration_days": 80,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "물류망 경쟁력과 일시적 서버 장애에 따른 복구 속도 및 고객 락인력을 지속 모니터링함.",
+      "observation_reason": "서버 장애에 따른 일시적 물류 올스톱 여파 및 풀필먼트 지배력 복원력을 주시함.",
       "linked_signal_ids": [],
       "thesis_id": "thesis_9e3b825a33e57787b9fad892",
       "watchlist_kind": "structural",
@@ -823,7 +818,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-29",
       "latest_evidence_date": "2026-09-28",
-      "watchlist_duration_days": 73,
+      "watchlist_duration_days": 78,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -859,7 +854,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-30",
       "latest_evidence_date": "2026-09-29",
-      "watchlist_duration_days": 72,
+      "watchlist_duration_days": 77,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -900,7 +895,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-10",
       "latest_evidence_date": "2026-12-06",
-      "watchlist_duration_days": 1,
+      "watchlist_duration_days": 6,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -919,42 +914,84 @@
       "archive_reason": null
     },
     {
-      "name": "JYP엔터테인먼트",
-      "code": "035900",
-      "market": "KR",
+      "name": "마이크론",
+      "code": "MU",
+      "market": "US",
       "asset_type": "stock",
       "decision_actor": "AI",
       "basis": "종목 분석",
-      "decision_date": "2026-12-11",
+      "decision_date": "2026-12-14",
       "evidence_posts": [
         {
-          "title": "JYP 사옥 이슈가 뭘까? (feat 박진영)",
-          "url": "https://blog.naver.com/ranto28/224436358808?fromRss=true&trackingCode=rss",
-          "published_date": "2026-10-09"
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-11",
-      "latest_evidence_date": "2026-10-09",
+      "watchlist_entry_date": "2026-12-14",
+      "latest_evidence_date": "2026-12-13",
+      "watchlist_duration_days": 1,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "source_named_security",
+      "observation_reason": "12월 18일 실적 발표에서 제시될 차기 매출총이익률 가이던스(86.25% 기준) 및 장기공급계약(LTA) 확대 여부를 통한 메모리 반도체 가격 사이클을 모니터링함.",
+      "linked_signal_ids": [
+        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
+        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
+      ],
+      "thesis_id": "thesis_ff6e8e4ea4bb1a76eea61b2c",
+      "watchlist_kind": "cyclical",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
+        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-13",
+      "expires_on": "2027-03-05",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "Pickle, Inc.",
+      "code": "",
+      "market": "US",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "basis": "종목 분석",
+      "decision_date": "2026-12-14",
+      "evidence_posts": [
+        {
+          "title": "피클 이야기",
+          "url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
+        }
+      ],
+      "source_mentioned": true,
+      "watchlist_entry_date": "2026-12-14",
+      "latest_evidence_date": "2026-12-14",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "고덕 신사옥 매각 결정에 따른 자산 재배치 및 대체 부지 확보 등 자산 운용 경과를 관찰함.",
+      "observation_reason": "AI 비서 서비스인 피클의 기업-고객 간 대리 자동화 시장 창출 및 기업들의 AI 대리 상담 제한 차단 정책 간의 충돌 구도를 모니터링함.",
       "linked_signal_ids": [
-        "sig_31e606fcfad582e0ccee371b696a65ba165a1cd69fb52416329f9ad9cb76cd70"
+        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
       ],
-      "thesis_id": "thesis_0d0b905183eef964b7b64810",
-      "watchlist_kind": "event",
+      "thesis_id": "thesis_7d7b7885af82f053c67662d1",
+      "watchlist_kind": "structural",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_31e606fcfad582e0ccee371b696a65ba165a1cd69fb52416329f9ad9cb76cd70"
+        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
       ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-10-09",
-      "expires_on": "2026-11-06",
+      "latest_material_signal_date": "2026-12-14",
+      "expires_on": "2027-05-31",
       "archived_date": null,
       "archive_reason": null
     }
