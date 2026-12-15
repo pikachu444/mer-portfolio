@@ -4,10 +4,10 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 65.41379253335944,
+  "cash": 64.73534724051657,
   "realized_pnl": -0.06555753381231894,
   "dividend_income": 0.14591964817952727,
-  "cumulative_costs": 0.21998536222301748,
+  "cumulative_costs": 0.22201461035714373,
   "positions": [
     {
       "key": "stock:KR:005930",
@@ -67,8 +67,8 @@
       "code": "091170",
       "market": "KR",
       "asset_type": "etf",
-      "quantity": 0.00046086187638142285,
-      "average_cost": 16390.485090077353,
+      "quantity": 0.0005129138998295757,
+      "average_cost": 16049.8575082347,
       "decision_actor": "AI",
       "opened_date": "2026-08-15",
       "episode_realized_pnl": 0.0,
@@ -1221,6 +1221,21 @@
       "target_weight": 5.0,
       "drift_bps_before": 57.80198743273495,
       "reason": "글로벌 규제 무역 수혜 매커니즘과 메이저 셀 업체의 공급망 우위 논지에 변화가 없어 기존 5% 비중을 보유함. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "추가 매수",
+      "key": "etf:KR:091170",
+      "name": "KODEX 은행",
+      "decision_actor": "AI",
+      "price": 12995.0,
+      "quantity": 5.205202344815287e-05,
+      "value": 0.6764160447087466,
+      "trade_cost": 0.00202924813412624,
+      "realized_pnl": 0.0,
+      "target_weight": 7.0,
+      "drift_bps_before": 71.05147942875432,
+      "reason": "연준의 단기 유동성 관리(RMP) 속 고금리 유지 기조로 순이자마진(NIM) 방어력 및 배당 매력이 보존되어 기존 7% 비중 보유. / 결정론적 슬리브·변동성·상한 정책 적용"
     }
   ],
   "corporate_events": [
@@ -1310,7 +1325,7 @@
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-14",
+    "last_checked_date": "2026-12-15",
     "last_applied_date": "2026-11-27"
   },
   "snapshots": [
@@ -2974,6 +2989,17 @@
       "realized_pnl": -0.06555753,
       "dividend_income": 0.14591965,
       "cumulative_costs": 0.21998536
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "closing",
+      "cash": 64.73534724,
+      "invested_value": 30.48345459,
+      "total_value": 95.21880183,
+      "return_pct": -4.78119817,
+      "realized_pnl": -0.06555753,
+      "dividend_income": 0.14591965,
+      "cumulative_costs": 0.22201461
     }
   ],
   "legacy_epochs": [

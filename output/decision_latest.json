@@ -1,49 +1,34 @@
 {
-  "analysis_date": "2026-12-14",
+  "analysis_date": "2026-12-15",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261214-1",
-      "title": "마이크론 실적 발표 및 메모리 반도체(NAND/DRAM) 사이클 분기점 점검",
-      "summary": "12월 18일 예정된 마이크론 실적 발표를 앞두고 NAND 현물가 하락과 중국 YMTC의 확장으로 인한 공급 과잉 우려, DRAM 가격 상승세 둔화가 포착되었습니다. 차기 매출총이익률 가이던스(86.25% 기준)와 장기공급계약(LTA) 확대 여부가 메모리 다운사이클 방어력을 판가름할 핵심 변수입니다.",
-      "investment_implication": "메모리 반도체 기업들의 단기 가이던스 및 LTA 비중을 점검하여 실적 방어력을 확인하고 국내외 테크 섹터(삼성전자, SK하이닉스, 마이크론)에 대한 모니터링이 요구됩니다.",
+      "id": "INSIGHT-20261215-1",
+      "title": "연준의 단기국채 매입(RMP) 재개와 단기 자금시장 유동성 공급",
+      "summary": "뉴욕연은이 SOFR-IORB 금리 차 확대 및 SRF 이용 급증 등 단기자금시장 경색 신호에 대응하여 100억 달러 규모의 단기국채 매입(RMP)을 재개함. 이는 양적완화(QE)와 달리 시장 윤활유 공급이 목적이지만, 장기국채 발행 부담 완화 및 단기 유동성 자산 매각 압력 해소에 기여함.",
+      "investment_implication": "단기자금시장 경색 완화는 금융시장 시스템 리스크를 차단하고 국채 시장의 하방 안정성을 지탱하며 자산 시장 전반의 변동성 완화 요소로 작용함.",
       "evidence_posts": [
         {
-          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
-          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-13"
-        }
-      ],
-      "related_decision_codes": [
-        "000660",
-        "005930",
-        "MU"
-      ]
-    },
-    {
-      "id": "INSIGHT-20261214-2",
-      "title": "AI 대리 서비스(Pickle 등) 등장과 기업-고객 간 자동화 권한 충돌",
-      "summary": "피클(Pickle, Inc.) 등 AI가 고객을 대리해 예약 및 고객센터 상담을 수행하는 서비스가 등장해 업무 자동화 시장을 여는 가운데, 기업들이 AI 대리 접속을 제한하고 차단하는 등 기술적·상업적 충돌이 확대되고 있습니다.",
-      "investment_implication": "AI 에이전트 서비스 상용화 과정에서 발생하는 기업 정책과의 마찰 및 자동화 챗봇 생태계의 규제 변수를 관찰할 필요가 있습니다.",
-      "evidence_posts": [
-        {
-          "title": "피클 이야기",
-          "url": "https://blog.naver.com/ranto28/224515194749?fromRss=true&trackingCode=rss",
+          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP)",
+          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-14"
         }
       ],
-      "related_decision_codes": []
+      "related_decision_codes": [
+        "IEF",
+        "091170"
+      ]
     },
     {
-      "id": "INSIGHT-20261214-3",
-      "title": "이스라엘 정권 교체 및 미 하원 결의안에 따른 중동 지정학 완화와 유가 하방 압력",
-      "summary": "이스라엘 총리 교체와 미 하원의 이란 전쟁 종전 결의안 통과로 중동 지역 군사 리스크가 완화 흐름을 보이고 있으며, 이는 국제 유가에 직접적인 하방 압력으로 작용하고 있습니다.",
-      "investment_implication": "지정학적 리스크 프리미엄 축소에 따른 에너지 섹터 변동성 및 유가 관련 마진 영향을 지속 추적해야 합니다.",
+      "id": "INSIGHT-20261215-2",
+      "title": "부산 지역 중심의 커피 산업 생태계와 대형 프랜차이즈 확장성",
+      "summary": "부산이 1970~80년대 정동웅 씨의 가비방·마리포사에서 시작된 원두커피 대중화 및 모모스커피 등 전문점 유산을 바탕으로 더벤티, 컴포즈커피, 하삼동커피, 텐퍼센트커피 등 전국구 프랜차이즈를 배출한 고유 커피 생태계를 지속 발전시키고 있음.",
+      "investment_implication": "지역 기반 음료·외식 브랜드의 전국 확장 모델 및 소비재 산업 경쟁력을 지속적 관찰 대상으로 점검함.",
       "evidence_posts": [
         {
-          "title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
-          "url": "https://blog.naver.com/ranto28/224513205608?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-11"
+          "title": "부산 커피 이야기 (feat 마리포사,모모스, 가미)",
+          "url": "https://blog.naver.com/ranto28/224516417282?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
         }
       ],
       "related_decision_codes": []
@@ -58,7 +43,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -115,7 +100,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [
         {
           "title": "일론 머스크의 뇌 임플란트, 뉴럴링크 근황",
@@ -178,7 +163,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [
         {
           "title": "SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자)",
@@ -242,7 +227,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
@@ -290,19 +275,24 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [
         {
           "title": "연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리)",
           "url": "https://blog.naver.com/ranto28/224510675510?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-09"
+        },
+        {
+          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP)",
+          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
         }
       ],
       "source_mentioned": false,
       "previous_weight": 7.0,
       "proposed_weight": 7.0,
       "weight_source": "AI 제안",
-      "change_reason": "고금리 기조 유지와 NIM 안정성 및 고배당 메리트가 지속되므로 기존 7% 비중 보유.",
+      "change_reason": "연준의 단기 유동성 관리(RMP) 속 고금리 유지 기조로 순이자마진(NIM) 방어력 및 배당 매력이 보존되어 기존 7% 비중 보유.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
@@ -312,7 +302,8 @@
         "금융당국의 예대금리 차 규제 및 수수료 통제"
       ],
       "linked_insight_ids": [
-        "INSIGHT-20261210-1"
+        "INSIGHT-20261210-1",
+        "INSIGHT-20261215-1"
       ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
@@ -347,7 +338,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
@@ -396,19 +387,24 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-14",
+      "decision_date": "2026-12-15",
       "evidence_posts": [
         {
           "title": "미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?",
           "url": "https://blog.naver.com/ranto28/224509383397?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-08"
+        },
+        {
+          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP)",
+          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
         }
       ],
       "source_mentioned": true,
       "previous_weight": 10.0,
       "proposed_weight": 10.0,
       "weight_source": "메르 직접 발언 기반",
-      "change_reason": "유럽 재정 불안과 지정학 변동 속에 무위험 자산 입찰 수요 탄탄함이 지속 입증되어 메르의 직접 매수 포지션 10% 유지.",
+      "change_reason": "뉴욕연은의 RMP 재개로 단기 유동성 경색 위험이 해소되고 장기국채 발행 중첩 부담 완화가 기대되므로 메르의 직접 매수 포지션 10% 유지.",
       "allocation_role": "defensive",
       "source_scope": "blogger_trade_disclosure",
       "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
@@ -420,7 +416,8 @@
       "linked_insight_ids": [
         "INSIGHT-20261009-1",
         "INSIGHT-20261210-2",
-        "INSIGHT-20261211-2"
+        "INSIGHT-20261211-2",
+        "INSIGHT-20261215-1"
       ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
@@ -442,9 +439,7 @@
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-3.6-flash",
-      "rejected_linked_signal_ids": [
-        "sig_7125c758dd5d3800c46146f9653276cbe519f6f92424c2adf5d45c4ad5421518"
-      ],
+      "rejected_linked_signal_ids": [],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -474,7 +469,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-09",
       "latest_evidence_date": "2026-07-31",
-      "watchlist_duration_days": 129,
+      "watchlist_duration_days": 128,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -510,7 +505,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-14",
       "latest_evidence_date": "2026-08-12",
-      "watchlist_duration_days": 124,
+      "watchlist_duration_days": 123,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -546,7 +541,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-20",
-      "watchlist_duration_days": 105,
+      "watchlist_duration_days": 104,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -587,7 +582,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-30",
-      "watchlist_duration_days": 105,
+      "watchlist_duration_days": 104,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -633,12 +628,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-12-10",
-      "watchlist_duration_days": 98,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "네오클라우드 파트너의 데이터센터 건설 지연 및 엔비디아의 대규모 지급보증(1,180억 달러), 미래지출 약정(5,180억 달러), 매출채권 회수일수(DSO 64일) 악화 등 재무 리스크 전이 여부를 추적함.",
+      "observation_reason": "네오클라우드 파트너의 데이터센터 건설 지연 및 엔비디아의 대규모 지급보증, 미래지출 약정, 매출채권 회수일수 악화 등 재무 리스크 전이 여부를 추적함.",
       "linked_signal_ids": [],
       "thesis_id": "thesis_7b1d2a57131b7188a51c73c1",
       "watchlist_kind": "structural",
@@ -669,7 +664,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 98,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -705,7 +700,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 98,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -741,7 +736,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-09-21",
-      "watchlist_duration_days": 80,
+      "watchlist_duration_days": 79,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -782,7 +777,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 80,
+      "watchlist_duration_days": 79,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -818,7 +813,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-29",
       "latest_evidence_date": "2026-09-28",
-      "watchlist_duration_days": 78,
+      "watchlist_duration_days": 77,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -854,7 +849,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-30",
       "latest_evidence_date": "2026-09-29",
-      "watchlist_duration_days": 77,
+      "watchlist_duration_days": 76,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -895,7 +890,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-10",
       "latest_evidence_date": "2026-12-06",
-      "watchlist_duration_days": 6,
+      "watchlist_duration_days": 5,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -937,18 +932,12 @@
       "status": "관심",
       "source_scope": "source_named_security",
       "observation_reason": "12월 18일 실적 발표에서 제시될 차기 매출총이익률 가이던스(86.25% 기준) 및 장기공급계약(LTA) 확대 여부를 통한 메모리 반도체 가격 사이클을 모니터링함.",
-      "linked_signal_ids": [
-        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
-        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
-      ],
+      "linked_signal_ids": [],
       "thesis_id": "thesis_ff6e8e4ea4bb1a76eea61b2c",
       "watchlist_kind": "cyclical",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_fdccfd9bdc14c10ab33e7aceced14749fd273b40f0bbec6daf24ecbe1e2ec7b6",
-        "sig_08884d982125a402b809d3d6835f09e92ea9da7e59e98f73de3c63761833eeb4"
-      ],
+      "provenance_status": "legacy_unvalidated",
+      "origin_signal_type": "LEGACY_UNVALIDATED",
+      "origin_signal_ids": [],
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-13",
       "expires_on": "2027-03-05",
@@ -973,25 +962,101 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-14",
       "latest_evidence_date": "2026-12-14",
-      "watchlist_duration_days": 0,
+      "watchlist_duration_days": 1,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
       "observation_reason": "AI 비서 서비스인 피클의 기업-고객 간 대리 자동화 시장 창출 및 기업들의 AI 대리 상담 제한 차단 정책 간의 충돌 구도를 모니터링함.",
-      "linked_signal_ids": [
-        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
-      ],
+      "linked_signal_ids": [],
       "thesis_id": "thesis_7d7b7885af82f053c67662d1",
+      "watchlist_kind": "structural",
+      "provenance_status": "legacy_unvalidated",
+      "origin_signal_type": "LEGACY_UNVALIDATED",
+      "origin_signal_ids": [],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-14",
+      "expires_on": "2027-05-31",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "커피 프랜차이즈 산업",
+      "code": "",
+      "market": "KR",
+      "asset_type": "sector",
+      "decision_actor": "AI",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-15",
+      "evidence_posts": [
+        {
+          "title": "부산 커피 이야기 (feat 마리포사,모모스, 가미)",
+          "url": "https://blog.naver.com/ranto28/224516417282?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
+        }
+      ],
+      "source_mentioned": false,
+      "watchlist_entry_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-14",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "sector_only",
+      "observation_reason": "부산을 중심으로 성장한 전국구 커피 프랜차이즈(더벤티, 컴포즈커피 등)의 시장 확장성과 외식 소비 트렌드 변화를 모니터링함.",
+      "linked_signal_ids": [
+        "sig_d0d8c31a923c133ffe99652f0d0f979c37ad61e12c5a736dba30487b8334b5d9"
+      ],
+      "thesis_id": "thesis_df7a9dcb09a5cf413f6d2e29",
       "watchlist_kind": "structural",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_50ee32818c2906202433640a281abd20a5d25286febe20b6c46bdea37633dc41"
+        "sig_d0d8c31a923c133ffe99652f0d0f979c37ad61e12c5a736dba30487b8334b5d9"
       ],
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-14",
       "expires_on": "2027-05-31",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "미국 금융시장",
+      "code": "",
+      "market": "US",
+      "asset_type": "sector",
+      "decision_actor": "AI",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-15",
+      "evidence_posts": [
+        {
+          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP)",
+          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
+        }
+      ],
+      "source_mentioned": false,
+      "watchlist_entry_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-14",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "sector_only",
+      "observation_reason": "연준의 100억 달러 단기국채 매입(RMP) 재개와 SOFR-IORB 스프레드 정상화 등 단기자금시장 유동성 공급 정책 파급 효과를 관찰함.",
+      "linked_signal_ids": [
+        "sig_182d255c0698c915ef7ede07cce020a4b268114ffe3084240b3af2a301e9991c"
+      ],
+      "thesis_id": "thesis_8e64464b733da8b15e0fdbc3",
+      "watchlist_kind": "event",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_182d255c0698c915ef7ede07cce020a4b268114ffe3084240b3af2a301e9991c"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-14",
+      "expires_on": "2027-01-11",
       "archived_date": null,
       "archive_reason": null
     }
