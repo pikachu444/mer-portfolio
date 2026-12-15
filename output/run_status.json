@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "github_run_id": "49535153940",
+  "github_run_id": "49628083661",
   "mode": "scheduled",
   "run_label": "scheduled",
-  "completed_at": "2026-12-15T21:01:39.245873",
+  "completed_at": "2026-12-16T04:31:25.222040",
   "state_bundle_committed": true,
-  "report_path": "report_20261215.md",
+  "report_path": "report_20261216.md",
   "chart_path": "chart_latest.png",
   "no_changes": false,
   "telegram_delivery_required": true,
@@ -14,7 +14,7 @@
   "status_note": "",
   "ai_status": {
     "operator_action": "",
-    "last_decision_date": "2026-12-15",
+    "last_decision_date": "2026-12-16",
     "decision_age_days": 0,
     "decision_stale": false,
     "waiting_posts": 0
