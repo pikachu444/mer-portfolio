@@ -1,0 +1,71 @@
+name: MerAI free model check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mer-model-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: ${{ github.event.before == '2e179da51033374ef2da813a9c34949c277f3b9e' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gemini-3.8-flash, gemini-helium, gemini-3.5-flash, gemini-3.5-flash-lite]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Validate model on a disposable copy
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_DECISION_MODEL: ${{ matrix.model }}
+          GEMINI_SUMMARY_MODEL: ${{ matrix.model == 'gemini-3.5-flash-lite' && matrix.model || 'gemini-3.1-flash-lite' }}
+          GEMINI_DECISION_MAX_ATTEMPTS: '1'
+          GEMINI_DECISION_HTTP_TIMEOUT_MS: '180000'
+          GEMINI_RETRY_BUDGET_SECONDS: '260'
+          DEFER_TELEGRAM_DELIVERY_TO_WORKFLOW: 'true'
+          RUN_MODE: scheduled
+          OUTPUT_DIR: ${{ runner.temp }}/mer-check
+          REBALANCE_BAND_PCT: '0.50'
+          MINIMUM_TRADE_WEIGHT_PCT: '0.50'
+          MINIMUM_TRADE_AMOUNT: '0.50'
+          ALLOW_FRACTIONAL_SHARES: 'true'
+          MARKET_OPEN_CHECK: 'false'
+          STALE_PRICE_THRESHOLD_DAYS: '3'
+        run: |
+          mkdir "$OUTPUT_DIR"
+          cp output/{posts_db,portfolio_state,model_portfolio_ledger,performance_cache,decision_latest}.json "$OUTPUT_DIR/"
+          python -u - <<'PY'
+          import json, os
+          from pathlib import Path
+          import main, analyze, fetch_mer
+          root = Path(os.environ["OUTPUT_DIR"])
+          model = analyze.DECISION_MODEL
+          api = analyze._get_client()
+          if model.endswith('-lite'):
+              available = {m.name for m in api.models.list()}
+              for name in ['gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3.6-flash','gemini-3.8-flash','gemini-4-hydrogen','gemini-helium']:
+                  print('CATALOG', name, 'models/'+name in available)
+              posts = [p for p in fetch_mer.load_cached_posts() if p.get('content') and p.get('signal_candidates') and p.get('summary_model_id') == 'gemini-3.1-flash-lite']
+              assert len(posts)>=2
+              for p in sorted(posts, key=lambda p:p['date'], reverse=True)[:2]:
+                  result = fetch_mer.summarize_single_post(p['content'], p['url'])
+                  print('SUMMARY',p['date'],p['investment_relevant'],result['investment_relevant'],len(p['signal_candidates']),len(result['signal_candidates']),result['summary_model_version'])
+              raise SystemExit(0)
+          main._collect_posts = fetch_mer.load_cached_posts
+          rc = main.main()
+          if rc: raise SystemExit(rc)
+          info = json.loads((root/'run_status.json').read_text())
+          decision = json.loads((root/'decision_latest.json').read_text())
+          print('RESULT', model, info['no_changes'], info['ai_status'], info['status_note'][:250], decision['analysis_date'],len(decision['portfolio_decisions']),len(decision['insights']),len(decision['watchlist']))
+          assert not info['no_changes'] and decision['analysis_date']==main._now_kst().date().isoformat() and decision['run_type']=='rebalance'
+          assert (root/info['report_path']).is_file() and (root/info['chart_path']).is_file()
+          PY
