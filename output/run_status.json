@@ -1,22 +1,23 @@
 {
   "schema_version": 1,
-  "github_run_id": "50442090868",
+  "github_run_id": "50447335920",
   "mode": "scheduled",
-  "run_label": "scheduled",
-  "completed_at": "2026-12-19T13:15:03.640942",
+  "run_label": "scheduled_rebalance",
+  "configured_decision_model": "gemini-helium",
+  "completed_at": "2026-12-19T14:11:11.489235",
   "state_bundle_committed": true,
   "report_path": "report_20261219.md",
   "chart_path": "chart_latest.png",
-  "no_changes": true,
+  "no_changes": false,
   "telegram_delivery_required": true,
   "telegram_delivery_deferred": true,
   "telegram_delivery_accepted": null,
-  "status_note": "Gemini 일시 장애로 투자 판단 보류. 포트폴리오 비중은 변경하지 않음",
+  "status_note": "일부 종목은 새 근거가 확인되지 않아 기존 판단을 유지합니다: 삼성전자, SK하이닉스",
   "ai_status": {
     "operator_action": "",
-    "last_decision_date": "2026-12-16",
-    "decision_age_days": 3,
-    "decision_stale": true,
-    "waiting_posts": 4
+    "last_decision_date": "2026-12-19",
+    "decision_age_days": 0,
+    "decision_stale": false,
+    "waiting_posts": 0
   }
 }

@@ -48,7 +48,8 @@
     "summary_model_version": "gemini-3.1-flash-lite",
     "summary_status": "ok",
     "summary_error": "",
-    "analysis_status": "pending"
+    "analysis_status": "completed",
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "치매에 획기적 치료법이?",
@@ -83,7 +84,8 @@
     "summary_model_version": "gemini-3.1-flash-lite",
     "summary_status": "ok",
     "summary_error": "",
-    "analysis_status": "pending"
+    "analysis_status": "completed",
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "이번주 국장에체크해야 할 한가지가 있다면? A/S",
@@ -132,7 +134,8 @@
     "summary_model_version": "gemini-3.1-flash-lite",
     "summary_status": "ok",
     "summary_error": "",
-    "analysis_status": "pending"
+    "analysis_status": "completed",
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "이번 네 마녀의 날이 특별한 이유(feat 12.18일,앤트로픽,코어위브)",
@@ -182,7 +185,8 @@
     "summary_model_version": "gemini-3.1-flash-lite",
     "summary_status": "ok",
     "summary_error": "",
-    "analysis_status": "pending"
+    "analysis_status": "completed",
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -219,7 +223,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-16"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "피클 이야기",
@@ -255,7 +259,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "부산 커피 이야기 (feat 마리포사,모모스, 가미)",
@@ -289,7 +293,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-15"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP)",
@@ -326,7 +330,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-15"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책",
@@ -375,7 +379,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
@@ -440,7 +444,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "2027년, 전월세시장은 괜찮을까?",
@@ -475,7 +479,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
@@ -509,7 +513,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "겨울 굴과 노로바이러스, 그리고 남포동 포장마차",
@@ -561,7 +565,7 @@
     "summary_status": "ok",
     "summary_error": "",
     "analysis_status": "completed",
-    "analysis_completed_date": "2026-12-14"
+    "analysis_completed_date": "2026-12-19"
   },
   {
     "title": "데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)",
