@@ -4,9 +4,9 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 64.73534724051657,
+  "cash": 64.77038530595104,
   "realized_pnl": -0.06555753381231894,
-  "dividend_income": 0.14591964817952727,
+  "dividend_income": 0.18095771361399446,
   "cumulative_costs": 0.22201461035714373,
   "positions": [
     {
@@ -1322,11 +1322,25 @@
       "cash_per_share": 53.0,
       "quantity_at_event": 0.00046086187638142285,
       "cash_amount": 0.02442567944821541
+    },
+    {
+      "event_id": "yfinance:IEF:cash_dividend:2026-12-18:0.334",
+      "event_type": "cash_dividend",
+      "key": "etf:US:IEF",
+      "effective_date": "2026-12-18",
+      "source": "yfinance",
+      "ticker": "IEF",
+      "native_cash_per_share": 0.334,
+      "native_currency": "USD",
+      "fx_rate": 1338.800048828125,
+      "cash_per_share": 447.1592163085938,
+      "quantity_at_event": 7.835702397842716e-05,
+      "cash_amount": 0.035038065434467185
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-16",
-    "last_applied_date": "2026-11-27"
+    "last_checked_date": "2026-12-19",
+    "last_applied_date": "2026-12-18"
   },
   "snapshots": [
     {
@@ -3010,6 +3024,17 @@
       "return_pct": -4.77529295,
       "realized_pnl": -0.06555753,
       "dividend_income": 0.14591965,
+      "cumulative_costs": 0.22201461
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "closing",
+      "cash": 64.77038531,
+      "invested_value": 30.99797078,
+      "total_value": 95.76835609,
+      "return_pct": -4.23164391,
+      "realized_pnl": -0.06555753,
+      "dividend_income": 0.18095771,
       "cumulative_costs": 0.22201461
     }
   ],

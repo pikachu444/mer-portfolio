@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "github_run_id": "49628083661",
+  "github_run_id": "50442090868",
   "mode": "scheduled",
   "run_label": "scheduled",
-  "completed_at": "2026-12-16T04:31:25.222040",
+  "completed_at": "2026-12-19T13:15:03.640942",
   "state_bundle_committed": true,
-  "report_path": "report_20261216.md",
+  "report_path": "report_20261219.md",
   "chart_path": "chart_latest.png",
-  "no_changes": false,
+  "no_changes": true,
   "telegram_delivery_required": true,
   "telegram_delivery_deferred": true,
   "telegram_delivery_accepted": null,
-  "status_note": "",
+  "status_note": "Gemini 일시 장애로 투자 판단 보류. 포트폴리오 비중은 변경하지 않음",
   "ai_status": {
     "operator_action": "",
     "last_decision_date": "2026-12-16",
-    "decision_age_days": 0,
-    "decision_stale": false,
-    "waiting_posts": 0
+    "decision_age_days": 3,
+    "decision_stale": true,
+    "waiting_posts": 4
   }
 }
