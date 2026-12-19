@@ -1,0 +1,72 @@
+name: MerAI summary comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mer-summary-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: ${{ github.event.before == '17286fe0f3a97e3283ca41b6a6de2083caa3f674' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gemini-3.1-flash-lite, gemini-4-hydrogen, gemini-helium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Compare summaries without changing the cache or delivering reports
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SUMMARY_MODEL: ${{ matrix.model }}
+        run: |
+          python -u - <<'PY'
+          import json, time, re, collections
+          from unittest.mock import patch
+          import fetch_mer as f
+          posts = f.load_cached_posts()
+          daily = collections.Counter(x['date'] for x in posts if '2026-11-19' <= x['date'] <= '2026-12-18')
+          print('VOLUME', sum(daily.values()), max(daily.values()),len(daily),sorted(daily.values()))
+          ids = ['224426600100','224521205606','224521316928','224519716372','224515896745','224517161047','224505759730','224520320234']
+          samples = [next(p for p in posts if i in p['url']) for i in ids]
+          client = f._get_summary_client()
+          call = f.generate_content_with_retry
+          def observe(**kw):
+              kw['max_retries'] = 1
+              resp = call(**kw)
+              usage = resp.usage_metadata
+              row.update(model=resp.model_version, inp=usage.prompt_token_count, out=usage.candidates_token_count, think=usage.thoughts_token_count or 0)
+              headers = getattr(getattr(resp, 'sdk_http_response', None),'headers',{}) or {}
+              row['limits'] = {k:v for k,v in headers.items() if re.fullmatch(r'(?:x-)?ratelimit-(?:limit|remaining)(?:-requests|-tokens)?',k.lower()) and str(v).isdigit()}
+              return resp
+          validate = f._validated_signal_candidates
+          def measure(raw_candidates,source_text,source_key):
+              row['raw'] = len(raw_candidates or [])
+              return validate(raw_candidates,source_text,source_key)
+          last = 0
+          with patch.object(f,'generate_content_with_retry',side_effect=observe),patch.object(f,'_validated_signal_candidates',side_effect=measure):
+              for i,p in enumerate(samples):
+                  time.sleep(max(0,14-(time.monotonic()-last)))
+                  last = time.monotonic()
+                  row = dict(i=i)
+                  try:
+                      d = f.summarize_single_post(p['content'],p['url'])
+                      s = d['summary']
+                      nums = sorted(set(re.findall(r'\d[\d,.]*(?=%|억|조|달러|년|bp|만|월|배|원)', s)))
+                      row.update(relevant=d['investment_relevant'],n=len(s),nums=nums,kr=bool(re.search('[가-힣]',s)),signals=[[v['entity_name'][:45],v['classification']] for v in d['signal_candidates']],buy=('매수' in s), micron='마이크론' in s, supply='애플' in s, coreweave='코어위브' in s, fed='연준' in s, direct=any(v['classification']=='MER_DIRECT' and '매수' in v['exact_text'] for v in d['signal_candidates']))
+                  except Exception as e:
+                      row.update(error=type(e).__name__,code=re.findall(r'\b(?:4\d\d|5\d\d)\b',str(e))[:1])
+                      if '429' in str(e):
+                          row['quota']=re.findall(r'limit: (\d+)',str(e))[:3]
+                  row.update(seconds=round(time.monotonic()-last,2))
+                  print('MEASURE',json.dumps(row,ensure_ascii=False))
+                  if row.get('code') in [['429'],['403'],['402'],['404'],['400']]: break
+          PY
