@@ -1,3 +1,4 @@
+import os
 import unittest
 from unittest.mock import Mock, patch
 
@@ -5,6 +6,8 @@ from google.genai import types
 
 from gemini_utils import (
     DEFAULT_HTTP_TIMEOUT_MS,
+    DEFAULT_DECISION_MODEL,
+    configured_decision_model,
     PERMANENT_ERROR,
     RATE_LIMIT_ERROR,
     TRANSIENT_ERROR,
@@ -18,6 +21,11 @@ from gemini_utils import (
 
 
 class GeminiUtilsTest(unittest.TestCase):
+    def test_model_override_trims_whitespace_and_blank_uses_default(self):
+        for value, expected in [("  ", DEFAULT_DECISION_MODEL), ("  explicit-model ", "explicit-model")]:
+            with self.subTest(value=value), patch.dict(os.environ, {"GEMINI_DECISION_MODEL": value}):
+                self.assertEqual(configured_decision_model(), expected)
+
     def test_default_http_timeout_is_positive(self):
         self.assertGreater(DEFAULT_HTTP_TIMEOUT_MS, 0)
 

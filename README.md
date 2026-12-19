@@ -29,7 +29,7 @@ prophit_(blog.naver.com/prophit_)이 수동으로 하던 "메르ai포트"를 완
         ↓
 [메르 블로그 RSS 파싱 + 전문 스크래핑]
         ↓
-[원문/Flash-Lite 요약 + 검증 신호원장 + Gemini 3.5 Flash 구조화 판단]
+[원문/Flash-Lite 요약 + 검증 신호원장 + Gemini Helium 구조화 판단]
         ↓
 [output/report_YYYYMMDD.md 로 자동 저장 + 커밋]
 ```
@@ -105,7 +105,7 @@ Telegram, HTML, Markdown 보고서는 투자자가 보는 한국 날짜로 생�
 누적된 투자 관련 글로 주간 리밸런싱합니다. 최초 기준일이 없거나 수동 리밸런싱을 할 때는
 최근 `14일`의 원문·요약을 분석 근거로 사용합니다. 신규 근거가 없으면 리밸런싱 날짜를 갱신하지 않고
 다음 관련 글까지 연기합니다. `verify`는 Gemini 호출 없이 현재 상태 기준 Telegram/HTML/PNG
-출력을 검증합니다. 실제 수집, Flash-Lite 요약, 3.5 Flash 판단까지 확인해야 할 때만 `full_verify`를
+출력을 검증합니다. 실제 수집, Flash-Lite 요약, Gemini Helium 판단까지 확인해야 할 때만 `full_verify`를
 실행합니다. `test`는 API 호출 없이 mock 테스트만 실행합니다.
 
 ---
@@ -151,7 +151,7 @@ output/
 | `RUN_MODE` | `scheduled` | `scheduled`, `rebalance`, `verify`, `full_verify`, `test` |
 | `FETCH_DAYS` | 모드별 기본값 | RSS 조회 범위를 임시 조정할 때만 사용하는 일수 |
 | `GEMINI_SUMMARY_MODEL` | `gemini-3.1-flash-lite` | 글별 요약과 원문 근거 후보 추출 모델 |
-| `GEMINI_DECISION_MODEL` | `gemini-3.5-flash` | 구조화 포트폴리오 판단 모델 |
+| `GEMINI_DECISION_MODEL` | `gemini-helium` | 구조화 포트폴리오 판단 모델 |
 | `ENABLE_POST_SUMMARIES` | 켜짐 | 신규 글별 1차 요약 API 호출 여부. Actions의 `verify`에서는 꺼지고 `full_verify`에서는 켜짐 |
 | `OUTPUT_DIR` | `output` | 리포트 저장 경로 |
 
@@ -173,27 +173,27 @@ RUN_MODE=rebalance FETCH_DAYS=14 python main.py
 - 신규 글은 모두 Flash로 1차 요약하고, 투자 관련 여부와 분류 이유를 함께 기록합니다.
 - 글별 Flash 요약 응답이 깨졌거나 비어 있으면 해당 글만 분석 보류로 저장하고 다음 실행에서 재시도합니다.
 - 분석 보류 글은 Telegram에 제목과 URL을 짧게 표시하고, HTML/Markdown에는 제목, URL, 날짜, 실패 사유를 남깁니다.
-- 투자와 무관한 글은 DB에 저장하지만 3.5 Flash 투자 판단 입력에서는 제외합니다.
-- 검증된 요약이 없는 글은 3.5 Flash에 원문 그대로 넘기지 않습니다.
+- 투자와 무관한 글은 DB에 저장하지만 Gemini Helium 투자 판단 입력에서는 제외합니다.
+- 검증된 요약이 없는 글은 Gemini Helium에 원문 그대로 넘기지 않습니다.
 - 저장 원문은 유지하며, Flash 요약 요청에서 모델 입력 한도의 `80%`를 넘는 비정상 요청에만 전송용 본문 끝부분을 줄입니다.
 - Actions의 정상 `scheduled`, `rebalance`, `full_verify`에서는 글별 Flash 요약을 켜고, 반복 출력 검증용 `verify`에서는 Gemini를 호출하지 않습니다.
-- 구조화 판단 JSON은 `gemini-3.5-flash`를 사용하고, Markdown 보고서는 검증된 JSON에서 결정론적으로 생성합니다.
+- 구조화 판단 JSON은 `gemini-helium`을 사용하고, Markdown 보고서는 검증된 JSON에서 결정론적으로 생성합니다.
 - 400/403/404 모델 오류, 429 한도, 500/503/504 일시 장애를 구분하며 모든 판단 실패는 상태를 변경하지 않습니다.
 - 일별 분석은 관련 신규 글만, `주간(7일)` 리밸런싱은 마지막 실제 리밸런싱 이후 누적 관련 글만 사용합니다.
   기준일이 없는 최초·수동 리밸런싱은 최근 `14일`의 원문·요약을 분석 근거로 사용합니다.
 - 관련 신규 글이 없으면 LLM을 호출하지 않고 가격, 성과, 출력만 갱신합니다.
 - HTML, PNG, Telegram, Markdown 보고서는 추가 LLM 호출 없이 현재 모델 포트폴리오 상태와 핵심 인사이트로 생성합니다.
 - 투자 판단 실패 시 더 약한 모델로 조용히 대체하지 않고 기존 상태를 유지합니다.
-- `gemini-3.1-flash-lite`는 원문 근거 추출에만 사용하고 최종 투자 판단은 `gemini-3.5-flash`가 담당합니다.
+- `gemini-3.1-flash-lite`는 원문 근거 추출에만 사용하고 최종 투자 판단은 `gemini-helium`이 담당합니다.
 - rate limit 또는 quota 오류가 나면 모델별 호출 간격을 두고 재시도합니다.
-- 1차 포트폴리오 판단에서 3.5 Flash가 한도 초과 또는 일시 장애로 실패하면 새 판단을 만들지 않고 기존 상태로 오늘 날짜 보고서, HTML, PNG, Telegram을 갱신합니다.
+- 1차 포트폴리오 판단에서 Gemini Helium이 한도 초과 또는 일시 장애로 실패하면 새 판단을 만들지 않고 기존 상태로 오늘 날짜 보고서, HTML, PNG, Telegram을 갱신합니다.
 - API 키 미설정 같은 구성 오류는 실행 실패로 처리합니다.
 
 기본 호출 간격:
 
 | 모델 | 최소 간격 |
 |------|-----------|
-| `gemini-3.5-flash` | 8초 |
+| `gemini-helium` | 8초 |
 | `gemini-3.1-flash-lite` | 8초 |
 
 ---

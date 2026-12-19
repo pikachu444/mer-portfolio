@@ -27,9 +27,17 @@ PERMANENT_ERROR = "GEMINI_PERMANENT"
 RATE_LIMIT_ERROR = "GEMINI_RATE_LIMIT"
 TRANSIENT_ERROR = "GEMINI_TRANSIENT"
 
+DEFAULT_DECISION_MODEL = "gemini-helium"
+
+
+def configured_decision_model() -> str:
+    """Use one explicit model for inference and its provenance."""
+    return os.environ.get("GEMINI_DECISION_MODEL", "").strip() or DEFAULT_DECISION_MODEL
+
+
 MODEL_MIN_INTERVALS = {
     "gemini-3.1-flash-lite": 8.0,
-    "gemini-3.5-flash": 8.0,
+    DEFAULT_DECISION_MODEL: 8.0,
 }
 
 DEFAULT_MIN_INTERVAL = 8.0

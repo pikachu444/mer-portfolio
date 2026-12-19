@@ -16,6 +16,7 @@ try:
 except ImportError:
     pass
 
+from gemini_utils import configured_decision_model
 from runtime_modes import (
     REBALANCE_SOURCE_WINDOW_DAYS,
     get_run_policy,
@@ -223,7 +224,7 @@ def _save_decision_rejection(
         "created_at": today.isoformat(timespec="seconds"),
         "stage": stage,
         "reason": reason,
-        "decision_model": os.environ.get("GEMINI_DECISION_MODEL", "gemini-3.5-flash"),
+        "decision_model": configured_decision_model(),
         "attempts": _decision_attempts(),
         "decision": decision,
     }
@@ -392,6 +393,7 @@ def _write_run_status(
         "github_run_id": os.environ.get("GITHUB_RUN_ID", ""),
         "mode": RUN_MODE,
         "run_label": run_label,
+        "configured_decision_model": configured_decision_model(),
         "completed_at": today.isoformat(),
         "state_bundle_committed": True,
         "report_path": report_path.name,
@@ -1073,7 +1075,7 @@ def main() -> int:
                 model_id=getattr(
                     result,
                     "decision_model_version",
-                    os.environ.get("GEMINI_DECISION_MODEL", "gemini-3.5-flash"),
+                    configured_decision_model(),
                 ),
             )
             enriched_decision, isolated_decisions = isolate_incompatible_verified_links(

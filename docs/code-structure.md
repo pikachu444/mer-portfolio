@@ -29,3 +29,8 @@ AI 상태 경고: `gemini_utils`가 운영 조치가 필요한 오류를 기록�
 `python check_inference_budget.py`는 저장 파일을 읽기만 하며 외부 호출 없이 리밸런싱 입력을 비교한다.
 실패 당시 입력은 `--artifact 파일.zip --date YYYY-MM-DD`로 검사한다. 기본 단위는 UTF-8 바이트이며
 `--sp-model 파일.model`로 로컬 SentencePiece 토큰 수를 비교할 수 있다.
+
+## 판단 모델 설정
+
+`gemini_utils.configured_decision_model()`은 공백을 제거한 `GEMINI_DECISION_MODEL` 값을 읽고, 미지정 또는 빈 값에는 `gemini-helium`을 사용한다. Actions의 수동 입력으로 다른 모델을 지정할 수 있다.
+`run_status.json`의 `configured_decision_model`은 요청에 설정한 모델이다. 실제 응답의 모델 버전은 채택된 판단의 `decision_model_id`에 남는다. 판단 보류 여부는 `ai_status`와 `status_note`로 확인한다.

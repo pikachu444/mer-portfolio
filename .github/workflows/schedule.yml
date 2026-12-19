@@ -38,7 +38,7 @@ on:
         default: ""
         type: string
       gemini_decision_model:
-        description: "Optional investment-decision model; default is gemini-3.5-flash"
+        description: "Optional investment-decision model; default is gemini-helium"
         required: false
         default: ""
         type: string
@@ -202,7 +202,7 @@ jobs:
           RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
           FETCH_DAYS: ${{ github.event.inputs.fetch_days || '' }}
           GEMINI_SUMMARY_MODEL: ${{ github.event.inputs.gemini_summary_model || 'gemini-3.1-flash-lite' }}
-          GEMINI_DECISION_MODEL: ${{ github.event.inputs.gemini_decision_model || 'gemini-3.5-flash' }}
+          GEMINI_DECISION_MODEL: ${{ github.event.inputs.gemini_decision_model || 'gemini-helium' }}
           # User-facing action policy: compare approved target vs actual weight.
           REBALANCE_BAND_PCT: '0.50'
           MINIMUM_TRADE_WEIGHT_PCT: '0.50'

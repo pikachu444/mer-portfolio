@@ -2,7 +2,7 @@
 analyze.py
 Google AI Studio (Gemini) 무료 API를 이용한 메르AI 분석 모듈.
 
-투자 판단은 무료 티어의 안정 모델인 gemini-3.5-flash를 사용한다.
+투자 판단은 무료 등급에서 테스트한 gemini-helium 모델을 기본으로 사용한다.
 글별 요약 모델은 fetch_mer.py에서 별도로 설정한다.
 
 API 키 발급: https://aistudio.google.com/app/apikey
@@ -37,6 +37,7 @@ from system_prompt import (
 from gemini_utils import (
     DEFAULT_HTTP_TIMEOUT_MS,
     RETRY_BUDGET_SECONDS,
+    configured_decision_model,
     generate_content_with_retry,
     is_daily_quota_error,
 )
@@ -45,10 +46,7 @@ from gemini_utils import (
 # ─── 모델 설정 ────────────────────────────────────────────────────────────────
 #
 # 역할별 모델을 명시해 모델 이름에 따른 암묵적 라우팅을 금지한다.
-DECISION_MODEL = os.environ.get(
-    "GEMINI_DECISION_MODEL",
-    "gemini-3.5-flash",
-).strip()
+DECISION_MODEL = configured_decision_model()
 DECISION_MAX_ATTEMPTS = int(os.environ.get("GEMINI_DECISION_MAX_ATTEMPTS", "3"))
 # Prefer compact prompts even when the configured ceiling permits a larger one.
 MODEL_INPUT_TARGET = 65_536

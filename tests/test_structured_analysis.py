@@ -78,17 +78,17 @@ VALID_REPORT = (
 
 
 class StructuredAnalysisTest(unittest.TestCase):
-    def test_default_analysis_model_is_explicit_stable_flash(self):
-        self.assertEqual(analyze.DECISION_MODEL, "gemini-3.5-flash")
-        self.assertEqual(analyze._decision_model(), "gemini-3.5-flash")
-        self.assertEqual(analyze._model_sequence(), ["gemini-3.5-flash"])
+    def test_default_analysis_model_is_explicit(self):
+        self.assertEqual(analyze.DECISION_MODEL, "gemini-helium")
+        self.assertEqual(analyze._decision_model(), "gemini-helium")
+        self.assertEqual(analyze._model_sequence(), ["gemini-helium"])
 
     def test_decision_uses_medium_thinking_without_legacy_sampling(self):
         response = unittest.mock.Mock(text='{"ok": true}')
         with patch.object(analyze, "call_gemini_with_retry", return_value=response) as call:
             text = analyze._call_model_text(
                 object(),
-                "gemini-3.5-flash",
+                "gemini-helium",
                 "request",
                 "system",
                 response_mime_type="application/json",
@@ -116,7 +116,7 @@ class StructuredAnalysisTest(unittest.TestCase):
                 )
 
         call.assert_called_once()
-        self.assertEqual(call.call_args.args[1], "gemini-3.5-flash")
+        self.assertEqual(call.call_args.args[1], "gemini-helium")
 
     def test_over_budget_reduces_state_without_cutting_post_tail(self):
         client = unittest.mock.Mock()

@@ -17,6 +17,12 @@ class ScheduleWorkflowContractTest(unittest.TestCase):
     def setUpClass(cls):
         cls.workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
 
+    def test_action_uses_same_decision_model_as_python(self):
+        from gemini_utils import DEFAULT_DECISION_MODEL
+
+        self.assertIn(f"inputs.gemini_decision_model || '{DEFAULT_DECISION_MODEL}'", self.workflow)
+        self.assertIn(f"default is {DEFAULT_DECISION_MODEL}", self.workflow)
+
     def test_primary_and_morning_recovery_crons_are_present(self):
         self.assertIn('- cron: "17 15 * * *"', self.workflow)  # 00:17 KST
         self.assertIn('- cron: "17 0 * * *"', self.workflow)   # 09:17 KST

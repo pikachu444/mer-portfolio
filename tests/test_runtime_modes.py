@@ -218,7 +218,7 @@ class RuntimeModesTest(unittest.TestCase):
             chart_path.write_bytes(b"png")
             with patch.object(main, "RUN_STATUS_ENABLED", True), \
                  patch.object(main, "RUN_STATUS_PATH", status_path), \
-                 patch.dict(main.os.environ, {"GITHUB_RUN_ID": "12345"}, clear=False):
+                 patch.dict(main.os.environ, {"GITHUB_RUN_ID": "12345", "GEMINI_DECISION_MODEL": " explicit-model "}, clear=False):
                 main._write_run_status(
                     today=datetime(2026, 7, 13, 0, 17),
                     report_path=report_path,
@@ -234,6 +234,7 @@ class RuntimeModesTest(unittest.TestCase):
             receipt = json.loads(status_path.read_text(encoding="utf-8"))
 
         self.assertEqual(receipt["github_run_id"], "12345")
+        self.assertEqual(receipt["configured_decision_model"], "explicit-model")
         self.assertTrue(receipt["state_bundle_committed"])
         self.assertFalse(receipt["telegram_delivery_deferred"])
         self.assertFalse(receipt["telegram_delivery_accepted"])
