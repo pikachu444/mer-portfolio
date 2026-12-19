@@ -159,7 +159,8 @@ class FetchMerTest(unittest.TestCase):
             )
         )
 
-        with patch.object(fetch_mer, "_get_summary_client", return_value=client), \
+        with patch.object(fetch_mer, "SUMMARY_MODEL", "gemini-3.1-flash-lite"), \
+             patch.object(fetch_mer, "_get_summary_client", return_value=client), \
              patch.object(fetch_mer, "_fit_summary_request", return_value="request"), \
              patch.object(fetch_mer, "generate_content_with_retry", return_value=response) as call:
             result = fetch_mer.summarize_single_post("본문")
@@ -185,7 +186,7 @@ class FetchMerTest(unittest.TestCase):
         original = "x" * 120
 
         with patch.object(fetch_mer, "MODEL_INPUT_TOKEN_LIMIT", 100):
-            request = fetch_mer._fit_summary_request(client, original)
+            request = fetch_mer._fit_summary_request(client, original, "gemini-helium")
 
         self.assertIn("전송용 본문 끝부분 생략", request)
         self.assertEqual(original, "x" * 120)
@@ -353,6 +354,7 @@ class FetchMerTest(unittest.TestCase):
             "새 전문",
             posts[0]["title"],
             posts[0]["url"],
+            historical=True,
         )
         self.assertEqual(posts[0]["summary"], "새 요약")
         self.assertEqual(posts[0]["summary_version"], fetch_mer.SUMMARY_VERSION)

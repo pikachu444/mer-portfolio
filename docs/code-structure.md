@@ -34,3 +34,9 @@ AI 상태 경고: `gemini_utils`가 운영 조치가 필요한 오류를 기록�
 
 `gemini_utils.configured_decision_model()`은 공백을 제거한 `GEMINI_DECISION_MODEL` 값을 읽고, 미지정 또는 빈 값에는 `gemini-helium`을 사용한다. Actions의 수동 입력으로 다른 모델을 지정할 수 있다.
 `run_status.json`의 `configured_decision_model`은 요청에 설정한 모델이다. 실제 응답의 모델 버전은 채택된 판단의 `decision_model_id`에 남는다. 판단 보류 여부는 `ai_status`와 `status_note`로 확인한다.
+
+## 글 요약과 호출 한도
+
+`fetch_mer.summarize_single_post`는 신규 글에 Helium을 먼저 사용한다. `summary_budget.py`는 미국 태평양 날짜와 시도 횟수만 `.mer-summary-budget.json`에 기록한다. 토큰 계산 전 1회를 차감하고 하루 15회까지 허용한다. 같은 브랜치의 직렬 Actions 실행은 이 파일을 캐시로 공유한다. 실패한 분석도 캐시 저장을 시도한다. 별도 클라이언트 사용량이나 캐시 유실은 감지할 수 없다.
+
+API 오류 시 남은 글은 3.1 Flash-Lite로 처리한다. 요약 형식 오류는 해당 글만 다시 처리한다. 기존 보류 글과 캐시 갱신도 Flash-Lite를 쓴다. 모델을 바꾸면 원문으로 토큰을 다시 계산하며 동일한 원문 검증을 적용한다. 성공한 글의 `summary_model_id`와 `summary_model_version`이 근거 기록에 전달된다. 두 모델이 모두 실패하면 기존 보류 정책을 따른다. 판단과 교정은 요약 전환에 영향을 받지 않는다.

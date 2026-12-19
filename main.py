@@ -16,7 +16,7 @@ try:
 except ImportError:
     pass
 
-from gemini_utils import configured_decision_model
+from gemini_utils import configured_decision_model, configured_summary_model
 from runtime_modes import (
     REBALANCE_SOURCE_WINDOW_DAYS,
     get_run_policy,
@@ -573,7 +573,7 @@ def _legacy_summary_upgrade_blocks_for_rebalance(
 def _summary_block_reason(post: dict) -> str:
     if post.get("summary_status") == "deferred":
         error = str(post.get("summary_error") or "").strip()
-        return error or "글별 Flash 요약 실패"
+        return error or "글별 요약 실패"
     if not str(post.get("summary") or "").strip() and post.get("investment_relevant") is not False:
         return "글별 요약 없음"
     return ""
@@ -1031,7 +1031,7 @@ def main() -> int:
             prepared_posts, source_signal_events = prepare_post_signal_events(
                 posts,
                 created_at=today.isoformat(),
-                model_id=os.environ.get("GEMINI_SUMMARY_MODEL", "gemini-3.1-flash-lite"),
+                model_id=configured_summary_model(),
             )
             result = analyze_posts_structured(
                 prepared_posts,

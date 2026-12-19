@@ -18,8 +18,13 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Optional
 from pathlib import Path
 from google import genai
+from google.genai.errors import APIError
+from httpx import HTTPError
 from google.genai import types
 from gemini_utils import (
+    DEFAULT_SUMMARY_MODEL,
+    FALLBACK_SUMMARY_MODEL,
+    configured_summary_model,
     SUMMARY_HTTP_TIMEOUT_MS,
     generate_content_with_retry,
     is_permanent_error,
@@ -28,6 +33,7 @@ from gemini_utils import (
     record_operator_action,
 )
 from runtime_modes import REBALANCE_SOURCE_WINDOW_DAYS
+from summary_budget import reserve_helium_summary
 
 # ─── 설정 ───────────────────────────────────────────────────────────────────
 
@@ -40,10 +46,8 @@ _fetch_days_env = os.environ.get("FETCH_DAYS", "").strip()
 DEFAULT_DAYS = int(_fetch_days_env) if _fetch_days_env else 14  # 빈 문자열 방어
 _summary_env = os.environ.get("ENABLE_POST_SUMMARIES", "true").strip().lower()
 ENABLE_POST_SUMMARIES = _summary_env not in ("0", "false", "no", "off")
-SUMMARY_MODEL = (
-    os.environ.get("GEMINI_SUMMARY_MODEL", "gemini-3.1-flash-lite").strip()
-    or "gemini-3.1-flash-lite"
-)
+SUMMARY_MODEL = configured_summary_model()
+_helium_unavailable = False
 SUMMARY_VERSION = 4
 MODEL_INPUT_TOKEN_LIMIT = 1_048_576
 MODEL_INPUT_SAFE_RATIO = 0.8
@@ -65,7 +69,7 @@ SUMMARY_RETRY_MAX_SECONDS = max(
     SUMMARY_RETRY_BASE_SECONDS,
     int(os.environ.get("SUMMARY_RETRY_MAX_SECONDS", str(7 * 24 * 60 * 60))),
 )
-SUMMARY_DEFERRED_TEXT = "글별 Flash-Lite 요약 실패로 투자 분석 보류"
+SUMMARY_DEFERRED_TEXT = "글별 요약 실패로 투자 분석 보류"
 SUMMARY_EXPIRED_STATUS = "expired"
 _SUMMARY_CLIENT: genai.Client | None = None
 SUMMARY_RESPONSE_SCHEMA = {
@@ -311,23 +315,25 @@ def _clean_text(text: str) -> str:
 
 def _count_tokens(client: genai.Client, model: str, contents: str) -> int:
     response = client.models.count_tokens(model=model, contents=contents)
-    return int(response.total_tokens)
+    if not isinstance(response.total_tokens, int) or response.total_tokens <= 0:
+        raise SummaryResponseError("글별 요약 입력 토큰 수가 올바르지 않습니다.")
+    return response.total_tokens
 
 
-def _fit_summary_request(client: genai.Client, content: str) -> str:
+def _fit_summary_request(client: genai.Client, content: str, model: str) -> str:
     """Trim only the transmitted tail when an abnormal article exceeds the safe budget."""
     prefix = "블로그 글:\n"
     suffix = "\n\n" + MAP_SUMMARY_PROMPT
     request = prefix + content + suffix
     safe_limit = int(MODEL_INPUT_TOKEN_LIMIT * MODEL_INPUT_SAFE_RATIO)
-    if _count_tokens(client, SUMMARY_MODEL, request) <= safe_limit:
+    if _count_tokens(client, model, request) <= safe_limit:
         return request
 
     low, high = 0, len(content)
     while low < high:
         middle = (low + high + 1) // 2
         candidate = prefix + content[:middle] + "\n...(전송용 본문 끝부분 생략)" + suffix
-        if _count_tokens(client, SUMMARY_MODEL, candidate) <= safe_limit:
+        if _count_tokens(client, model, candidate) <= safe_limit:
             low = middle
         else:
             high = middle - 1
@@ -448,6 +454,8 @@ def _parse_summary_response(
         raise SummaryResponseError("글별 요약에 investment_relevant boolean이 없습니다.")
     if not isinstance(reason, str) or not reason.strip():
         raise SummaryResponseError("글별 요약에 relevance_reason이 없습니다.")
+    if not isinstance(payload.get("signal_candidates"), list):
+        raise SummaryResponseError("글별 요약에 signal_candidates 배열이 없습니다.")
     signal_candidates = _validated_signal_candidates(
         payload.get("signal_candidates", []),
         source_text,
@@ -478,13 +486,11 @@ def _get_summary_client() -> genai.Client:
     return _SUMMARY_CLIENT
 
 
-def summarize_single_post(content: str, source_key: str = "") -> dict:
-    """Use the explicit Flash-Lite model to summarize and classify one article."""
-    client = _get_summary_client()
+def _summarize_with_model(client, model: str, content: str, source_key: str) -> dict:
     response = generate_content_with_retry(
         client=client,
-        model=SUMMARY_MODEL,
-        contents=_fit_summary_request(client, content),
+        model=model,
+        contents=_fit_summary_request(client, content, model),
         config=types.GenerateContentConfig(
             max_output_tokens=SUMMARY_OUTPUT_TOKEN_LIMIT,
             response_mime_type="application/json",
@@ -493,11 +499,12 @@ def summarize_single_post(content: str, source_key: str = "") -> dict:
                 thinking_level=types.ThinkingLevel.MINIMAL,
             ),
         ),
-        max_retries=3,
+        max_retries=1 if model == DEFAULT_SUMMARY_MODEL else 3,
+        record_operator_errors=model != DEFAULT_SUMMARY_MODEL,
         http_timeout_ms=SUMMARY_HTTP_TIMEOUT_MS,
     )
-    if not response.text:
-        raise SummaryResponseError("글별 Flash 요약 응답이 비어 있습니다.")
+    if not isinstance(response.text, str) or not response.text.strip():
+        raise SummaryResponseError("글별 요약 응답이 비어 있습니다.")
     parsed = _parse_summary_response(
         response.text,
         source_text=content,
@@ -505,10 +512,48 @@ def summarize_single_post(content: str, source_key: str = "") -> dict:
     )
     model_version = getattr(response, "model_version", None)
     if not isinstance(model_version, str) or not model_version.strip():
-        model_version = SUMMARY_MODEL
-    parsed["summary_model_id"] = SUMMARY_MODEL
+        model_version = model
+    parsed["summary_model_id"] = model
     parsed["summary_model_version"] = model_version.strip()
     return parsed
+
+
+def _is_summary_failure(exc: Exception) -> bool:
+    return (
+        isinstance(exc, (SummaryResponseError, APIError, HTTPError, TimeoutError, ConnectionError))
+        or isinstance(exc, RuntimeError) and (
+            is_transient_error(str(exc)) or is_permanent_error(str(exc))
+            or str(exc).startswith(("GEMINI_TRANSIENT", "GEMINI_PERMANENT", "GEMINI_RATE_LIMIT"))
+        )
+    )
+
+
+def summarize_single_post(content: str, source_key: str = "", *, historical: bool = False) -> dict:
+    """Reserve a Helium attempt for new posts only. Do not change decision routing."""
+    global _helium_unavailable
+    client = _get_summary_client()
+    if SUMMARY_MODEL != DEFAULT_SUMMARY_MODEL:
+        return _summarize_with_model(client, SUMMARY_MODEL, content, source_key)
+
+    if historical:
+        reason = "과거 글 재처리"
+    elif _helium_unavailable:
+        reason = "이번 실행에서 Helium 요청 실패"
+    elif not reserve_helium_summary():
+        reason = "Helium 요약 예산 사용 불가"
+    else:
+        try:
+            return _summarize_with_model(client, SUMMARY_MODEL, content, source_key)
+        except Exception as exc:
+            if not _is_summary_failure(exc):
+                raise
+            # A bad JSON response may be specific to this post. Avoid repeated
+            # quota or server failures on every other post in the same run.
+            _helium_unavailable = not isinstance(exc, SummaryResponseError)
+            code = re.search(r"\b[45]\d{2}\b", str(exc))
+            reason = f"Helium {type(exc).__name__}" + (f" HTTP {code[0]}" if code else "")
+    print(f"      {reason} → {FALLBACK_SUMMARY_MODEL}")
+    return _summarize_with_model(client, FALLBACK_SUMMARY_MODEL, content, source_key)
 
 
 def _deferred_summary_fields(error: Exception) -> dict:
@@ -519,14 +564,14 @@ def _deferred_summary_fields(error: Exception) -> dict:
         "relevance_reason": SUMMARY_DEFERRED_TEXT,
         "summary_version": None,
         "summary_status": "deferred",
-        "summary_model_id": SUMMARY_MODEL,
+        "summary_model_id": FALLBACK_SUMMARY_MODEL if SUMMARY_MODEL == DEFAULT_SUMMARY_MODEL else SUMMARY_MODEL,
         "summary_model_version": None,
         "signal_candidates": [],
         "summary_error": message[:500],
     }
 
 
-def _summary_fields(content: str, title: str, source_key: str = "") -> dict:
+def _summary_fields(content: str, title: str, source_key: str = "", *, historical: bool = False) -> dict:
     if not ENABLE_POST_SUMMARIES:
         print("      글별 요약 OFF -> 기존 캐시 또는 원문을 사용")
         return {
@@ -538,15 +583,15 @@ def _summary_fields(content: str, title: str, source_key: str = "") -> dict:
             "summary_model_version": None,
             "signal_candidates": [],
         }
-    print(f"      1차 요약 캐시 생성(Flash): {title[:30]}...")
+    print(f"      1차 요약 캐시 생성: {title[:30]}...")
     try:
-        result = summarize_single_post(content, source_key=source_key)
+        result = summarize_single_post(content, source_key=source_key, historical=historical)
     except SummaryResponseError as exc:
         print(f"      글별 요약 보류: {type(exc).__name__}: {exc}")
         return _deferred_summary_fields(exc)
     except Exception as exc:
         message = str(exc)
-        if not is_transient_error(message) and not is_permanent_error(message):
+        if not _is_summary_failure(exc):
             raise
         # Token counting fails outside the shared retry wrapper.
         record_operator_action(message)
@@ -755,6 +800,7 @@ def _refresh_recent_summary_cache(posts: list[dict], now: datetime) -> bool:
             post.get("content", ""),
             post.get("title", ""),
             post.get("url", ""),
+            historical=True,
         )
         _apply_refreshed_summary(
             post,
@@ -775,7 +821,8 @@ def fetch_recent_posts(days: int = DEFAULT_DAYS) -> List[Dict]:
     """
     신규 작성된 글만 수집해 posts_db.json에 누적하고 최신 30개를 반환한다.
     """
-    global LAST_FETCH_NEW_POST_COUNT, LAST_FETCH_NEW_POST_URLS
+    global LAST_FETCH_NEW_POST_COUNT, LAST_FETCH_NEW_POST_URLS, _helium_unavailable
+    _helium_unavailable = False
 
     # 1. 기존 누적 데이터베이스 로드
     db_posts = []
@@ -863,7 +910,7 @@ def fetch_recent_posts(days: int = DEFAULT_DAYS) -> List[Dict]:
     else:
         print("신규 글이 없습니다.")
     if _refresh_recent_summary_cache(db_posts, datetime.now()):
-        print("최근 14일 글의 원문과 Flash 요약 캐시를 새 정책으로 갱신했습니다.")
+        print("최근 14일 글의 원문과 글별 요약 캐시를 새 정책으로 갱신했습니다.")
     if newly_added or db_posts:
         _write_posts_db(db_posts)
     LAST_FETCH_NEW_POST_COUNT = new_posts_count

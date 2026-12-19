@@ -28,6 +28,12 @@ RATE_LIMIT_ERROR = "GEMINI_RATE_LIMIT"
 TRANSIENT_ERROR = "GEMINI_TRANSIENT"
 
 DEFAULT_DECISION_MODEL = "gemini-helium"
+DEFAULT_SUMMARY_MODEL = "gemini-helium"
+FALLBACK_SUMMARY_MODEL = "gemini-3.1-flash-lite"
+
+
+def configured_summary_model() -> str:
+    return os.environ.get("GEMINI_SUMMARY_MODEL", "").strip() or DEFAULT_SUMMARY_MODEL
 
 
 def configured_decision_model() -> str:
@@ -36,8 +42,8 @@ def configured_decision_model() -> str:
 
 
 MODEL_MIN_INTERVALS = {
-    "gemini-3.1-flash-lite": 8.0,
-    DEFAULT_DECISION_MODEL: 8.0,
+    FALLBACK_SUMMARY_MODEL: 8.0,
+    "gemini-helium": 13.0,  # Shared across summary, decision and repair (5 RPM).
 }
 
 DEFAULT_MIN_INTERVAL = 8.0
@@ -224,7 +230,6 @@ def mark_model_called(model: str) -> None:
 
 def _raise_classified_error(model: str, message: str, error: Exception) -> None:
     category = classify_gemini_error(message)
-    record_operator_action(message)
     raise RuntimeError(f"{category} model={model}: {message}") from error
 
 
@@ -279,6 +284,7 @@ def generate_content_with_retry(
     *,
     http_timeout_ms: int | None = None,
     retry_budget_seconds: float | None = None,
+    record_operator_errors: bool = True,
 ):
     """Call Gemini with one bounded retry layer and stable error markers."""
     attempts = max(1, max_retries)
@@ -322,6 +328,8 @@ def generate_content_with_retry(
             mark_model_called(model)
             message = str(e)
             if is_permanent_error(message):
+                if record_operator_errors:
+                    record_operator_action(message)
                 _raise_classified_error(model, message, e)
             if not is_transient_error(message):
                 raise

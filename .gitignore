@@ -3,6 +3,8 @@
 .env.local
 .env*.local
 
+/.mer-summary-budget.json*
+
 # Python
 __pycache__/
 *.py[cod]

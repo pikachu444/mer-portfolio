@@ -33,7 +33,7 @@ on:
         default: ""
         type: string
       gemini_summary_model:
-        description: "Optional post-summary model; default is gemini-3.1-flash-lite"
+        description: "Optional post-summary model; default is gemini-helium with Flash-Lite fallback"
         required: false
         default: ""
         type: string
@@ -188,6 +188,18 @@ jobs:
         if: ${{ github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run' }}
         run: python -m unittest discover -s tests -v
 
+      # Serialized by the existing per-branch concurrency group. The cache
+      # contains only the Pacific date and summary attempt count.
+      - name: Restore Helium summary budget
+        id: summary_budget
+        if: ${{ (github.event_name == 'schedule' && steps.schedule_guard.outputs.decision == 'run') || github.event.inputs.run_mode == 'rebalance' || github.event.inputs.run_mode == 'full_verify' }}
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .mer-summary-budget.json
+          key: mer-summary-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mer-summary-v1-
+
       - name: Run portfolio analysis
         id: analyze
         if: ${{ (github.event_name == 'schedule' && steps.schedule_guard.outputs.decision == 'run') || (github.event_name != 'schedule' && github.event.inputs.run_mode != 'test') }}
@@ -201,7 +213,8 @@ jobs:
           OUTPUT_DIR: output
           RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
           FETCH_DAYS: ${{ github.event.inputs.fetch_days || '' }}
-          GEMINI_SUMMARY_MODEL: ${{ github.event.inputs.gemini_summary_model || 'gemini-3.1-flash-lite' }}
+          SUMMARY_BUDGET_UNAVAILABLE: ${{ steps.summary_budget.outcome == 'failure' }}
+          GEMINI_SUMMARY_MODEL: ${{ github.event.inputs.gemini_summary_model || 'gemini-helium' }}
           GEMINI_DECISION_MODEL: ${{ github.event.inputs.gemini_decision_model || 'gemini-helium' }}
           # User-facing action policy: compare approved target vs actual weight.
           REBALANCE_BAND_PCT: '0.50'
@@ -214,6 +227,14 @@ jobs:
           # Live reports are delivered only after their state/report commit succeeds.
           DEFER_TELEGRAM_DELIVERY_TO_WORKFLOW: ${{ (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && 'true' || 'false' }}
         run: python main.py
+
+      - name: Save Helium summary budget even after analysis failure
+        if: ${{ always() && steps.summary_budget.outcome == 'success' && hashFiles('.mer-summary-budget.json') != '' }}
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .mer-summary-budget.json
+          key: ${{ steps.summary_budget.outputs.cache-primary-key }}
 
       - name: Validate safe live output
         id: live_output

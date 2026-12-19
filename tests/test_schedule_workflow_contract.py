@@ -23,6 +23,15 @@ class ScheduleWorkflowContractTest(unittest.TestCase):
         self.assertIn(f"inputs.gemini_decision_model || '{DEFAULT_DECISION_MODEL}'", self.workflow)
         self.assertIn(f"default is {DEFAULT_DECISION_MODEL}", self.workflow)
 
+    def test_summary_model_and_budget_are_shared_between_runs(self):
+        from gemini_utils import DEFAULT_SUMMARY_MODEL
+
+        self.assertIn(f"inputs.gemini_summary_model || '{DEFAULT_SUMMARY_MODEL}'", self.workflow)
+        self.assertIn("restore-keys: mer-summary-v1-", self.workflow)
+        self.assertIn("steps.summary_budget.outputs.cache-primary-key", self.workflow)
+        self.assertLess(self.workflow.index("actions/cache/restore"), self.workflow.index("run: python main.py"))
+        self.assertGreater(self.workflow.index("actions/cache/save"), self.workflow.index("run: python main.py"))
+
     def test_primary_and_morning_recovery_crons_are_present(self):
         self.assertIn('- cron: "17 15 * * *"', self.workflow)  # 00:17 KST
         self.assertIn('- cron: "17 0 * * *"', self.workflow)   # 09:17 KST
