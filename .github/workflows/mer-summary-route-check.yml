@@ -1,0 +1,65 @@
+name: Verify Helium summary and Flash-Lite recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mer-summary-route-check.yml']
+concurrency:
+  group: mer-ai-portfolio-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: ${{ github.event.before == '8b30010ef900e2dcbd72e05e6eae5048a896698f' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --disable-pip-version-check -q -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - id: summary_budget
+        uses: actions/cache/restore@v4
+        with:
+          path: .mer-summary-budget.json
+          key: mer-summary-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mer-summary-v1-
+      - name: Real calls, synthetic 429 only on second Helium attempt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -u - <<'PY'
+          from unittest.mock import patch
+          from pathlib import Path
+          import fetch_mer as f
+          import gemini_utils as g
+          post=next(p for p in f.load_cached_posts() if '224426600100' in p['url'])
+          assert f.SUMMARY_MODEL == 'gemini-helium'
+          first=f._summary_fields(post['content'],post['title'],post['url'])
+          def check(row,model):
+              print('CHECK',row['summary_status'],row['summary_model_id'],row.get('summary_model_version'),len(row['summary']),len(row['signal_candidates']))
+              assert row['summary_status']=='ok' and row['summary_model_id']==model and row['summary_model_version']
+              assert row['summary_version']==f.SUMMARY_VERSION and row['summary'].strip()
+          call=f.generate_content_with_retry
+          def simulate_quota(**kw):
+              if kw['model']=='gemini-helium':
+                  print('INJECTED test-only 429 on second Helium request')
+                  raise RuntimeError('429 RESOURCE_EXHAUSTED')
+              return call(**kw)
+          with patch.object(f,'_helium_unavailable',False),patch.object(f,'reserve_helium_summary',return_value=True),patch.object(f,'generate_content_with_retry',side_effect=simulate_quota):
+              second=f._summary_fields(post['content'],post['title'],post['url'])
+          check(second,'gemini-3.1-flash-lite')
+          check(first,'gemini-helium')
+          assert not g.get_operator_action() and g.configured_decision_model()=='gemini-helium'
+          PY
+          git diff --exit-code --quiet -- output
+      - if: ${{ always() && steps.summary_budget.outcome == 'success' && hashFiles('.mer-summary-budget.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .mer-summary-budget.json
+          key: ${{ steps.summary_budget.outputs.cache-primary-key }}
