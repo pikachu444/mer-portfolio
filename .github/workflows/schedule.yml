@@ -6,10 +6,6 @@ concurrency:
   cancel-in-progress: false
 
 on:
-  # One manual retry. Keep the original daily delivery receipt intact.
-  push:
-    branches: [main]
-    paths: ['.github/workflows/schedule.yml']
   # 00:17 KST (15:17 UTC) primary. Avoid the top of the hour, where GitHub
   # can delay or drop scheduled jobs under load.
   schedule:
@@ -52,7 +48,6 @@ env:
 
 jobs:
   analyze:
-    if: ${{ github.event_name != 'push' || (github.event.before == '01532ba287a22ba40b54225f5378ca8d01a6ea15' && github.event.head_commit.message == 'Retry MerAI decision after Gemini 503 and publish only a fresh update' && github.run_attempt == '1') }}
     runs-on: ubuntu-latest
     # Prevent a stuck external call from blocking a later scheduled portfolio run.
     timeout-minutes: 30
@@ -169,7 +164,7 @@ jobs:
           exit 1
 
       - name: Guard live branch
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && github.ref != 'refs/heads/main' }}
+        if: ${{ (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && github.ref != 'refs/heads/main' }}
         run: |
           echo "::error::Live scheduled/rebalance runs are allowed only on main."
           exit 1
@@ -199,14 +194,12 @@ jobs:
         # Live Telegram delivery is deferred until after the report/state commit.
         continue-on-error: true
         env:
-          GEMINI_DECISION_MAX_ATTEMPTS: ${{ github.event_name == 'push' && '4' || '3' }}
-          GEMINI_RETRY_BUDGET_SECONDS: ${{ github.event_name == 'push' && '300' || '180' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: https://pikachu444.github.io/mer-portfolio/output/dashboard.html
           OUTPUT_DIR: output
-          RUN_MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
+          RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
           FETCH_DAYS: ${{ github.event.inputs.fetch_days || '' }}
           GEMINI_SUMMARY_MODEL: ${{ github.event.inputs.gemini_summary_model || 'gemini-3.1-flash-lite' }}
           GEMINI_DECISION_MODEL: ${{ github.event.inputs.gemini_decision_model || 'gemini-3.5-flash' }}
@@ -217,17 +210,17 @@ jobs:
           ALLOW_FRACTIONAL_SHARES: 'true'
           MARKET_OPEN_CHECK: 'false'
           STALE_PRICE_THRESHOLD_DAYS: '3'
-          ENABLE_POST_SUMMARIES: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance' || github.event.inputs.run_mode == 'full_verify') && 'true' || 'false' }}
+          ENABLE_POST_SUMMARIES: ${{ (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance' || github.event.inputs.run_mode == 'full_verify') && 'true' || 'false' }}
           # Live reports are delivered only after their state/report commit succeeds.
-          DEFER_TELEGRAM_DELIVERY_TO_WORKFLOW: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && 'true' || 'false' }}
+          DEFER_TELEGRAM_DELIVERY_TO_WORKFLOW: ${{ (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && 'true' || 'false' }}
         run: python main.py
 
       - name: Validate safe live output
         id: live_output
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') }}
         env:
           EXPECTED_RUN_ID: ${{ github.run_id }}
-          EXPECTED_MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'scheduled' || 'rebalance' }}
+          EXPECTED_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || 'rebalance' }}
         run: |
           python - <<'PY'
           import json
@@ -248,13 +241,6 @@ jobs:
               receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
               output_root = Path("output").resolve()
               report_name = receipt.get("report_path")
-              if os.environ["GITHUB_EVENT_NAME"] == "push":
-                  decision = json.loads(Path("output/decision_latest.json").read_text(encoding="utf-8"))
-                  if (receipt.get("no_changes") is not False
-                          or receipt.get("ai_status", {}).get("last_decision_date") != "2026-12-19"
-                          or decision.get("analysis_date") != "2026-12-19"
-                          or decision.get("run_type") != "rebalance"):
-                      raise ValueError("no_fresh_decision_do_not_publish")
               if receipt.get("schema_version") != 1:
                   raise ValueError("unsupported_schema")
               if receipt.get("github_run_id") != os.environ["EXPECTED_RUN_ID"]:
@@ -346,7 +332,7 @@ jobs:
           PY
 
       - name: Upload rejected decision diagnostics
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') }}
         uses: actions/upload-artifact@v4
         with:
           name: mer-ai-decision-rejected-${{ github.run_id }}
@@ -356,7 +342,7 @@ jobs:
 
       - name: Commit and push live report
         id: persist
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && (github.event_name != 'schedule' || steps.scheduled_delivery_prepare.outcome == 'success') }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && (github.event_name != 'schedule' || steps.scheduled_delivery_prepare.outcome == 'success') }}
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
@@ -376,7 +362,7 @@ jobs:
 
       - name: Deliver persisted Telegram report
         id: telegram_delivery
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' }}
         # Keep collecting diagnostic artifacts, then make a rejected delivery red
         # in the explicit final gate below.
         continue-on-error: true
@@ -385,7 +371,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: https://pikachu444.github.io/mer-portfolio/output/dashboard.html
           OUTPUT_DIR: output
-          RUN_MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'scheduled' || 'rebalance' }}
+          RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || 'rebalance' }}
           REBALANCE_BAND_PCT: '0.50'
           MINIMUM_TRADE_WEIGHT_PCT: '0.50'
           MINIMUM_TRADE_AMOUNT: '0.50'
@@ -532,7 +518,7 @@ jobs:
           git push origin "HEAD:$TARGET_BRANCH"
 
       - name: Upload live run snapshot
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -552,7 +538,7 @@ jobs:
           retention-days: 14
 
       - name: Upload live failure diagnostics
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') && (steps.analyze.outcome == 'failure' || steps.live_output.outputs.safe_operating_output != 'true' || steps.scheduled_delivery_prepare.outcome == 'failure' || steps.persist.outcome == 'failure' || steps.telegram_delivery.outcome == 'failure' || steps.scheduled_delivery_receipt.outcome == 'failure') }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') && (steps.analyze.outcome == 'failure' || steps.live_output.outputs.safe_operating_output != 'true' || steps.scheduled_delivery_prepare.outcome == 'failure' || steps.persist.outcome == 'failure' || steps.telegram_delivery.outcome == 'failure' || steps.scheduled_delivery_receipt.outcome == 'failure') }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -573,19 +559,19 @@ jobs:
           retention-days: 21
 
       - name: Enforce validated live output
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') && steps.live_output.outputs.safe_operating_output != 'true' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && (github.event_name != 'schedule' || steps.schedule_guard.outputs.decision == 'run') && steps.live_output.outputs.safe_operating_output != 'true' }}
         run: |
           echo "::error::No validated deferred-delivery receipt was produced; report/state were not persisted or delivered."
           exit 1
 
       - name: Enforce live report persistence
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome != 'success' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome != 'success' }}
         run: |
           echo "::error::Validated report/state could not be committed and pushed; Telegram delivery was intentionally skipped."
           exit 1
 
       - name: Enforce persisted Telegram delivery
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' && steps.telegram_delivery.outcome != 'success' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' && steps.persist.outcome == 'success' && steps.telegram_delivery.outcome != 'success' }}
         run: |
           echo "::error::The report/state was persisted, but the post-persist Telegram delivery was not accepted."
           exit 1
@@ -609,7 +595,7 @@ jobs:
           exit 1
 
       - name: Enforce AI availability
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.run_mode == 'rebalance') && steps.live_output.outputs.safe_operating_output == 'true' }}
         run: |
           python - <<'PY'
           import json
@@ -630,7 +616,7 @@ jobs:
       - name: Write run summary
         if: ${{ always() }}
         env:
-          EFFECTIVE_RUN_MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
+          EFFECTIVE_RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || github.event.inputs.run_mode || 'verify' }}
           JOB_STATUS: ${{ job.status }}
           ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
           SAFE_OPERATING_OUTPUT: ${{ steps.live_output.outputs.safe_operating_output }}
@@ -676,7 +662,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Notify workflow failure
-        if: ${{ failure() && (github.event_name != 'push' || steps.persist.outcome == 'success') }}
+        if: ${{ failure() }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
