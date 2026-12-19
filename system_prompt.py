@@ -72,8 +72,8 @@ def build_decision_user_message(
     )
     return (
         f"분석일: {analysis_date}\n실행 유형: {run_type}\n\n"
-        "현재 모델 포트폴리오와 관심종목:\n"
-        f"{json.dumps(current_state or {}, ensure_ascii=False, indent=2)}\n\n"
+        "현재 보유는 전체입니다. 관심종목·이력·과거 근거는 발췌본이며 누락을 삭제나 변경으로 해석하지 마십시오.\n"
+        f"{json.dumps(current_state or {}, ensure_ascii=False, separators=(',', ':'))}\n\n"
         f"{ideas}"
         "분석할 메르 블로그 글:\n"
         f"{context}\n\n"

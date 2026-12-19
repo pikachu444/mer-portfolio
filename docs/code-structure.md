@@ -18,3 +18,14 @@
 
 AI 상태 경고: `gemini_utils`가 운영 조치가 필요한 오류를 기록하고, `main._build_ai_status`가 마지막 판단일과 함께
 `run_status.json`의 `ai_status`로 저장한다. Telegram 맨 위 경고와 워크플로 `Enforce AI availability` 단계가 이 값을 쓴다.
+
+## 판단 입력 예산
+
+`inference_state.py`는 판단 요청 전용 JSON을 만든다. `analyze.py`는 전체 상태로 새 아이디어를 구분한 뒤
+현재 보유와 대상 글을 유지한 채 과거 자료의 양을 줄인다. `count_tokens`로 사용자 메시지를 재고,
+시스템 지시문과 응답 스키마의 UTF-8 바이트 수를 별도 여유분으로 둔다. 일반 입력은 65,536 이내로 줄이고, 최소 구성이나 교정 요청이 131,072
+한도를 넘으면 `InputBudgetError`로 중단한다. 응답 검증과 상태 반영에는 기존 전체 상태만 쓴다.
+
+`python check_inference_budget.py`는 저장 파일을 읽기만 하며 외부 호출 없이 리밸런싱 입력을 비교한다.
+실패 당시 입력은 `--artifact 파일.zip --date YYYY-MM-DD`로 검사한다. 기본 단위는 UTF-8 바이트이며
+`--sp-model 파일.model`로 로컬 SentencePiece 토큰 수를 비교할 수 있다.

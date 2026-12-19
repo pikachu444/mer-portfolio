@@ -118,22 +118,18 @@ class StructuredAnalysisTest(unittest.TestCase):
         call.assert_called_once()
         self.assertEqual(call.call_args.args[1], "gemini-3.5-flash")
 
-    def test_pro_context_trims_only_transmitted_tail_over_safe_limit(self):
+    def test_over_budget_reduces_state_without_cutting_post_tail(self):
         client = unittest.mock.Mock()
         client.models.count_tokens.side_effect = lambda model, contents: unittest.mock.Mock(
             total_tokens=len(contents)
         )
-        original = "x" * 120
-
-        with patch.object(analyze, "MODEL_INPUT_TOKEN_LIMIT", 100):
-            fitted = analyze._fit_context_to_budget(
-                client,
-                original,
-                lambda context: "prefix:" + context,
-            )
-
-        self.assertIn("전송용 분석 문맥 끝부분 생략", fitted)
-        self.assertEqual(original, "x" * 120)
+        state = {"decision_history": [{"name": "x" * 5000}] * 20}
+        before = json.dumps(state)
+        message = analyze._fit_context_to_budget(client, POSTS, "2026-06-01", "regular", state)
+        self.assertIn(analyze._structured_context(POSTS), message)
+        self.assertNotIn("x" * 5000, message)
+        self.assertEqual(before, json.dumps(state))
+        self.assertEqual(client.models.count_tokens.call_count, 2)
 
     def test_report_validation_does_not_require_exact_insight_heading(self):
         report = VALID_REPORT

@@ -239,7 +239,8 @@ class PortfolioSchemaTest(unittest.TestCase):
         )
 
         self.assertIn("JSON 객체 하나만 출력", DECISION_SYSTEM_PROMPT)
-        self.assertIn('"last_rebalanced_date": "2026-05-14"', message)
+        state, _ = json.JSONDecoder().raw_decode(message[message.index("{"):])
+        self.assertEqual(state["last_rebalanced_date"], "2026-05-14")
         self.assertIn("블로그 본문", message)
 
     def test_report_prompt_uses_validated_decision_json(self):

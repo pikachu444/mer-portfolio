@@ -21,6 +21,7 @@ from typing import Callable, List, Dict, Tuple
 from google import genai
 from google.genai import types
 
+from inference_state import VIEWS, compact_state as _compact_state_for_inference
 from portfolio_schema import (
     AnalysisDecisionV2,
     apply_analysis_decision,
@@ -49,7 +50,9 @@ DECISION_MODEL = os.environ.get(
     "gemini-3.5-flash",
 ).strip()
 DECISION_MAX_ATTEMPTS = int(os.environ.get("GEMINI_DECISION_MAX_ATTEMPTS", "3"))
-MODEL_INPUT_TOKEN_LIMIT = 65_536
+# Prefer compact prompts even when the configured ceiling permits a larger one.
+MODEL_INPUT_TARGET = 65_536
+MODEL_INPUT_TOKEN_LIMIT = 131_072
 MODEL_INPUT_SAFE_RATIO = 1.0
 DECISION_OUTPUT_TOKEN_LIMIT = 24_576
 
@@ -520,13 +523,18 @@ def _call_investment_decision(
                 f"    {stage_name} 형식 교정 재시도 1/1: {model_name} - "
                 f"{str(validation_error)[:180]}"
             )
+            repair_message = (
+                user_message
+                + "\n\n직전 응답은 다음 검증 오류가 있었습니다:\n"
+                + str(validation_error)[:512]
+                + "\n누락된 근거와 필수 필드를 보완하여 요구 형식의 전체 응답을 다시 출력하십시오."
+            )
+            if _input_size(client, repair_message) > _input_limit():
+                raise InputBudgetError("교정 요청이 모델 입력 예산을 초과합니다.") from validation_error
             repaired_text = _call_model_text(
                 client,
                 model_name,
-                user_message
-                + "\n\n직전 응답은 다음 검증 오류가 있었습니다:\n"
-                + str(validation_error)
-                + "\n누락된 근거와 필수 필드를 보완하여 요구 형식의 전체 응답을 다시 출력하십시오.",
+                repair_message,
                 DECISION_SYSTEM_PROMPT,
                 response_mime_type="application/json",
                 max_retries=DECISION_MAX_ATTEMPTS,
@@ -541,6 +549,8 @@ def _call_investment_decision(
             except Exception as repair_error:
                 _LAST_DECISION_ATTEMPTS[-1]["validation_error"] = str(repair_error)
                 raise
+    except InputBudgetError:
+        raise
     except Exception as exc:
         message = str(exc)
         print(f"    {stage_name} 보류: {model_name} - {message[:180]}")
@@ -628,7 +638,7 @@ def _identity_text(value: object) -> str:
     return re.sub(r"[\s()·,./&-]", "", str(value or "")).lower()
 
 
-def _idea_candidates(posts: List[Dict], state: dict | None) -> str:
+def _idea_candidates(posts: List[Dict], state: dict | None, *, short=False) -> str:
     """List directional signal targets not yet tracked, so new ideas are not skipped."""
     known = [
         _identity_text(item.get(field))
@@ -638,7 +648,7 @@ def _idea_candidates(posts: List[Dict], state: dict | None) -> str:
     ]
     lines: list[str] = []
     seen: set[tuple[str, str]] = set()
-    for post in posts:
+    for index, post in enumerate(posts, 1):
         for candidate in post.get("signal_candidates", []) or []:
             if not isinstance(candidate, dict) or not candidate.get("signal_id"):
                 continue
@@ -652,6 +662,9 @@ def _idea_candidates(posts: List[Dict], state: dict | None) -> str:
             if (identity, direction) in seen:
                 continue
             seen.add((identity, direction))
+            if short:
+                lines.append(f"- {name} | 글 {index} | signal_id: {candidate['signal_id']}")
+                continue
             lines.append(
                 f"- {name} | {candidate['classification']} | 방향: {direction or '불명확'} | "
                 f"글: {post.get('title', '')} ({post.get('date', '')}) | signal_id: {candidate['signal_id']}"
@@ -668,68 +681,73 @@ def _count_tokens(client: genai.Client, model: str, contents: str) -> int | None
     return int(response.total_tokens)
 
 
-def _fit_context_to_budget(
-    client: genai.Client,
-    context: str,
-    message_builder: Callable[[str], str],
-) -> str:
-    """Keep stored inputs intact and trim only an abnormal transmitted context tail."""
-    model = DECISION_MODEL
-    safe_limit = int(MODEL_INPUT_TOKEN_LIMIT * MODEL_INPUT_SAFE_RATIO)
-    message = message_builder(context)
-    tokens = _count_tokens(client, model, message)
-    if tokens is None or tokens <= safe_limit:
-        return context
+class InputBudgetError(ValueError):
+    """A complete, grounded request did not fit. Do not enter the service fallback."""
 
-    low, high = 0, len(context)
-    suffix = "\n...(전송용 분석 문맥 끝부분 생략)"
-    while low < high:
-        middle = (low + high + 1) // 2
-        candidate = context[:middle] + suffix
-        candidate_tokens = _count_tokens(client, model, message_builder(candidate))
-        if candidate_tokens is not None and candidate_tokens <= safe_limit:
-            low = middle
-        else:
-            high = middle - 1
-    fitted = context[:low] + suffix
-    fitted_tokens = _count_tokens(client, model, message_builder(fitted))
-    if fitted_tokens is not None and fitted_tokens > safe_limit:
-        raise ValueError(
-            f"압축된 포트폴리오 상태만으로 모델 입력 예산을 초과합니다: {fitted_tokens} tokens"
+
+def _input_limit() -> int:
+    return int(MODEL_INPUT_TOKEN_LIMIT * MODEL_INPUT_SAFE_RATIO)
+
+
+def _input_size(client, message: str) -> int:
+    # Count exactly the contents used by generate_content. Reserve UTF-8 bytes
+    # for the separately supplied system instruction and response schema.
+    tokens = _count_tokens(client, _decision_model(), message)
+    if tokens is None:
+        tokens = len(message.encode("utf-8"))
+    if tokens <= 0:
+        raise InputBudgetError("모델 입력 토큰 수가 유효하지 않습니다.")
+    overhead = DECISION_SYSTEM_PROMPT + json.dumps(DECISION_RESPONSE_SCHEMA, ensure_ascii=False)
+    return tokens + len(overhead.encode("utf-8"))
+
+
+def _fit_context_to_budget(client, posts, analysis_date, run_type, current_state) -> str:
+    """Fit the entire decision request without cutting an article or a signal."""
+    context = _structured_context(posts)
+    # Membership must be checked against the full state, including omitted rows.
+    ideas = _idea_candidates(posts, current_state)
+    relevant = {
+        str(candidate[key]).strip().casefold()
+        for post in posts
+        for candidate in post.get("signal_candidates") or []
+        if isinstance(candidate, dict)
+        for key in ("entity_name", "code")
+        if candidate.get(key)
+    }
+    limit = _input_limit()
+    target = min(MODEL_INPUT_TARGET, limit)
+    previous_message = None
+    for view in VIEWS:
+        if view.minimal:
+            # The full article still contains direction, classification, title and date.
+            ideas = _idea_candidates(posts, current_state, short=True)
+        state = _compact_state_for_inference(current_state, view, relevant)
+        message = build_decision_user_message(
+            context=context,
+            analysis_date=analysis_date,
+            run_type=run_type,
+            current_state=state,
+            idea_candidates=ideas,
         )
-    return fitted
-
-
-def _compact_state_for_inference(current_state: dict | None) -> dict:
-    """Keep active decisions and referenced signals; exclude unbounded archives."""
-    if not current_state:
-        return {}
-    state = dict(current_state)
-    portfolio = list(state.get("portfolio", []) or [])
-    watchlist = list(state.get("watchlist", []) or [])
-    referenced_ids = {
-        str(signal_id)
-        for item in portfolio + watchlist
-        for key in ("origin_signal_ids", "linked_signal_ids")
-        for signal_id in (item.get(key, []) or [])
-        if str(signal_id)
-    }
-    signals = [
-        item
-        for item in state.get("signal_events", []) or []
-        if item.get("signal_id") in referenced_ids
-    ]
-    return {
-        "schema_version": state.get("schema_version"),
-        "portfolio": portfolio,
-        "watchlist": watchlist,
-        "closed_positions": list(state.get("closed_positions", []) or [])[-10:],
-        "decision_history": list(state.get("decision_history", []) or [])[-20:],
-        "signal_events": signals,
-        "insights": list(state.get("insights", []) or []),
-        "last_watchlist_changes": state.get("last_watchlist_changes", {}),
-        "last_rebalanced_date": state.get("last_rebalanced_date"),
-    }
+        if message == previous_message:
+            continue
+        previous_message = message
+        size = _input_size(client, message)
+        print(
+            f"  판단 입력(시스템·스키마 여유분 포함)={size}/{limit} 목표={target} "
+            f"글={len(posts)} 관심={len(state.get('watchlist', []))} "
+            f"신호={len(state.get('signal_events', []))} 이력={len(state.get('decision_history', []))}"
+        )
+        if size <= target:
+            return message
+    # Identical views skip recounting. The last measured size still applies.
+    if size <= limit:
+        print(f"  필수 근거 보존을 위해 최소 구성으로 입력 목표 초과 허용: {size}/{limit}")
+        return message
+    raise InputBudgetError(
+        f"필수 보유 상태와 글·신호를 포함한 모델 입력 예산 초과: {size}/{limit} "
+        f"(글 문맥 {len(context)}자, 아이디어 {len(ideas)}자, 전체 {len(message)}자)"
+    )
 
 
 def _decision_for_pre_provenance_projection(
@@ -772,21 +790,11 @@ def analyze_posts_structured(
     if not posts:
         raise ValueError("분석할 포스트가 없습니다.")
 
-    context = _structured_context(posts)
     run_type = "rebalance" if is_rebalance else "regular"
     client = _get_client()
-    inference_state = _compact_state_for_inference(current_state)
-
-    idea_candidates = _idea_candidates(posts, inference_state)
-    decision_builder = lambda request_context: build_decision_user_message(
-        context=request_context,
-        analysis_date=analysis_date,
-        run_type=run_type,
-        current_state=inference_state,
-        idea_candidates=idea_candidates,
+    decision_message = _fit_context_to_budget(
+        client, posts, analysis_date, run_type, current_state
     )
-    context = _fit_context_to_budget(client, context, decision_builder)
-    decision_message = decision_builder(context)
     decision = _call_investment_decision(
         client,
         decision_message,
