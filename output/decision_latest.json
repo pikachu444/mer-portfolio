@@ -1,31 +1,17 @@
 {
-  "analysis_date": "2026-12-21",
+  "analysis_date": "2026-12-22",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261221-1",
-      "title": "EU의 틱톡 3조원 과징금과 숏폼(릴스·쇼츠) 규제 확산 리스크",
-      "summary": "EU가 디지털서비스법(DSA)을 근거로 틱톡의 무한 스크롤 등 중독적 설계에 대해 19억 1,000만 유로(약 3조원)의 최대 과징금을 부과하고 핵심 기능 비활성화 및 미성년자 야간 사용 제한을 명령했다. EU는 이미 2026년 7월 메타(페이스북·인스타그램)에 대해서도 DSA 위반 예비 조사 결과를 발표했으며, 향후 인스타그램 릴스와 유튜브 쇼츠 등 유사 숏폼 플랫폼 전반으로 규제가 확산될 가능성이 제기된다.",
-      "investment_implication": "AI 해석: 이번 제재는 중국 기업 견제에 국한되지 않고 글로벌 숏폼 플랫폼의 핵심 수익모델(체류시간 및 광고 수익 극대화)을 직접 겨냥하는 구조적 규제 리스크다. 2027년 5월 말 틱톡의 개선계획 제출 및 EU 법원 제소 결과, 그리고 메타·유튜브에 대한 본조사 전환 여부를 지속 관찰해야 한다.",
+      "id": "INSIGHT-20261222-1",
+      "title": "대미투자 1호 '프로젝트 스타'와 AI 데이터센터 전력 인프라의 수익성 리스크",
+      "summary": "한국의 대미투자 패키지 1호 사업인 '프로젝트 스타(Project Star)'는 텍사스주 엔시날 지역에 원전 4.6기 규모 가스 발전소와 5GW AI 데이터센터를 건설하는 총사업비 223억 달러(약 31조 원) 규모의 프로젝트다. 루이스 에너지(연료), 넥스트에라 에너지(시공·운영), 릴레이티드 컴퍼니(시행) 등이 참여하며 한국 자본이 전주 역할을 맡았으나, 핵심 수익원인 AI 데이터센터향 전력구매계약(PPA)이 미확정 상태이고 투자 회수 후 수익 배분 구조가 미국 측에 유리하게 설계되어 한국 자본의 실질적 수익성과 원금 회수 가능성에 대한 우려가 제기됐다.",
+      "investment_implication": "AI 해석: AI 데이터센터 전력 수요 확대라는 구조적 동인이 존재하지만, 대규모 인프라 프로젝트에서는 PPA 확정 여부와 계약상 수익 배분 구조가 성패를 좌우한다. 한국 측 투자 회수 안정성, PPA 체결 진척, 그리고 시공·운영사(넥스트에라 에너지)의 사업 수행 경과를 관찰 대상으로 삼되, 수익 구조 불확실성으로 인해 현 단계에서 포트폴리오 편입은 보류한다.",
       "evidence_posts": [
         {
-          "title": "EU, 틱톡에 3조원 과징금, 다음은 릴스와 유튜브 쇼츠일까?",
-          "url": "https://blog.naver.com/ranto28/224524012665?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-20"
-        }
-      ],
-      "related_decision_codes": []
-    },
-    {
-      "id": "INSIGHT-20261221-2",
-      "title": "한국 65세 정년 연장 논의와 일본의 계속고용·선택정년제 경험",
-      "summary": "한국 국회에 2029년부터 2037년까지 단계적으로 65세 정년을 도입하고 재고용을 병행하는 고령자고용법 개정안이 발의됐다. 연공서열형 임금체계에서 기업의 인건비 부담 확대와 청년 고용 위축(과거 60세 정년 의무화 시 고령 1명 증가당 청년 0.4~1.5명 감소 추정) 우려가 제기된다. 일본은 법정 65세 정년 대신 고용확보 선택지(계속고용 63%, 정년연장 33%)를 운영하고 있으며, 다이와하우스처럼 숙련 인력 이탈을 막기 위해 임금 삭감을 폐지하고 선택 정년제를 도입하는 사례도 나타나고 있다.",
-      "investment_implication": "AI 해석: 인구 고령화와 저출산 심화에 따라 국내 기업의 인건비 구조 변화 및 임금체계 개편 압력이 커질 수 있다. 특히 숙련 기술직 비중이 높은 건설·제조·엔지니어링 업종의 인력 유지 비용과 노동시장 유연화 정책 방향을 장기적으로 점검할 필요가 있다.",
-      "evidence_posts": [
-        {
-          "title": "정년을 65세까지 연장하면 무슨 일이 생길까? (feat. 일본의 경험",
-          "url": "https://blog.naver.com/ranto28/224522621936?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-19"
+          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
+          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-21"
         }
       ],
       "related_decision_codes": []
@@ -40,7 +26,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -66,12 +52,13 @@
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
       "issuer_id": "KR_042660",
       "theme_ids": [
-        "lng_shipping",
-        "defense_mro"
+        "shipbuilding",
+        "lng",
+        "defense"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.7,
+        "explicitness": 0.6,
         "causality": 0.7,
         "catalyst": 0.6,
         "confirmation": 0.5,
@@ -95,7 +82,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
           "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
@@ -127,16 +114,17 @@
       "issuer_id": "KR_005930",
       "theme_ids": [
         "semiconductor",
-        "memory_dram"
+        "dram",
+        "foundry"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.7,
-        "causality": 0.8,
-        "catalyst": 0.6,
-        "confirmation": 0.7,
+        "causality": 0.75,
+        "catalyst": 0.65,
+        "confirmation": 0.6,
         "invalidation": 0.6,
-        "recency": 0.7
+        "recency": 0.75
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -155,7 +143,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
           "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
@@ -187,16 +175,17 @@
       "issuer_id": "KR_000660",
       "theme_ids": [
         "semiconductor",
-        "hbm"
+        "hbm",
+        "dram"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.8,
+        "explicitness": 0.7,
         "causality": 0.8,
         "catalyst": 0.7,
-        "confirmation": 0.7,
+        "confirmation": 0.65,
         "invalidation": 0.6,
-        "recency": 0.7
+        "recency": 0.75
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -215,7 +204,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
@@ -236,13 +225,14 @@
       "issuer_id": "KR_305720",
       "theme_ids": [
         "battery",
-        "ess"
+        "ess",
+        "us_china_trade"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
-        "causality": 0.7,
-        "catalyst": 0.6,
+        "explicitness": 0.5,
+        "causality": 0.65,
+        "catalyst": 0.55,
         "confirmation": 0.5,
         "invalidation": 0.6,
         "recency": 0.3
@@ -264,7 +254,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -301,17 +291,18 @@
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
       "issuer_id": "KR_091170",
       "theme_ids": [
-        "banks",
-        "dividend"
+        "banking",
+        "dividend",
+        "liquidity"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.6,
         "causality": 0.7,
-        "catalyst": 0.6,
+        "catalyst": 0.65,
         "confirmation": 0.6,
         "invalidation": 0.6,
-        "recency": 0.7
+        "recency": 0.75
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -323,14 +314,14 @@
       "policy_change_reason": null
     },
     {
-      "name": "KODEX 은선물(H",
+      "name": "KODEX 은선물(H)",
       "code": "233160",
       "market": "KR",
       "asset_type": "etf",
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
@@ -351,16 +342,17 @@
       "issuer_id": "KR_233160",
       "theme_ids": [
         "silver",
-        "ai_datacenter"
+        "ai_datacenter",
+        "commodities"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
+        "explicitness": 0.55,
         "causality": 0.7,
-        "catalyst": 0.5,
+        "catalyst": 0.6,
         "confirmation": 0.5,
-        "invalidation": 0.6,
-        "recency": 0.3
+        "invalidation": 0.55,
+        "recency": 0.35
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -379,7 +371,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -416,7 +408,8 @@
       "issuer_id": "US_IEF",
       "theme_ids": [
         "us_treasury",
-        "liquidity"
+        "liquidity",
+        "defensive"
       ],
       "country_code": "US",
       "quality_components": {
@@ -424,8 +417,8 @@
         "causality": 0.8,
         "catalyst": 0.7,
         "confirmation": 0.8,
-        "invalidation": 0.6,
-        "recency": 0.7
+        "invalidation": 0.7,
+        "recency": 0.75
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -439,158 +432,80 @@
   ],
   "watchlist": [
     {
-      "name": "틱톡",
+      "name": "Project Star",
       "code": "",
-      "market": "GLOBAL",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-21",
-      "evidence_posts": [
-        {
-          "title": "EU, 틱톡에 3조원 과징금, 다음은 릴스와 유튜브 쇼츠일까?",
-          "url": "https://blog.naver.com/ranto28/224524012665?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-20"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-21",
-      "latest_evidence_date": "2026-12-20",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: EU의 디지털서비스법(DSA) 위반 최종 결정으로 19억 1,000만 유로(약 3조원) 과징금 및 무한 스크롤 비활성화 명령을 받아 사업적 타격이 예상됨. 틱톡의 EU 법원 제소 결과와 2027년 5월 말 개선계획 제출을 관찰함.",
-      "linked_signal_ids": [
-        "sig_76395ff5c4bbcbd3102712b81efd80e66218b56b5f23aa72e3099a299d1fd9bf"
-      ],
-      "thesis_id": "thesis_57fc2627114b88da1108adfe",
-      "watchlist_kind": "event",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_76395ff5c4bbcbd3102712b81efd80e66218b56b5f23aa72e3099a299d1fd9bf"
-      ],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-20",
-      "expires_on": "2027-01-15",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "메타",
-      "code": "META",
       "market": "US",
-      "asset_type": "stock",
+      "asset_type": "sector",
       "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-21",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
-          "title": "EU, 틱톡에 3조원 과징금, 다음은 릴스와 유튜브 쇼츠일까?",
-          "url": "https://blog.naver.com/ranto28/224524012665?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-20"
+          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
+          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-21"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-21",
-      "latest_evidence_date": "2026-12-20",
+      "watchlist_entry_date": "2026-12-22",
+      "latest_evidence_date": "2026-12-21",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: EU가 2026년 7월 페이스북과 인스타그램에 대해 DSA 위반 예비 조사 결과를 발표한 바 있어, 틱톡 제재 이후 숏폼(릴스) 기능으로 규제가 확산될 리스크를 관찰함.",
+      "source_scope": "sector_only",
+      "observation_reason": "AI 해석: 한국의 대미투자 패키지 1호 사업(총 223억 달러 규모, 텍사스 가스 발전소 및 5GW AI 데이터센터 건설). AI 데이터센터 전력 수요 확대 수혜 가능성과 함께, 핵심 수익원인 PPA 미확정 및 미국 측에 유리한 수익 배분 구조로 인한 원금 회수 리스크를 양면으로 관찰함.",
       "linked_signal_ids": [
-        "sig_366cf25ac91468efd35846c68372d75c12ceccd14359f8b6d36290da0d14e789"
+        "sig_e3767884131dc6dd9a2e2dbc2ba3c6ca924c7a10766fa4d2258a31b0b55a4108"
       ],
-      "thesis_id": "thesis_6e5f42ff5464484a029fe568",
+      "thesis_id": "thesis_273ad9b538041f1de3266358",
       "watchlist_kind": "structural",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_366cf25ac91468efd35846c68372d75c12ceccd14359f8b6d36290da0d14e789"
+        "sig_e3767884131dc6dd9a2e2dbc2ba3c6ca924c7a10766fa4d2258a31b0b55a4108"
       ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-20",
-      "expires_on": "2027-06-04",
+      "latest_material_signal_date": "2026-12-21",
+      "expires_on": "2027-06-07",
       "archived_date": null,
       "archive_reason": null
     },
     {
-      "name": "유튜브",
-      "code": "",
+      "name": "NextEra Energy",
+      "code": "NEE",
       "market": "US",
       "asset_type": "stock",
       "decision_actor": "AI",
       "basis": "종목 분석",
-      "decision_date": "2026-12-21",
+      "decision_date": "2026-12-22",
       "evidence_posts": [
         {
-          "title": "EU, 틱톡에 3조원 과징금, 다음은 릴스와 유튜브 쇼츠일까?",
-          "url": "https://blog.naver.com/ranto28/224524012665?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-20"
+          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
+          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-21"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-21",
-      "latest_evidence_date": "2026-12-20",
+      "watchlist_entry_date": "2026-12-22",
+      "latest_evidence_date": "2026-12-21",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 유튜브 쇼츠가 틱톡과 유사한 숏폼 구조를 가지고 있어 향후 EU DSA 규제 확산 여부의 관전포인트로 언급됨.",
+      "observation_reason": "AI 해석: 프로젝트 스타의 시공 및 운영사로 단순 언급된 미국 대형 전력회사로, AI 데이터센터향 전력 인프라 수주 및 PPA 계약 진척 여부를 관찰함.",
       "linked_signal_ids": [
-        "sig_f4d071b1d2e804af7cb45e4d48ac1d2d6fb669e33b6093d735b189852a90abf7"
+        "sig_2d3d71caf21c9719f8c88cf804e22ef419e31505c6e425ef6495b428963043b0"
       ],
-      "thesis_id": "thesis_a411257e00057fce0d56b8a9",
+      "thesis_id": "thesis_7fcb2afb542565dc7e02eaed",
       "watchlist_kind": "mention",
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-20",
-      "expires_on": "2027-01-01",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "다이와하우스",
-      "code": "",
-      "market": "JP",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-21",
-      "evidence_posts": [
-        {
-          "title": "정년을 65세까지 연장하면 무슨 일이 생길까? (feat. 일본의 경험",
-          "url": "https://blog.naver.com/ranto28/224522621936?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-19"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-21",
-      "latest_evidence_date": "2026-12-19",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 65세 정년 도입 후 숙련 인력 이탈을 막기 위해 임금 삭감을 폐지하고 선택 정년제를 도입한 일본 주택건설사 사례로 언급되어 고령화 인력 확보 전략 관점에서 관찰함.",
-      "linked_signal_ids": [
-        "sig_c812fddfa84519bddc8e5e7b76b5ec67014e662351577dd022d8276be7d5f22d"
-      ],
-      "thesis_id": "thesis_2330f2a55673ca0e287e77de",
-      "watchlist_kind": "mention",
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-19",
-      "expires_on": "2027-01-01",
+      "latest_material_signal_date": "2026-12-21",
+      "expires_on": "2027-01-04",
       "archived_date": null,
       "archive_reason": null
     }

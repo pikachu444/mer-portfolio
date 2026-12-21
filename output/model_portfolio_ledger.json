@@ -1339,7 +1339,7 @@
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-21",
+    "last_checked_date": "2026-12-22",
     "last_applied_date": "2026-12-18"
   },
   "snapshots": [
@@ -3055,6 +3055,17 @@
       "invested_value": 30.97915653,
       "total_value": 95.74954183,
       "return_pct": -4.25045817,
+      "realized_pnl": -0.06555753,
+      "dividend_income": 0.18095771,
+      "cumulative_costs": 0.22201461
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "closing",
+      "cash": 64.77038531,
+      "invested_value": 31.19477537,
+      "total_value": 95.96516068,
+      "return_pct": -4.03483932,
       "realized_pnl": -0.06555753,
       "dividend_income": 0.18095771,
       "cumulative_costs": 0.22201461
