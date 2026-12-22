@@ -1,17 +1,33 @@
 {
-  "analysis_date": "2026-12-22",
+  "analysis_date": "2026-12-23",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261222-1",
-      "title": "대미투자 1호 '프로젝트 스타'와 AI 데이터센터 전력 인프라의 수익성 리스크",
-      "summary": "한국의 대미투자 패키지 1호 사업인 '프로젝트 스타(Project Star)'는 텍사스주 엔시날 지역에 원전 4.6기 규모 가스 발전소와 5GW AI 데이터센터를 건설하는 총사업비 223억 달러(약 31조 원) 규모의 프로젝트다. 루이스 에너지(연료), 넥스트에라 에너지(시공·운영), 릴레이티드 컴퍼니(시행) 등이 참여하며 한국 자본이 전주 역할을 맡았으나, 핵심 수익원인 AI 데이터센터향 전력구매계약(PPA)이 미확정 상태이고 투자 회수 후 수익 배분 구조가 미국 측에 유리하게 설계되어 한국 자본의 실질적 수익성과 원금 회수 가능성에 대한 우려가 제기됐다.",
-      "investment_implication": "AI 해석: AI 데이터센터 전력 수요 확대라는 구조적 동인이 존재하지만, 대규모 인프라 프로젝트에서는 PPA 확정 여부와 계약상 수익 배분 구조가 성패를 좌우한다. 한국 측 투자 회수 안정성, PPA 체결 진척, 그리고 시공·운영사(넥스트에라 에너지)의 사업 수행 경과를 관찰 대상으로 삼되, 수익 구조 불확실성으로 인해 현 단계에서 포트폴리오 편입은 보류한다.",
+      "id": "INSIGHT-20261223-1",
+      "title": "대부업계 대출채권 중복담보 의혹과 금융권 신용 경색 확산 리스크",
+      "summary": "2016년 동양생명 육류담보대출 사기(3,804억 원)와 유사한 사태가 2026년 12월 대부업계에서 불거짐. 서민금융 우수 대부업자인 테크메이트와 자회사 유미캐피탈대부가 부동산 PF 미담확약 부실로 연체 후 12월 23일 기업회생절차를 신청할 예정이며, 금융권 차입금 4,000억 원에 제공된 담보 대출채권이 최대 6개 금융회사에 중복 제공되었다는 의혹이 제기됨. 공동 전산망 부재로 담보 신뢰가 훼손되면서 금융회사들이 타 대부업체 신규 대출 중단 및 만기 연장 거절에 나서고 있고, 또 다른 대부업체(64개 금융사, 1,500억 원 규모)도 유사 의혹으로 상환난을 겪는 등 신용 리스크가 확산 중임.",
+      "investment_implication": "AI 해석: 개별 부실 금액(4,000억~5,500억 원) 자체보다 담보 검증 시스템 공백으로 인한 금융권 전반의 신용 위축과 만기 연장 기피가 핵심 리스크임. 단기 조달·장기 운용 구조인 대부업계의 연쇄 유동성 위기 가능성과 함께 은행·저축은행·캐피탈사 등 자금 공여 금융사의 채권 회수 및 대손충당금 부담을 관찰해야 함. 현재 시중은행의 실제 익스포저 규모가 미확인 상태이므로 보유 중인 KODEX 은행 비중은 유지하되 익스포저 확인 시 재검토가 필요함.",
       "evidence_posts": [
         {
-          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
-          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-21"
+          "title": "금융권에 폭탄 하나가 터지나? (feat 대부업)",
+          "url": "https://blog.naver.com/ranto28/224526127229?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
+        }
+      ],
+      "related_decision_codes": [
+        "091170"
+      ]
+    },
+    {
+      "id": "INSIGHT-20261223-2",
+      "title": "상금보상보험 사례로 본 보험 산업의 집적위험(Accumulation Risk)과 재보험 분산",
+      "summary": "기상 조건이나 스포츠 성적 등 대규모 이벤트 경품 지급 조건 충족 시 보험사가 지급을 대행하는 상금보상보험은, 단일 조건 발생 시 다수 계약이 동시에 청구되는 집적위험(Accumulation Risk)에 노출됨. 글은 SK텔레콤, 삼성물산, 기아자동차, 2002년 월드컵 등의 사례를 통해 통계적 확률 산정과 런던 로이즈(Lloyd's) 등 재보험 시장을 통한 위험 분산의 중요성을 설명함.",
+      "investment_implication": "AI 해석: 직접적인 단기 실적 변동이나 특정 상장사 매매 논지는 아니나, 보험 및 재보험 산업에서 기상 이변이나 대형 이벤트 등 상관관계가 높은 리스크의 집적위험 관리 역량과 재보험 전가 구조가 수익성 방어의 핵심 변수임을 시사함. 관찰 대상으로만 등록함.",
+      "evidence_posts": [
+        {
+          "title": "크리스마스에 눈이 내리면 슬픈 사람들",
+          "url": "https://blog.naver.com/ranto28/224525831579?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
         }
       ],
       "related_decision_codes": []
@@ -26,7 +42,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -52,18 +68,17 @@
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
       "issuer_id": "KR_042660",
       "theme_ids": [
-        "shipbuilding",
-        "lng",
-        "defense"
+        "lng_infrastructure",
+        "defense_mro"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.6,
-        "causality": 0.7,
+        "causality": 0.65,
         "catalyst": 0.6,
-        "confirmation": 0.5,
+        "confirmation": 0.55,
         "invalidation": 0.6,
-        "recency": 0.4
+        "recency": 0.2
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -82,7 +97,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
           "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
@@ -113,18 +128,17 @@
       "thesis_id": "thesis_d440cb53229e025ace44361f",
       "issuer_id": "KR_005930",
       "theme_ids": [
-        "semiconductor",
-        "dram",
+        "semiconductor_memory",
         "foundry"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.7,
-        "causality": 0.75,
-        "catalyst": 0.65,
-        "confirmation": 0.6,
+        "explicitness": 0.65,
+        "causality": 0.7,
+        "catalyst": 0.6,
+        "confirmation": 0.65,
         "invalidation": 0.6,
-        "recency": 0.75
+        "recency": 0.6
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -143,7 +157,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
           "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
@@ -174,18 +188,17 @@
       "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
       "issuer_id": "KR_000660",
       "theme_ids": [
-        "semiconductor",
-        "hbm",
-        "dram"
+        "semiconductor_memory",
+        "hbm"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.7,
-        "causality": 0.8,
-        "catalyst": 0.7,
-        "confirmation": 0.65,
+        "causality": 0.75,
+        "catalyst": 0.65,
+        "confirmation": 0.7,
         "invalidation": 0.6,
-        "recency": 0.75
+        "recency": 0.6
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -204,7 +217,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
@@ -224,85 +237,17 @@
       "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
       "issuer_id": "KR_305720",
       "theme_ids": [
-        "battery",
-        "ess",
-        "us_china_trade"
+        "secondary_battery",
+        "ess"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.5,
-        "causality": 0.65,
-        "catalyst": 0.55,
+        "causality": 0.6,
+        "catalyst": 0.5,
         "confirmation": 0.5,
         "invalidation": 0.6,
-        "recency": 0.3
-      },
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
-      "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
-      "allocation_method": null,
-      "policy_action": null,
-      "policy_change_reason": null
-    },
-    {
-      "name": "KODEX 은행",
-      "code": "091170",
-      "market": "KR",
-      "asset_type": "etf",
-      "decision_actor": "AI",
-      "action": "보유",
-      "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
-      "evidence_posts": [
-        {
-          "title": "연준과 재무부의 돈풀기 합동작전이?",
-          "url": "https://blog.naver.com/ranto28/224517161047?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-15"
-        },
-        {
-          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP",
-          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-14"
-        },
-        {
-          "title": "2027년, 전월세시장은 괜찮을까?",
-          "url": "https://blog.naver.com/ranto28/224513594931?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-12"
-        }
-      ],
-      "source_mentioned": false,
-      "previous_weight": 7.0,
-      "proposed_weight": 7.0,
-      "weight_source": "AI 제안",
-      "change_reason": "이번 기간 신규 직접 근거가 없으며, 연준 RMP 유동성 지원 및 순이자마진(NIM) 방어력 논지가 유지되므로 기존 7.0% 비중을 변경하지 않고 보유함.",
-      "allocation_role": "satellite",
-      "source_scope": "previous_decision",
-      "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
-      "current_entry_reason": "매파적 통화정책 사이클에서 자산 방어력 지속 주시.",
-      "key_risks": [
-        "가계 및 자영업 차주 대손 부담 증가",
-        "금융당국의 예대금리 차 규제 및 수수료 통제",
-        "2027년 전세대출 보증비율 축소에 따른 여신 성장 둔화"
-      ],
-      "linked_insight_ids": [],
-      "linked_signal_ids": [],
-      "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
-      "issuer_id": "KR_091170",
-      "theme_ids": [
-        "banking",
-        "dividend",
-        "liquidity"
-      ],
-      "country_code": "KR",
-      "quality_components": {
-        "explicitness": 0.6,
-        "causality": 0.7,
-        "catalyst": 0.65,
-        "confirmation": 0.6,
-        "invalidation": 0.6,
-        "recency": 0.75
+        "recency": 0.15
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -321,7 +266,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
@@ -341,18 +286,17 @@
       "thesis_id": "thesis_2a0301e7cc713d74708d03be",
       "issuer_id": "KR_233160",
       "theme_ids": [
-        "silver",
-        "ai_datacenter",
-        "commodities"
+        "silver_commodity",
+        "ai_datacenter"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.55,
-        "causality": 0.7,
-        "catalyst": 0.6,
+        "causality": 0.6,
+        "catalyst": 0.5,
         "confirmation": 0.5,
         "invalidation": 0.55,
-        "recency": 0.35
+        "recency": 0.2
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -371,7 +315,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -408,17 +352,16 @@
       "issuer_id": "US_IEF",
       "theme_ids": [
         "us_treasury",
-        "liquidity",
-        "defensive"
+        "macro_liquidity"
       ],
       "country_code": "US",
       "quality_components": {
         "explicitness": 0.9,
-        "causality": 0.8,
-        "catalyst": 0.7,
-        "confirmation": 0.8,
-        "invalidation": 0.7,
-        "recency": 0.75
+        "causality": 0.75,
+        "catalyst": 0.65,
+        "confirmation": 0.75,
+        "invalidation": 0.6,
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -432,80 +375,122 @@
   ],
   "watchlist": [
     {
-      "name": "Project Star",
+      "name": "대부업계",
       "code": "",
-      "market": "US",
+      "market": "KR",
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
-          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
-          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-21"
+          "title": "금융권에 폭탄 하나가 터지나? (feat 대부업)",
+          "url": "https://blog.naver.com/ranto28/224526127229?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-22",
-      "latest_evidence_date": "2026-12-21",
+      "watchlist_entry_date": "2026-12-23",
+      "latest_evidence_date": "2026-12-22",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 한국의 대미투자 패키지 1호 사업(총 223억 달러 규모, 텍사스 가스 발전소 및 5GW AI 데이터센터 건설). AI 데이터센터 전력 수요 확대 수혜 가능성과 함께, 핵심 수익원인 PPA 미확정 및 미국 측에 유리한 수익 배분 구조로 인한 원금 회수 리스크를 양면으로 관찰함.",
+      "observation_reason": "AI 해석: 테크메이트·유미캐피탈대부의 기업회생절차 신청 예정 및 대출채권 중복담보 의혹(4,000억 원), 또 다른 대부업체(1,500억 원) 자금난으로 인해 금융권 전반의 신규 대출 중단과 만기 연장 거절이 확산 중임. 단기 조달·장기 운용 구조인 대부업계의 연쇄 유동성 위기 전개 여부를 관찰함.",
       "linked_signal_ids": [
-        "sig_e3767884131dc6dd9a2e2dbc2ba3c6ca924c7a10766fa4d2258a31b0b55a4108"
+        "sig_cb552cd455e332f0098200366fc3476a79a7eaf1adf9a1d1c530085f88ef62a5"
       ],
-      "thesis_id": "thesis_273ad9b538041f1de3266358",
-      "watchlist_kind": "structural",
+      "thesis_id": "thesis_637386d9d9c8eb4fd29cae76",
+      "watchlist_kind": "event",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_e3767884131dc6dd9a2e2dbc2ba3c6ca924c7a10766fa4d2258a31b0b55a4108"
+        "sig_cb552cd455e332f0098200366fc3476a79a7eaf1adf9a1d1c530085f88ef62a5"
       ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-21",
-      "expires_on": "2027-06-07",
+      "latest_material_signal_date": "2026-12-22",
+      "expires_on": "2027-01-19",
       "archived_date": null,
       "archive_reason": null
     },
     {
-      "name": "NextEra Energy",
-      "code": "NEE",
-      "market": "US",
-      "asset_type": "stock",
+      "name": "은행, 저축은행, 캐피탈사",
+      "code": "",
+      "market": "KR",
+      "asset_type": "sector",
       "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-22",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-23",
       "evidence_posts": [
         {
-          "title": "한국이 미국에 보내는 100억달러는 어디로 갈까? (feat. AI 발전소)",
-          "url": "https://blog.naver.com/ranto28/224525257502?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-21"
+          "title": "금융권에 폭탄 하나가 터지나? (feat 대부업)",
+          "url": "https://blog.naver.com/ranto28/224526127229?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-22",
-      "latest_evidence_date": "2026-12-21",
+      "watchlist_entry_date": "2026-12-23",
+      "latest_evidence_date": "2026-12-22",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 프로젝트 스타의 시공 및 운영사로 단순 언급된 미국 대형 전력회사로, AI 데이터센터향 전력 인프라 수주 및 PPA 계약 진척 여부를 관찰함.",
+      "source_scope": "sector_only",
+      "observation_reason": "AI 해석: 대부업체에 자금을 빌려준 은행·저축은행·캐피탈사가 대출채권 중복담보(최대 6개사 중복 의혹) 및 공동 전산망 부재로 채권 회수 리스크와 신용 훼손에 직면함. 향후 금융당국 대응, 공동 전산망 구축 논의, 업권별 실제 손실 및 충당금 인식 규모를 관찰함.",
       "linked_signal_ids": [
-        "sig_2d3d71caf21c9719f8c88cf804e22ef419e31505c6e425ef6495b428963043b0"
+        "sig_4d5986574175f58c106fe03fea7160005443932e57ea5db667c2743369339954"
       ],
-      "thesis_id": "thesis_7fcb2afb542565dc7e02eaed",
-      "watchlist_kind": "mention",
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
+      "thesis_id": "thesis_f46cb69b0340fd5048cea091",
+      "watchlist_kind": "event",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_4d5986574175f58c106fe03fea7160005443932e57ea5db667c2743369339954"
+      ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-21",
-      "expires_on": "2027-01-04",
+      "latest_material_signal_date": "2026-12-22",
+      "expires_on": "2027-01-19",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "보험 산업",
+      "code": "",
+      "market": "GLOBAL",
+      "asset_type": "sector",
+      "decision_actor": "AI",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-23",
+      "evidence_posts": [
+        {
+          "title": "크리스마스에 눈이 내리면 슬픈 사람들",
+          "url": "https://blog.naver.com/ranto28/224525831579?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
+        }
+      ],
+      "source_mentioned": false,
+      "watchlist_entry_date": "2026-12-23",
+      "latest_evidence_date": "2026-12-22",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "sector_only",
+      "observation_reason": "AI 해석: 상금보상보험 사례를 통해 단일 조건 충족 시 다수 계약이 동시에 청구되는 집적위험(Accumulation Risk)이 보험사 수익성에 미칠 수 있는 잠재적 타격을 확인함. 재보험 시장을 통한 위험 분산 및 모델링 역량의 중요성을 중장기 관점에서 관찰함.",
+      "linked_signal_ids": [
+        "sig_42ec019df1f4751744eefffe93cb1fe6150012aaa2aaace9f701b392b71e76cd"
+      ],
+      "thesis_id": "thesis_811d3dca583d4d101a5c4b3e",
+      "watchlist_kind": "cyclical",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_42ec019df1f4751744eefffe93cb1fe6150012aaa2aaace9f701b392b71e76cd"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-22",
+      "expires_on": "2027-03-16",
       "archived_date": null,
       "archive_reason": null
     }
