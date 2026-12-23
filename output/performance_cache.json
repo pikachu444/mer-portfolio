@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "epoch_id": "clean-v4-2026-07-14",
   "inception_date": "2026-07-14",
   "legacy_epoch_count": 1,
-  "portfolio_return_krw": -4.56257641,
+  "portfolio_return_krw": -4.51581283,
   "cash": 64.77038531,
   "realized_pnl": -0.06555753,
   "dividend_income": 0.18095771361399446,
   "cumulative_costs": 0.22201461035714373,
-  "actual_cash_weight": 67.86686278147464,
+  "actual_cash_weight": 67.83362484374804,
   "risk_metrics": {
-    "total_return": -0.045625764100000854,
-    "annualized_volatility": 0.07100391192868133,
-    "sharpe": -1.0199829126302649,
-    "sortino": -1.3277573716910591,
+    "total_return": -0.04515812830000088,
+    "annualized_volatility": 0.07078562489117425,
+    "sharpe": -1.0056123495949372,
+    "sortino": -1.3091756955020892,
     "max_drawdown": -0.07082896199723066,
-    "benchmark_return": -0.18152155773349743,
-    "excess_return": 0.13589579363349658,
-    "information_ratio": 0.620652067590217
+    "benchmark_return": -0.18076271468000404,
+    "excess_return": 0.13560458638000317,
+    "information_ratio": 0.6164343931281164
   },
   "benchmark": {
     "policy": "KOSPI200 TR 및 S&P500 TR(KRW) 비교 벤치마크",
@@ -26,14 +26,14 @@
       0.0,
       0.03223645341774972,
       -0.034294426885710216,
-      -0.012738905618454754,
-      0.003640709830604383,
-      0.018237894881789174,
+      -0.012738870396578394,
+      0.003640637922674106,
+      0.01823793021501574,
       -0.03608779745885571,
       0.0,
       0.0,
-      0.015316959901817584,
-      -0.06715425666543612,
+      0.01531699629274852,
+      -0.06715429161870679,
       -0.03498325670762942,
       -0.018999463632865088,
       0.12920086608821924,
@@ -179,6 +179,7 @@
       0.0,
       0.02382766419197424,
       -0.010143208041008489,
+      0.0009271416184025716,
       0.0
     ]
   },
@@ -195,9 +196,9 @@
       "opened_date": "2026-07-14",
       "episode_realized_pnl": 0.0,
       "target_weight": 1.5,
-      "current_price": 178900.0,
-      "return_pct_krw": -29.91555784512867,
-      "actual_weight": 1.1036371761533421
+      "current_price": 180800.0,
+      "return_pct_krw": -29.171228945775653,
+      "actual_weight": 1.1148120597940268
     },
     {
       "key": "stock:KR:042660",
@@ -211,9 +212,9 @@
       "opened_date": "2026-07-14",
       "episode_realized_pnl": 0.0,
       "target_weight": 1.5,
-      "current_price": 52000.0,
-      "return_pct_krw": -34.20752969517843,
-      "actual_weight": 1.0360504258407506
+      "current_price": 52800.0,
+      "return_pct_krw": -33.19533784433503,
+      "actual_weight": 1.0514744490566612
     },
     {
       "key": "etf:KR:305720",
@@ -227,9 +228,9 @@
       "opened_date": "2026-07-16",
       "episode_realized_pnl": 0.04688420403397224,
       "target_weight": 5.0,
-      "current_price": 12890.0,
-      "return_pct_krw": -6.191157615285636,
-      "actual_weight": 5.041700191734535
+      "current_price": 12815.0,
+      "return_pct_krw": -6.73698098059623,
+      "actual_weight": 5.009910424842945
     },
     {
       "key": "stock:KR:000660",
@@ -243,9 +244,9 @@
       "opened_date": "2026-07-16",
       "episode_realized_pnl": 0.0,
       "target_weight": 5.0,
-      "current_price": 1182000.0,
-      "return_pct_krw": -31.034576162328122,
-      "actual_weight": 4.671941661171091
+      "current_price": 1177000.0,
+      "return_pct_krw": -31.326308073654996,
+      "actual_weight": 4.649900380435564
     },
     {
       "key": "etf:KR:091170",
@@ -259,9 +260,9 @@
       "opened_date": "2026-08-15",
       "episode_realized_pnl": 0.0,
       "target_weight": 7.0,
-      "current_price": 13535.0,
-      "return_pct_krw": -15.66903324184904,
-      "actual_weight": 7.274179638394239
+      "current_price": 13755.0,
+      "return_pct_krw": -14.298304561627894,
+      "actual_weight": 7.3887948376076915
     },
     {
       "key": "etf:KR:233160",
@@ -275,9 +276,9 @@
       "opened_date": "2026-09-02",
       "episode_realized_pnl": 0.06930187425623344,
       "target_weight": 3.0,
-      "current_price": 4960.0,
-      "return_pct_krw": -23.8208570966288,
-      "actual_weight": 3.043103799622291
+      "current_price": 4860.0,
+      "return_pct_krw": -25.35672691322902,
+      "actual_weight": 2.9802905817902228
     },
     {
       "key": "etf:US:IEF",
@@ -291,9 +292,9 @@
       "opened_date": "2026-10-09",
       "episode_realized_pnl": 0.0027295270803558156,
       "target_weight": 10.0,
-      "current_price": 121341.7261427734,
-      "return_pct_krw": 0.7250080357791511,
-      "actual_weight": 9.962524329866005
+      "current_price": 121506.81016976014,
+      "return_pct_krw": 0.8620432541940559,
+      "actual_weight": 9.971192425111465
     }
   ],
   "closed_positions": [
@@ -1214,6 +1215,10 @@
     {
       "date": "2026-12-23",
       "avg_return_krw": -4.56257641
+    },
+    {
+      "date": "2026-12-24",
+      "avg_return_krw": -4.51581283
     }
   ]
 }
