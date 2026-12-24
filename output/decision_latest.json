@@ -1,36 +1,22 @@
 {
-  "analysis_date": "2026-12-24",
+  "analysis_date": "2026-12-25",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261224-1",
-      "title": "차세대 비만치료제 전쟁: 글렘웨이 저가 공세 vs 레타트루타이트 효능 우위",
-      "summary": "노보노디스크가 주 1회 아밀린 유사체(카그릴린타이드)와 위고비(세마글루타이드)를 결합한 글렘웨이(카그리세마)에 대해 2026년 12월 17일 미국 FDA 비만치료제 승인을 획득함. 68주 임상에서 위고비(16.1%) 대비 높은 22.7% 감량률을 보였으나 84주 기준(23.0%)으로 일라이릴리 마운자로(25.5%)에는 못 미침. 이에 노보노디스크는 2027년 1월 출시를 앞두고 비보험 고용량 가격을 299달러(젭바운드 449달러 대비 3분의 1 저렴)로 책정하며 가격 공세를 예고함. 반면 일라이릴리는 12월 7일 삼중작용제(GLP-1·GIP·글루카곤) 레타트루타이드 임상 3상에서 28.9% 체중감량 결과를 발표함.",
-      "investment_implication": "AI 해석: 비만치료제 양강 구도에서 효능은 일라이릴리(마운자로·레타트루타이드), 가격 경쟁력은 노보노디스크(글렘웨이)로 차별화되는 국면임. 메르는 노보노디스크의 저가 공세가 일라이릴리의 마운자로 가격 인하 압박으로 이어질 수 있으며, 일라이릴리는 마운자로 가격 조정과 레타트루타이드 FDA 승인 추진으로 선두를 방어할 것으로 전망함. 두 기업 모두 신규 관찰 대상으로 편입해 실제 처방 점유율과 가격 인하 폭, 레타트루타이드 승인 일정을 추적할 필요가 있음.",
+      "id": "INSIGHT-20261225-1",
+      "title": "엔비디아 S&P 신용등급 강등(AA-·부정적)과 AI 데이터센터 사업자 자금조달 리스크",
+      "summary": "2026년 12월 22일 S&P는 엔비디아의 신용등급을 AA에서 AA-로 한 단계 강등하고 전망을 부정적(Negative)으로 제시함. 기술 경쟁력과 재무상태는 인정했으나 12월 4일 분기보고서 지연 통지(NT 10-Q)에서 드러난 재무제표 내부통제의 중대한 취약점(Material Weakness)과 경영진 이해충돌 미신고 등 경영관리·지배구조(M&G) 위험, 그리고 미국 수출통제 대상 제품의 대만 인도 관련 자체 조사 및 제재 가능성을 강등 사유로 꼽음. 또한 10-Q 기준 고객사 지급보증 노출액이 1,180억 달러(이 중 SB에너지 관련 1,050억 달러)에 달해 추가 등급 강등 시나리오의 핵심 변수로 지적됨.",
+      "investment_implication": "AI 해석: AA-는 여전히 높은 등급이어서 엔비디아 자체의 자금조달은 당장 어렵지 않으나, 엔비디아의 신용보증에 기대어 자금을 조달하는 AI 데이터센터 사업자들은 금융 조달 조건 악화라는 구조적 피해에 노출될 수 있음. 이에 따라 AI 데이터센터 사업자를 신규 관심종목으로 편입하고, 엔비디아의 추가 등급 변동 및 보증 노출 규모를 추적해야 함. 기존 보유 중인 AI 하드웨어 밸류체인(SK하이닉스)과 데이터센터향 산업용 은 수요(KODEX 은선물(H))에 대한 간접 파급 리스크도 함께 점검할 필요가 있으나, 당장 비중을 변경할 직접적 무효화 근거는 확인되지 않음.",
       "evidence_posts": [
         {
-          "title": "차세대 비만치료제 전쟁 (feat 글렘웨이 vs 레타르투타이트) ",
-          "url": "https://blog.naver.com/ranto28/224527682116?fromRss=true&trackingCode=rss",
+          "title": "엔비디아의 신용등급이 떨어진 비밀",
+          "url": "https://blog.naver.com/ranto28/224528705258?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-23"
         }
       ],
-      "related_decision_codes": []
-    },
-    {
-      "id": "INSIGHT-20261224-2",
-      "title": "낸드 가격 하락 사이클과 매치법(MATCH Act) 예외 인정 속 중국 공장 연례 허가 변수",
-      "summary": "트렌드포스 기준 512Gb TLC 낸드 현물가가 10월 19일 이후 6주간 31.9% 하락했고 2027년 1분기 계약가 0~5% 하락 및 2분기 하락 사이클 진입이 예상됨. 중국 YMTC는 2026년 3분기 세계 낸드 비트 출하량 16%로 3위에 오르며 추격 중임. 12월 20~21일 미국 상·하원을 통과한 수출통제현대화법 내 매치법(MATCH Act)은 동맹국 장비 규제 및 서비싱까지 통제 대상에 포함했으나, 한국 기업의 기존 중국 공장(삼성전자 시안, SK하이닉스 우시·다롄)은 추가 규제에서 예외를 인정받음. 다만 미 상무부의 연례 장비 반입 심사는 유지되어 12월 31일 전후 결정될 2027년 허가 범위가 핵심 변수임.",
-      "investment_implication": "AI 해석: SK하이닉스의 뉴욕 공장 철회는 낸드 가격 하락 시점에 대규모 CAPEX 부담을 덜어낸 긍정적 측면이 부각됨. 매치법의 기존 공장 예외 인정으로 최악의 규제 시나리오는 피했으나, 삼성전자 시안(낸드 30% 이상) 및 SK하이닉스 다롄(낸드 40%) 공장의 2027년 장비 허가 범위(단순 유지 vs 기술 업그레이드)와 낸드 판가 둔화 영향은 기존 보유 포지션(SK하이닉스 5.0%, 삼성전자 1.5%)의 주요 리스크로 지속 관리가 필요함.",
-      "evidence_posts": [
-        {
-          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
-          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-22"
-        }
-      ],
       "related_decision_codes": [
-        "005930",
-        "000660"
+        "000660",
+        "233160"
       ]
     }
   ],
@@ -43,7 +29,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -67,14 +53,14 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
-      "issuer_id": "KR_042660",
+      "issuer_id": "KRX:042660",
       "theme_ids": [
-        "lng_infrastructure",
-        "defense_mro"
+        "defense_shipbuilding",
+        "lng_infrastructure"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.5,
+        "explicitness": 0.6,
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.5,
@@ -85,7 +71,9 @@
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_801c6b21e36a044835339691ccadb7cc6de20303a7db303fadf7932baee6c88f"
+      ],
       "allocation_method": "deterministic_risk_adjusted_v1",
       "policy_action": "비중축소",
       "policy_change_reason": "슬리브·품질·변동성·MDD·집중도 한도 적용 / 일반 거래 총 명목 15% 회전율 상한 적용"
@@ -97,8 +85,8 @@
       "asset_type": "stock",
       "decision_actor": "AI",
       "action": "보유",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-24",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
           "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
@@ -120,9 +108,9 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "낸드 현물가 하락 및 YMTC 추격, 매치법(MATCH Act) 통과 소식이 업데이트됐으나 기존 중국 시안 공장은 추가 규제 예외를 인정받았음. 2027년 장비 허가 범위 확정 전까지 비중 변경 근거가 부족하므로 기존 코어 비중 1.5%를 유지함.",
+      "change_reason": "이번 기간 신규 직접 근거가 없으며, 2027년 중국 시안 공장 장비 허가 범위 확정 전까지 비중 변경 근거가 부족하므로 기존 코어 비중 1.5%를 유지함.",
       "allocation_role": "core",
-      "source_scope": "source_named_security",
+      "source_scope": "previous_decision",
       "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
       "current_entry_reason": "국내 테크 코어 포지션으로서 밸류에이션 하단 지지 매력 유효.",
       "key_risks": [
@@ -130,34 +118,99 @@
         "낸드 가격 하락 사이클 진입 및 중국 YMTC 추격",
         "외국인 수급 유출입에 따른 변동성"
       ],
-      "linked_insight_ids": [
-        "INSIGHT-20261224-2"
-      ],
+      "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d440cb53229e025ace44361f",
-      "issuer_id": "KR_005930",
+      "issuer_id": "KRX:005930",
       "theme_ids": [
-        "memory_semiconductor",
-        "foundry",
-        "export_control"
+        "semiconductor",
+        "memory_dram"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
+        "explicitness": 0.7,
         "causality": 0.7,
         "catalyst": 0.6,
         "confirmation": 0.6,
         "invalidation": 0.6,
-        "recency": 0.9
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_ad2170fd380757f5f112202a0ac941ea2eacfc278ef655d2d973541fbde830df"
+      ],
       "allocation_method": "deterministic_risk_adjusted_v1",
       "policy_action": "비중축소",
       "policy_change_reason": "슬리브·품질·변동성·MDD·집중도 한도 적용 / 일반 거래 총 명목 15% 회전율 상한 적용"
+    },
+    {
+      "name": "SK하이닉스",
+      "code": "000660",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2026-12-25",
+      "evidence_posts": [
+        {
+          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
+          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-13"
+        },
+        {
+          "title": "SK하이닉스가 미국 공장을 포기한 비밀 (feat 삼성전자",
+          "url": "https://blog.naver.com/ranto28/224507167574?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-07"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 5.0,
+      "proposed_weight": 5.0,
+      "weight_source": "AI 제안",
+      "change_reason": "이번 글의 엔비디아 신용등급 강등 및 AI 데이터센터 사업자 자금조달 악화 우려는 간접 모니터링 리스크이나, SK하이닉스에 대한 직접적 무효화 근거는 아니며 CAPEX 절감 및 HBM 주도권 논지가 유지되므로 기존 5.0% 비중을 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "대규모 설비투자 축소로 리스크 관리 역량 입증 및 독보적 HBM/DRAM 지배력 유효.",
+      "current_entry_reason": "투자 철회를 통한 현금 흐름 보존과 초고성능 메모리 집중 효과 선호.",
+      "key_risks": [
+        "낸드 플래시 가격 추가 하락에 따른 손익 영향",
+        "중국 다롄 공장 장비 업그레이드 제한 리스크",
+        "엔비디아 신용등급 강등 및 AI 데이터센터 사업자 자금조달 위축에 따른 전방 수요 둔화 가능성"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20261225-1"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
+      "issuer_id": "KRX:000660",
+      "theme_ids": [
+        "semiconductor",
+        "hbm_ai"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.7,
+        "causality": 0.7,
+        "catalyst": 0.6,
+        "confirmation": 0.6,
+        "invalidation": 0.6,
+        "recency": 0.7
+      },
+      "provenance_status": "legacy_unvalidated",
+      "origin_signal_type": "LEGACY_UNVALIDATED",
+      "origin_signal_ids": [],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": [
+        "sig_b0812f75a9616ba8e4f75e9487de58939c5cdb5d359161dd9478861b75f9c410",
+        "sig_72709e9b66b5708c5c911ec0c295292e60f9a4dd87499d1efdce03b1fb51c296"
+      ],
+      "allocation_method": null,
+      "policy_action": null,
+      "policy_change_reason": null
     },
     {
       "name": "KODEX 2차전지산업",
@@ -167,7 +220,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
@@ -185,10 +238,9 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
-      "issuer_id": "KR_305720",
+      "issuer_id": "KRX:305720",
       "theme_ids": [
-        "secondary_battery",
-        "ess"
+        "battery_ess"
       ],
       "country_code": "KR",
       "quality_components": {
@@ -196,14 +248,16 @@
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.5,
-        "invalidation": 0.6,
+        "invalidation": 0.5,
         "recency": 0.2
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_3de60dd2e605343b1d57923b550b5dfa91c3e238ae725c4ed35cfa17bc3e3c0b"
+      ],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -216,7 +270,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
           "title": "금융권에 폭탄 하나가 터지나? (feat 대부업) ",
@@ -257,58 +311,63 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
-      "issuer_id": "KR_091170",
+      "issuer_id": "KRX:091170",
       "theme_ids": [
-        "kr_banking",
+        "korean_banks",
         "dividend"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.5,
+        "explicitness": 0.6,
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.5,
-        "invalidation": 0.6,
-        "recency": 0.5
+        "invalidation": 0.5,
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_2d653a55b8db675f42bf0499d05631af76cc1fb1747bb6a4ddb006be38d28c01"
+      ],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
     },
     {
-      "name": "KODEX 은선물(H) ",
+      "name": "KODEX 은선물(H)",
       "code": "233160",
       "market": "KR",
       "asset_type": "etf",
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
       "proposed_weight": 3.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 기간 신규 근거가 없으며, AI 데이터센터용 산업용 은 수요의 구조적 수급 불균형 논지가 유지되므로 기존 3.0% 비중을 변경하지 않고 보유함.",
+      "change_reason": "이번 글의 AI 데이터센터 사업자 자금조달 악화 우려는 간접 모니터링 리스크이나, 실물 은의 구조적 수급 불균형 논지를 직접 무효화하지 않으므로 기존 3.0% 비중을 보유함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
       "current_entry_reason": "산업용 대체재 전환 장벽이 지속되는 동인 확인 관망.",
       "key_risks": [
         "고금리 장기화에 따른 원자재 단기 변동성",
-        "은 박막 정밀 가공 기술 도입에 따른 세대당 사용량 축소"
+        "은 박막 정밀 가공 기술 도입에 따른 세대당 사용량 축소",
+        "AI 데이터센터 사업자의 자금조달 여건 악화 시 증설 속도 둔화 가능성"
       ],
-      "linked_insight_ids": [],
+      "linked_insight_ids": [
+        "INSIGHT-20261225-1"
+      ],
       "linked_signal_ids": [],
       "thesis_id": "thesis_2a0301e7cc713d74708d03be",
-      "issuer_id": "KR_233160",
+      "issuer_id": "KRX:233160",
       "theme_ids": [
-        "silver",
+        "silver_commodity",
         "ai_datacenter"
       ],
       "country_code": "KR",
@@ -317,14 +376,16 @@
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.5,
-        "invalidation": 0.6,
-        "recency": 0.2
+        "invalidation": 0.5,
+        "recency": 0.3
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_39123850642707242596d046adaa2a15235ed6a86bf25477b55ae5a80d9efd97"
+      ],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -337,7 +398,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -371,25 +432,27 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
-      "issuer_id": "US_IEF",
+      "issuer_id": "NASDAQ:IEF",
       "theme_ids": [
         "us_treasury",
-        "liquidity"
+        "defensive"
       ],
       "country_code": "US",
       "quality_components": {
         "explicitness": 0.9,
-        "causality": 0.7,
-        "catalyst": 0.6,
-        "confirmation": 0.7,
-        "invalidation": 0.6,
-        "recency": 0.5
+        "causality": 0.8,
+        "catalyst": 0.7,
+        "confirmation": 0.8,
+        "invalidation": 0.7,
+        "recency": 0.6
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "decision_model_id": "gemini-helium",
-      "rejected_linked_signal_ids": [],
+      "rejected_linked_signal_ids": [
+        "sig_f904b181e5b67eb50578581acbbf04c179ef8af0019f47d0ed3651024f2e4266"
+      ],
       "allocation_method": null,
       "policy_action": null,
       "policy_change_reason": null
@@ -397,80 +460,38 @@
   ],
   "watchlist": [
     {
-      "name": "노보노디스크",
-      "code": "NVO",
-      "market": "US",
-      "asset_type": "stock",
+      "name": "AI 데이터센터 사업자",
+      "code": "",
+      "market": "GLOBAL",
+      "asset_type": "sector",
       "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-24",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
-          "title": "차세대 비만치료제 전쟁 (feat 글렘웨이 vs 레타르투타이트) ",
-          "url": "https://blog.naver.com/ranto28/224527682116?fromRss=true&trackingCode=rss",
+          "title": "엔비디아의 신용등급이 떨어진 비밀",
+          "url": "https://blog.naver.com/ranto28/224528705258?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-23"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
+      "watchlist_entry_date": "2026-12-25",
       "latest_evidence_date": "2026-12-23",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: GLP-1과 아밀린 유사체를 결합한 글렘웨이(카그리세마)가 2026년 12월 17일 미국 FDA 비만치료제 승인을 받음. 84주 효능(23.0%)은 마운자로(25.5%)에 못 미치나, 2027년 1월 출시 시 비보험 고용량 가격을 299달러(젭바운드 449달러 대비 약 33% 저렴)로 책정해 공격적 점유율 확보를 시도할 전망임. 출시 이후 실제 처방 확대 여부와 마진 영향을 관찰함.",
+      "source_scope": "sector_only",
+      "observation_reason": "AI 해석: 엔비디아의 S&P 신용등급 강등(AA→AA-, 부정적)으로 인해 엔비디아의 신용보증(10-Q 기준 1,180억 달러)에 의존해 자금을 조달하는 AI 데이터센터 사업자들의 금융 조달 조건이 악화될 수 있는 구조적 리스크를 관찰함.",
       "linked_signal_ids": [
-        "sig_f54c8140680d3b323ce10fd038107f847842ac1880d7279e1bc9be61a4e14133"
+        "sig_4a3ae029e4e912a806fd1d3235eba9d3999c72848a40f9c123d6d1fb3bd7ffea"
       ],
-      "thesis_id": "thesis_7ba17838753f5ccd2c1b34d0",
-      "watchlist_kind": "event",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_f54c8140680d3b323ce10fd038107f847842ac1880d7279e1bc9be61a4e14133"
-      ],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-23",
-      "expires_on": "2027-01-20",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "일라이릴리",
-      "code": "LLY",
-      "market": "US",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-24",
-      "evidence_posts": [
-        {
-          "title": "차세대 비만치료제 전쟁 (feat 글렘웨이 vs 레타르투타이트) ",
-          "url": "https://blog.naver.com/ranto28/224527682116?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-23"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
-      "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 노보노디스크 글렘웨이의 저가 공세(299달러)로 마운자로(젭바운드) 가격 인하 압박이 예상되나(혼합 요인), 2026년 12월 7일 임상 3상에서 28.9% 체중감량 효과를 입증한 삼중작용제 레타트루타이드의 FDA 승인 가능성을 바탕으로 차세대 시장 선두를 유지할 수 있을지 관찰함.",
-      "linked_signal_ids": [
-        "sig_2e81b60521cf4c5fe745e3aeddf1859cc82b2f5efd7013e59c80535248e5b08e",
-        "sig_93f06a44161be22524f877119c7bc5bc0d0079e05fb78e1b1ea5cecc6110dde3"
-      ],
-      "thesis_id": "thesis_36d28cf6439c22261c8a6d8f",
+      "thesis_id": "thesis_309716757c3fe84c63086ad0",
       "watchlist_kind": "structural",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_2e81b60521cf4c5fe745e3aeddf1859cc82b2f5efd7013e59c80535248e5b08e",
-        "sig_93f06a44161be22524f877119c7bc5bc0d0079e05fb78e1b1ea5cecc6110dde3"
+        "sig_4a3ae029e4e912a806fd1d3235eba9d3999c72848a40f9c123d6d1fb3bd7ffea"
       ],
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-23",
@@ -479,116 +500,95 @@
       "archive_reason": null
     },
     {
-      "name": "YMTC",
-      "code": "",
-      "market": "CN",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-24",
-      "evidence_posts": [
-        {
-          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
-          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-22"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
-      "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 2026년 3분기 세계 낸드 비트 출하량 16%로 3위에 오른 중국 메모리 업체로 단순 언급됨. 낸드 업황 및 국내 메모리 기업과의 점유율 경쟁 관점에서 관찰함.",
-      "linked_signal_ids": [
-        "sig_acb6a1ad05b9e01922ab682729063058da536cee8c423bc5ad46b336631cb447"
-      ],
-      "thesis_id": "thesis_3bd6f0de150dab8b147ca6df",
-      "watchlist_kind": "mention",
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-22",
-      "expires_on": "2027-01-05",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "ASML",
-      "code": "ASML",
+      "name": "엔비디아",
+      "code": "NVDA",
       "market": "US",
       "asset_type": "stock",
       "decision_actor": "AI",
       "basis": "종목 분석",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
-          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
-          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-22"
+          "title": "엔비디아의 신용등급이 떨어진 비밀",
+          "url": "https://blog.naver.com/ranto28/224528705258?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-23"
+        },
+        {
+          "title": "옛날 망한회사 이야기 (feat 엔비디아, IBM, 코어위브, 아이텔)",
+          "url": "https://blog.naver.com/ranto28/224522492334?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-19"
+        },
+        {
+          "title": "데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)",
+          "url": "https://blog.naver.com/ranto28/224511886788?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-10"
+        },
+        {
+          "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
+          "url": "https://blog.naver.com/ranto28/224511321393?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-10"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
-      "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 0,
+      "watchlist_entry_date": "2026-09-09",
+      "latest_evidence_date": "2026-12-23",
+      "watchlist_duration_days": 107,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 매치법(MATCH Act) 통과에 따른 동맹국 반도체 장비 수출규제 및 서비싱 통제 예시 기업으로 단순 언급됨. 대중 장비 판매 및 유지보수 허가 영향을 관찰함.",
+      "observation_reason": "AI 해석: S&P가 M&G(재무제표 내부통제의 중대한 취약점, 경영진 이해충돌 미신고) 및 미국 수출규제 위반 자체 조사 우려로 신용등급을 AA-로 강등(전망 부정적)함. 10-Q상 고객사 지급보증 노출액 1,180억 달러(SB에너지 1,050억 달러)에 따른 추가 등급 강등 리스크와 네오클라우드 전이 여부를 관찰함.",
       "linked_signal_ids": [
-        "sig_3d1aeb58a89641ff5e8011e886d4bbf5e0359227c579eba3174a6f19a7e892e5"
+        "sig_a33578f99ff7d50ef5bc50c3efcf581a21aaf9847633203d171ae0b352530148"
       ],
-      "thesis_id": "thesis_97529ceaa3c977a01634d778",
-      "watchlist_kind": "mention",
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
+      "thesis_id": "thesis_180db02b4107233540962430",
+      "watchlist_kind": "event",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_a33578f99ff7d50ef5bc50c3efcf581a21aaf9847633203d171ae0b352530148"
+      ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-22",
-      "expires_on": "2027-01-05",
+      "latest_material_signal_date": "2026-12-23",
+      "expires_on": "2027-01-20",
       "archived_date": null,
       "archive_reason": null
     },
     {
-      "name": "도쿄일렉트론",
-      "code": "8035",
-      "market": "JP",
+      "name": "SB에너지",
+      "code": "",
+      "market": "GLOBAL",
       "asset_type": "stock",
       "decision_actor": "AI",
       "basis": "종목 분석",
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-25",
       "evidence_posts": [
         {
-          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
-          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-22"
+          "title": "엔비디아의 신용등급이 떨어진 비밀",
+          "url": "https://blog.naver.com/ranto28/224528705258?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-23"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
-      "latest_evidence_date": "2026-12-22",
+      "watchlist_entry_date": "2026-12-25",
+      "latest_evidence_date": "2026-12-23",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 매치법(MATCH Act) 통과에 따른 동맹국 반도체 장비 수출규제 및 서비싱 통제 예시 기업으로 단순 언급됨. 일본 장비사의 대중 매출 및 규제 영향을 관찰함.",
+      "observation_reason": "AI 해석: 엔비디아의 10-Q 보고서상 지급보증 노출액 1,180억 달러 중 1,050억 달러가 손정의의 SB에너지와 관련된 것으로 단순 언급됨. 엔비디아의 신용보증 의존도 및 AI 데이터센터 자금조달 구조 파악을 위해 관찰함.",
       "linked_signal_ids": [
-        "sig_5a3bc002ac08b56785a08e0932f3a1af85bf63dfa8f1f20fb65975a41a24dcbf"
+        "sig_48dd099490898e0b11d5d7d187238b21ce1066eb0391566d8386b01b9f4a890b"
       ],
-      "thesis_id": "thesis_331bcd4056b5170428105483",
+      "thesis_id": "thesis_7dd8bba5f3aca6b6a1f361ed",
       "watchlist_kind": "mention",
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
       "origin_signal_ids": [],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-22",
-      "expires_on": "2027-01-05",
+      "latest_material_signal_date": "2026-12-23",
+      "expires_on": "2027-01-06",
       "archived_date": null,
       "archive_reason": null
     }
