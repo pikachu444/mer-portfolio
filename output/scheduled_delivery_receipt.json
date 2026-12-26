@@ -4,7 +4,7 @@
   "report_path": "report_20261227.md",
   "prepared_at": "2026-12-27T04:30:30.170838+09:00",
   "prepared_by_run_id": "51996789235",
-  "delivery_status": "prepared",
-  "delivered_at": null,
-  "delivered_by_run_id": null
+  "delivery_status": "delivered",
+  "delivered_at": "2026-12-27T04:30:35.609388+09:00",
+  "delivered_by_run_id": "51996789235"
 }
