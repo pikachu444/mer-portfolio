@@ -1,23 +1,20 @@
 {
-  "analysis_date": "2026-12-28",
+  "analysis_date": "2026-12-29",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261228-1",
-      "title": "미국 MATCH법 통과와 중국의 희토류·반도체 장비 맞대응 리스크",
-      "summary": "미 의회가 2026년 12월 동맹국 간 반도체 장비 수출통제 기준을 통일하고 AS 및 원격지원까지 규제하는 MATCH법을 만장일치로 통과시켰으며, 2027년 5월 말~6월 초 시행 준비가 완료될 예정이다. 이에 중국은 희토류 전면 수출금지와 중국산 희토류가 포함된 외국산 반도체 제조장비에 대한 수출통제 카드를 검토 중이다. 중국은 희토류 채굴 60%, 분리·정제 91%, 고성능 영구자석 94%를 점유하고 있어 자기부상 기술을 쓰는 ASML 노광장비 등도 영향권에 들 수 있으며, 과거 2025년 5월 포드자동차 시카고 공장이 네오디뮴 자석 부족으로 일주일간 생산을 중단한 선례가 있다. 다만 미중 무역전쟁 휴전이 2027년 7월 10일까지 연장된 만큼, 중국은 미국의 구체적 통제 범위와 일본·네덜란드의 동참 여부를 확인한 뒤 대응할 가능성이 높다.",
-      "investment_implication": "AI 해석: 미중 간 기술·자원 통제가 반도체 장비와 희토류 공급망 전반으로 맞물리며 2027년 상반기~중반 정책 불확실성이 확대될 수 있다. 당장 보유 중인 삼성전자와 SK하이닉스의 비중을 변경할 직접적인 실적·수주 훼손 근거는 없으나, 노광장비 등 핵심 장비의 수급·유지보수 지연 가능성을 리스크 요인으로 모니터링해야 한다. 아울러 반도체 장비 섹터, ASML, 희토류 공급망 및 자동차 제조사의 희토류 조달 차질 여부를 관심종목에서 추적할 필요가 있다.",
+      "id": "INSIGHT-20261229-1",
+      "title": "미국의 쿠바 F-35 공습과 2027년 초 미 의회 예산 통제 전 지정학적 압박",
+      "summary": "미국이 2026년 12월 28일 F-35 전투기와 정밀유도폭탄 32발로 쿠바 아바나의 드론 창고와 해군 조선소 등 군사시설을 공습함. 앞서 2026년 1월 베네수엘라 마두로 체포와 쿠바 석유 공급국에 대한 추가 관세 행정명령 서명으로 쿠바는 에너지난과 전력망 붕괴(3월 16일)를 겪고 있음. 쿠바 내 중국 감청시설(CDAA) 4곳이 플로리다주 미군 사령부 및 우주발사장을 위협하는 점과, 2027년 1월 3일 민주당 주도 상·하원의 군사작전 예산 통제 개시 전이라는 시점이 공습의 배경으로 제시됨. 전면전보다는 베네수엘라식 내부 압박 가능성이 높으나, 쿠바의 난민 유출 카드와 미중 간 안보 갈등 확대가 변수임.",
+      "investment_implication": "AI 해석: 쿠바 공습 자체는 현재 포트폴리오 보유 종목의 실적이나 수급을 직접 훼손하는 요인은 아니나, 2027년 1월 초 미 의회 회기 시작 전 단기 지정학적 긴장 고조 및 미중 갈등 확산 가능성을 점검할 필요가 있음. 대쿠바 석유 공급 차단 및 관세 압박으로 직접적인 피해가 언급된 쿠바를 관심종목에 이벤트성 관찰 대상으로 추가하고, 에너지·지정학·안전자산 변동성으로의 전이 여부를 추적함.",
       "evidence_posts": [
         {
-          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
-          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-27"
+          "title": "트럼프, 결국 F35로 쿠바를 공습했다. 이유가 뭘까?",
+          "url": "https://blog.naver.com/ranto28/224534260397?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-28"
         }
       ],
-      "related_decision_codes": [
-        "005930",
-        "000660"
-      ]
+      "related_decision_codes": []
     }
   ],
   "portfolio_decisions": [
@@ -29,7 +26,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -41,7 +38,7 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 한화오션과 관련된 신규 근거가 없어 기존 LNG 수송선 및 특수선/MRO 수주 논지에 따라 1.5% 비중을 유지함.",
+      "change_reason": "이번 쿠바 공습 관련 글에서 한화오션과 연결된 신규 직접 근거가 없어 기존 LNG 수송선 및 특수선/MRO 수주 논지에 따라 1.5% 비중을 유지함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "글로벌 지정학 위기 및 미 알래스카 LNG 해상 인프라 수주 가능성 장기 보존.",
@@ -53,10 +50,11 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
-      "issuer_id": "KR:042660",
+      "issuer_id": "KRX:042660",
       "theme_ids": [
-        "lng_shipping",
-        "defense_mro"
+        "shipbuilding",
+        "defense",
+        "lng"
       ],
       "country_code": "KR",
       "quality_components": {
@@ -65,7 +63,7 @@
         "catalyst": 0.5,
         "confirmation": 0.5,
         "invalidation": 0.6,
-        "recency": 0.2
+        "recency": 0.3
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -84,7 +82,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
@@ -106,7 +104,7 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글의 미국 MATCH법 통과 및 중국 희토류 수출통제 검토는 반도체 장비 공급망 전반의 간접 리스크이나, 삼성전자에 대한 직접적 수급·실적 훼손이 아직 확인되지 않아 기존 1.5% 비중을 유지함.",
+      "change_reason": "이번 글에서 삼성전자와 관련된 신규 근거가 없어 기존 1.5% 비중을 유지함.",
       "allocation_role": "core",
       "source_scope": "previous_decision",
       "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
@@ -117,24 +115,23 @@
         "낸드 가격 하락 사이클 진입 및 중국 YMTC 추격",
         "외국인 수급 유출입에 따른 변동성"
       ],
-      "linked_insight_ids": [
-        "INSIGHT-20261228-1"
-      ],
+      "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d440cb53229e025ace44361f",
-      "issuer_id": "KR:005930",
+      "issuer_id": "KRX:005930",
       "theme_ids": [
-        "semiconductor_memory",
-        "us_china_export_controls"
+        "semiconductor",
+        "memory",
+        "foundry"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
+        "explicitness": 0.7,
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.6,
-        "invalidation": 0.6,
-        "recency": 0.7
+        "invalidation": 0.7,
+        "recency": 0.8
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -153,7 +150,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
@@ -175,7 +172,7 @@
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글의 MATCH법 및 중국 희토류 통제 이슈는 반도체 장비 공급망 전반의 모니터링 변수이나, CAPEX 절감 및 HBM 주도권이라는 기존 핵심 논지를 바꿀 직접 근거가 없어 5.0% 비중을 유지함.",
+      "change_reason": "이번 글에서 SK하이닉스와 관련된 신규 근거가 없어 CAPEX 절감 및 HBM 주도권 논지에 따라 기존 5.0% 비중을 유지함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "대규모 설비투자 축소로 리스크 관리 역량 입증 및 독보적 HBM/DRAM 지배력 유효.",
@@ -186,25 +183,23 @@
         "미국 MATCH법 시행 및 중국의 희토류·반도체 장비 맞대응에 따른 핵심 장비 수급 불확실성",
         "엔비디아 신용등급 강등 및 AI 데이터센터 사업자 자금조달 위축에 따른 전방 수요 둔화 가능성"
       ],
-      "linked_insight_ids": [
-        "INSIGHT-20261228-1"
-      ],
+      "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
-      "issuer_id": "KR:000660",
+      "issuer_id": "KRX:000660",
       "theme_ids": [
-        "semiconductor_memory",
-        "hbm_ai",
-        "us_china_export_controls"
+        "semiconductor",
+        "hbm",
+        "dram"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
-        "causality": 0.6,
+        "explicitness": 0.7,
+        "causality": 0.7,
         "catalyst": 0.6,
-        "confirmation": 0.6,
-        "invalidation": 0.6,
-        "recency": 0.7
+        "confirmation": 0.7,
+        "invalidation": 0.7,
+        "recency": 0.8
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -223,13 +218,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 2차전지 산업 관련 신규 근거가 없으며, 글로벌 무역 규제 수혜 및 메이저 셀 업체 과점 논지가 유지되므로 기존 5.0% 비중을 유지함.",
+      "change_reason": "이번 글에서 2차전지 산업 관련 신규 근거가 없어 기존 5.0% 비중을 변경하지 않고 보유함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
@@ -241,19 +236,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
-      "issuer_id": "KR:305720",
+      "issuer_id": "KRX:305720",
       "theme_ids": [
-        "secondary_battery",
+        "battery",
         "ess"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.5,
         "causality": 0.6,
-        "catalyst": 0.5,
+        "catalyst": 0.4,
         "confirmation": 0.5,
         "invalidation": 0.6,
-        "recency": 0.1
+        "recency": 0.2
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -272,7 +267,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
           "title": "한국은행 적립금을 서민금융 지원에 활용한다고?",
@@ -308,19 +303,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
-      "issuer_id": "KR:091170",
+      "issuer_id": "KRX:091170",
       "theme_ids": [
-        "kr_banks",
-        "rates_dividend"
+        "banking",
+        "dividend"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.5,
+        "explicitness": 0.6,
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.6,
         "invalidation": 0.6,
-        "recency": 0.6
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -339,7 +334,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
@@ -358,18 +353,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_2a0301e7cc713d74708d03be",
-      "issuer_id": "KR:233160",
+      "issuer_id": "KRX:233160",
       "theme_ids": [
-        "silver_ai_datacenter"
+        "silver",
+        "ai_datacenter"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.5,
         "causality": 0.6,
-        "catalyst": 0.5,
+        "catalyst": 0.4,
         "confirmation": 0.5,
-        "invalidation": 0.6,
-        "recency": 0.1
+        "invalidation": 0.5,
+        "recency": 0.2
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -388,7 +384,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -425,16 +421,17 @@
       "issuer_id": "US:IEF",
       "theme_ids": [
         "us_treasury",
-        "liquidity_policy"
+        "rates",
+        "defensive"
       ],
       "country_code": "US",
       "quality_components": {
         "explicitness": 0.9,
-        "causality": 0.7,
-        "catalyst": 0.6,
+        "causality": 0.8,
+        "catalyst": 0.7,
         "confirmation": 0.8,
-        "invalidation": 0.6,
-        "recency": 0.5
+        "invalidation": 0.7,
+        "recency": 0.6
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -448,165 +445,42 @@
   ],
   "watchlist": [
     {
-      "name": "반도체 장비",
+      "name": "쿠바",
       "code": "",
       "market": "GLOBAL",
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-28",
+      "decision_date": "2026-12-29",
       "evidence_posts": [
         {
-          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
-          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-27"
+          "title": "트럼프, 결국 F35로 쿠바를 공습했다. 이유가 뭘까?",
+          "url": "https://blog.naver.com/ranto28/224534260397?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-28"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-28",
-      "latest_evidence_date": "2026-12-27",
+      "watchlist_entry_date": "2026-12-29",
+      "latest_evidence_date": "2026-12-28",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 미국의 MATCH법 통과(동맹국 수출통제 기준 통일 및 AS·원격지원 규제 포함, 2027년 5월 말~6월 초 시행 준비 예정)와 중국의 희토류 포함 외국산 반도체 장비 수출통제 검토로 양방향 규제 리스크에 직면함. 2027년 7월 10일 휴전 만료 전까지 일본·네덜란드의 동참 여부 및 실제 매출 타격을 관찰함.",
+      "observation_reason": "AI 해석: 미국의 쿠바 F-35 공습과 베네수엘라 마두로 체포·대쿠바 석유 공급국 추가 관세 행정명령으로 쿠바가 극심한 에너지난 및 전력망 붕괴 피해를 입고 있음. 2027년 1월 3일 미 의회의 군사작전 예산 통제 개시 전 트럼프 행정부의 추가 압박, 중국 감청시설(CDAA)을 둘러싼 미중 안보 갈등 확산 여부, 난민 유출 및 지정학적 확전 가능성을 관찰함.",
       "linked_signal_ids": [
-        "sig_5777b6a0809afad31c99012d6e03536ece082376dfe26abcc62f86f23e728163"
+        "sig_b5fee296a07c96256bf33205ac0d48562b93ce7dbf15b80c986a8d4483721213"
       ],
-      "thesis_id": "thesis_b2fe3b7dbfe82bd00417ed2d",
-      "watchlist_kind": "structural",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_5777b6a0809afad31c99012d6e03536ece082376dfe26abcc62f86f23e728163"
-      ],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-27",
-      "expires_on": "2027-06-11",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "포드자동차",
-      "code": "F",
-      "market": "US",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-28",
-      "evidence_posts": [
-        {
-          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
-          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-27"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-28",
-      "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 2025년 4월 중국의 희토류 수출허가제 이후 5월 시카고 공장에서 네오디뮴 자석 부족으로 익스플로러 생산이 일주일간 중단된 사례로 언급됨. 중국의 희토류 전면 수출금지 재점화 시 미국 완성차 제조업의 공급망 취약성 및 재고 대응력을 관찰함.",
-      "linked_signal_ids": [
-        "sig_b743f849a249f51b18893241bab97e5b53986ec19ff720bb749fbba3eb29d8c5"
-      ],
-      "thesis_id": "thesis_cc5344d3309001aead79ba43",
+      "thesis_id": "thesis_8b533ae7a450acd50e6ffc83",
       "watchlist_kind": "event",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_b743f849a249f51b18893241bab97e5b53986ec19ff720bb749fbba3eb29d8c5"
+        "sig_b5fee296a07c96256bf33205ac0d48562b93ce7dbf15b80c986a8d4483721213"
       ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-27",
-      "expires_on": "2027-01-22",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "ASML",
-      "code": "ASML",
-      "market": "US",
-      "asset_type": "stock",
-      "decision_actor": "AI",
-      "basis": "종목 분석",
-      "decision_date": "2026-12-28",
-      "evidence_posts": [
-        {
-          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
-          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-27"
-        },
-        {
-          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
-          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-22"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-24",
-      "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 4,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "source_named_security",
-      "observation_reason": "AI 해석: 미국의 MATCH법 통과에 따른 동맹국 수출규제·AS 통제 대상인 데다, 중국이 중국산 희토류가 포함된 외국산 반도체 제조장비 수출통제를 검토하면서 자기부상 기술을 사용하는 노광장비가 미중 양측의 규제 리스크에 노출될 가능성을 관찰함.",
-      "linked_signal_ids": [
-        "sig_11aba3c70ff01f0d456cbd627582b350da2563f0adc1a0c0aa395ec4fc4a730b"
-      ],
-      "thesis_id": "thesis_5054a0b81a30c77d5b2600a1",
-      "watchlist_kind": "structural",
-      "provenance_status": "verified",
-      "origin_signal_type": "MER_THESIS",
-      "origin_signal_ids": [
-        "sig_11aba3c70ff01f0d456cbd627582b350da2563f0adc1a0c0aa395ec4fc4a730b"
-      ],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-27",
-      "expires_on": "2027-06-11",
-      "archived_date": null,
-      "archive_reason": null
-    },
-    {
-      "name": "희토류",
-      "code": "",
-      "market": "GLOBAL",
-      "asset_type": "sector",
-      "decision_actor": "AI",
-      "basis": "섹터 분석",
-      "decision_date": "2026-12-28",
-      "evidence_posts": [
-        {
-          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
-          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-27"
-        }
-      ],
-      "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-28",
-      "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 0,
-      "portfolio_entry_date": null,
-      "watchlist_closed_date": null,
-      "status": "관심",
-      "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 중국이 희토류 채굴 60%, 분리·정제 91%, 고성능 영구자석 94%를 장악한 상황에서 전면 수출금지 카드를 검토 중임. 미국의 희토류 공급망 독립 속도와 중국의 반도체 장비 독립 속도 간 경쟁 구도를 관찰함.",
-      "linked_signal_ids": [
-        "sig_34d64c7ea570b345d583f97a47f4787eaecba21a3db70547b3e16886444a67e8"
-      ],
-      "thesis_id": "thesis_fdededa807a90563819844a3",
-      "watchlist_kind": "structural",
-      "provenance_status": "legacy_unvalidated",
-      "origin_signal_type": "LEGACY_UNVALIDATED",
-      "origin_signal_ids": [],
-      "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-27",
-      "expires_on": "2027-06-11",
+      "latest_material_signal_date": "2026-12-28",
+      "expires_on": "2027-01-25",
       "archived_date": null,
       "archive_reason": null
     }

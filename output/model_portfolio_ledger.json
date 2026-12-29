@@ -4,10 +4,10 @@
   "inception_date": "2026-07-14",
   "base_currency": "KRW",
   "starting_value": 100.0,
-  "cash": 64.77038530595104,
+  "cash": 64.28400021721815,
   "realized_pnl": -0.06555753381231894,
   "dividend_income": 0.18095771361399446,
-  "cumulative_costs": 0.22201461035714373,
+  "cumulative_costs": 0.22346940125066186,
   "positions": [
     {
       "key": "stock:KR:005930",
@@ -54,8 +54,8 @@
       "code": "000660",
       "market": "KR",
       "asset_type": "stock",
-      "quantity": 3.772234139636615e-06,
-      "average_cost": 1713902.3212300492,
+      "quantity": 4.199862268242764e-06,
+      "average_cost": 1655203.3121285918,
       "decision_actor": "AI",
       "opened_date": "2026-07-16",
       "episode_realized_pnl": 0.0,
@@ -1236,6 +1236,21 @@
       "target_weight": 7.0,
       "drift_bps_before": 71.05147942875432,
       "reason": "연준의 단기 유동성 관리(RMP) 속 고금리 유지 기조로 순이자마진(NIM) 방어력 및 배당 매력이 보존되어 기존 7% 비중 보유. / 결정론적 슬리브·변동성·상한 정책 적용"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "추가 매수",
+      "key": "stock:KR:000660",
+      "name": "SK하이닉스",
+      "decision_actor": "AI",
+      "price": 1134000.0,
+      "quantity": 4.2762812860614907e-07,
+      "value": 0.484930297839373,
+      "trade_cost": 0.0014547908935181192,
+      "realized_pnl": 0.0,
+      "target_weight": 5.0,
+      "drift_bps_before": 50.91663886718241,
+      "reason": "이번 글에서 SK하이닉스와 관련된 신규 근거가 없어 CAPEX 절감 및 HBM 주도권 논지에 따라 기존 5.0% 비중을 유지함. / 결정론적 슬리브·변동성·상한 정책 적용"
     }
   ],
   "corporate_events": [
@@ -1339,7 +1354,7 @@
     }
   ],
   "corporate_action_state": {
-    "last_checked_date": "2026-12-28",
+    "last_checked_date": "2026-12-29",
     "last_applied_date": "2026-12-18"
   },
   "snapshots": [
@@ -3135,6 +3150,17 @@
       "realized_pnl": -0.06555753,
       "dividend_income": 0.18095771,
       "cumulative_costs": 0.22201461
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "closing",
+      "cash": 64.28400022,
+      "invested_value": 30.96887603,
+      "total_value": 95.25287624,
+      "return_pct": -4.74712376,
+      "realized_pnl": -0.06555753,
+      "dividend_income": 0.18095771,
+      "cumulative_costs": 0.2234694
     }
   ],
   "legacy_epochs": [
