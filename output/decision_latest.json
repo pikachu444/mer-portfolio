@@ -1,17 +1,31 @@
 {
-  "analysis_date": "2026-12-29",
+  "analysis_date": "2026-12-30",
   "run_type": "regular",
   "insights": [
     {
-      "id": "INSIGHT-20261229-1",
-      "title": "미국의 쿠바 F-35 공습과 2027년 초 미 의회 예산 통제 전 지정학적 압박",
-      "summary": "미국이 2026년 12월 28일 F-35 전투기와 정밀유도폭탄 32발로 쿠바 아바나의 드론 창고와 해군 조선소 등 군사시설을 공습함. 앞서 2026년 1월 베네수엘라 마두로 체포와 쿠바 석유 공급국에 대한 추가 관세 행정명령 서명으로 쿠바는 에너지난과 전력망 붕괴(3월 16일)를 겪고 있음. 쿠바 내 중국 감청시설(CDAA) 4곳이 플로리다주 미군 사령부 및 우주발사장을 위협하는 점과, 2027년 1월 3일 민주당 주도 상·하원의 군사작전 예산 통제 개시 전이라는 시점이 공습의 배경으로 제시됨. 전면전보다는 베네수엘라식 내부 압박 가능성이 높으나, 쿠바의 난민 유출 카드와 미중 간 안보 갈등 확대가 변수임.",
-      "investment_implication": "AI 해석: 쿠바 공습 자체는 현재 포트폴리오 보유 종목의 실적이나 수급을 직접 훼손하는 요인은 아니나, 2027년 1월 초 미 의회 회기 시작 전 단기 지정학적 긴장 고조 및 미중 갈등 확산 가능성을 점검할 필요가 있음. 대쿠바 석유 공급 차단 및 관세 압박으로 직접적인 피해가 언급된 쿠바를 관심종목에 이벤트성 관찰 대상으로 추가하고, 에너지·지정학·안전자산 변동성으로의 전이 여부를 추적함.",
+      "id": "INSIGHT-20261230-1",
+      "title": "미래대응기금 자산 운용 개시와 국내 주식·채권 시장의 중장기 수급 양면성",
+      "summary": "미래대응기금이 2026년 12월 23일 자산 운용을 개시함. 총 39.4조 원의 재원 중 채권 61.9%(24조 원), 주식 15.2%(6조 원), 단기자산 22.9%로 배분됨. 2027년까지 추가세수 등으로 여유자금이 129.2조 원까지 확대될 전망이며, 이에 따라 약 20조 원 규모의 주식을 보유할 수 있는 대형 기관투자자가 신설됨. 정부는 2027년 하반기 OCIO를 선정할 계획임. 다만 메르는 해당 기금이 장기 적립이 아닌 결국 소비용 자금이라는 점을 지적하며, 2028년 이후에는 기존 유입 자금이 매도세로 전환될 리스크가 있다고 평가함.",
+      "investment_implication": "AI 해석: 단기 및 2027년까지는 미래대응기금의 채권 24조 원·주식 6조 원 신규 배분과 추가세수 유입에 따른 기관 수급 개선이 국내 주식 및 채권 시장에 우호적으로 작용할 수 있음. 그러나 2028년 이후 기금 소진 및 매도 전환 가능성을 감안해 구조적 관찰 대상으로 관심종목에 추가하고, OCIO 선정 일정과 실제 집행 추이를 모니터링함.",
       "evidence_posts": [
         {
-          "title": "트럼프, 결국 F35로 쿠바를 공습했다. 이유가 뭘까?",
-          "url": "https://blog.naver.com/ranto28/224534260397?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-28"
+          "title": "미래대응기금이 실제로 돈을 굴리기 시작했다. 의미는?",
+          "url": "https://blog.naver.com/ranto28/224533411651?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-29"
+        }
+      ],
+      "related_decision_codes": []
+    },
+    {
+      "id": "INSIGHT-20261230-2",
+      "title": "효성그룹 조석래 명예회장 사망 사건 수사 확대에 따른 경영·지배구조 리스크",
+      "summary": "효성그룹 조석래 명예회장의 사망(2년 9개월 전)과 관련해 경찰이 살인 및 마약류관리법 위반 혐의로 수사를 진행 중임. 당초 업무상과실치사 혐의였으나 검찰 자문의의 감정 이후 살인 혐의로 죄명이 변경되었으며, 경기남부경찰청 반부패·경제범죄수사대가 골프장 관련 기업 비리 내사 중 입수한 첩보를 토대로 연명의료 중단 과정의 TPN 공급 중단 적절성과 약물 과다 투여 여부 등을 조사하고 있음.",
+      "investment_implication": "AI 해석: 현재 포트폴리오 보유 종목과는 직접 관련이 없으나, 효성그룹 전반의 사법·경영 리스크 및 지배구조 불확실성으로 번질 수 있어 단순 언급 및 이벤트성 관찰 대상으로 관심종목에 기록함.",
+      "evidence_posts": [
+        {
+          "title": "효성그룹 조석래 회장의 죽음의 미스테리 A/S (feat. TPN) ",
+          "url": "https://blog.naver.com/ranto28/224535024035?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-29"
         }
       ],
       "related_decision_codes": []
@@ -26,7 +40,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -38,7 +52,7 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 쿠바 공습 관련 글에서 한화오션과 연결된 신규 직접 근거가 없어 기존 LNG 수송선 및 특수선/MRO 수주 논지에 따라 1.5% 비중을 유지함.",
+      "change_reason": "이번 미래대응기금 및 효성그룹 관련 글에서 한화오션과 연결된 신규 직접 근거가 없어 기존 LNG 수송선 및 특수선/MRO 수주 논지에 따라 1.5% 비중을 유지함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "글로벌 지정학 위기 및 미 알래스카 LNG 해상 인프라 수주 가능성 장기 보존.",
@@ -50,15 +64,14 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
-      "issuer_id": "KRX:042660",
+      "issuer_id": "KR_042660",
       "theme_ids": [
-        "shipbuilding",
-        "defense",
-        "lng"
+        "lng_infrastructure",
+        "defense_mro"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
+        "explicitness": 0.5,
         "causality": 0.6,
         "catalyst": 0.5,
         "confirmation": 0.5,
@@ -82,7 +95,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
@@ -104,7 +117,7 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 삼성전자와 관련된 신규 근거가 없어 기존 1.5% 비중을 유지함.",
+      "change_reason": "이번 글에서 삼성전자 개별 펀더멘털과 관련된 신규 근거가 없어 기존 1.5% 비중을 유지함.",
       "allocation_role": "core",
       "source_scope": "previous_decision",
       "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
@@ -118,20 +131,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d440cb53229e025ace44361f",
-      "issuer_id": "KRX:005930",
+      "issuer_id": "KR_005930",
       "theme_ids": [
         "semiconductor",
-        "memory",
-        "foundry"
+        "memory_dram"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.7,
-        "causality": 0.6,
-        "catalyst": 0.5,
+        "explicitness": 0.6,
+        "causality": 0.7,
+        "catalyst": 0.6,
         "confirmation": 0.6,
-        "invalidation": 0.7,
-        "recency": 0.8
+        "invalidation": 0.6,
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -150,7 +162,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
@@ -186,20 +198,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f71c12c78b2b0afd880b57f8",
-      "issuer_id": "KRX:000660",
+      "issuer_id": "KR_000660",
       "theme_ids": [
         "semiconductor",
-        "hbm",
-        "dram"
+        "hbm"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.7,
         "causality": 0.7,
         "catalyst": 0.6,
-        "confirmation": 0.7,
-        "invalidation": 0.7,
-        "recency": 0.8
+        "confirmation": 0.6,
+        "invalidation": 0.6,
+        "recency": 0.7
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -218,7 +229,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
@@ -236,19 +247,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
-      "issuer_id": "KRX:305720",
+      "issuer_id": "KR_305720",
       "theme_ids": [
-        "battery",
+        "ev_battery",
         "ess"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.5,
         "causality": 0.6,
-        "catalyst": 0.4,
+        "catalyst": 0.5,
         "confirmation": 0.5,
         "invalidation": 0.6,
-        "recency": 0.2
+        "recency": 0.3
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -267,7 +278,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
           "title": "한국은행 적립금을 서민금융 지원에 활용한다고?",
@@ -303,9 +314,9 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
-      "issuer_id": "KRX:091170",
+      "issuer_id": "KR_091170",
       "theme_ids": [
-        "banking",
+        "kr_banks",
         "dividend"
       ],
       "country_code": "KR",
@@ -327,14 +338,14 @@
       "policy_change_reason": null
     },
     {
-      "name": "KODEX 은선물(H)",
+      "name": "KODEX 은선물(H) ",
       "code": "233160",
       "market": "KR",
       "asset_type": "etf",
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
@@ -353,7 +364,7 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_2a0301e7cc713d74708d03be",
-      "issuer_id": "KRX:233160",
+      "issuer_id": "KR_233160",
       "theme_ids": [
         "silver",
         "ai_datacenter"
@@ -362,10 +373,10 @@
       "quality_components": {
         "explicitness": 0.5,
         "causality": 0.6,
-        "catalyst": 0.4,
+        "catalyst": 0.5,
         "confirmation": 0.5,
-        "invalidation": 0.5,
-        "recency": 0.2
+        "invalidation": 0.6,
+        "recency": 0.3
       },
       "provenance_status": "legacy_unvalidated",
       "origin_signal_type": "LEGACY_UNVALIDATED",
@@ -384,7 +395,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -418,19 +429,18 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
-      "issuer_id": "US:IEF",
+      "issuer_id": "US_IEF",
       "theme_ids": [
         "us_treasury",
-        "rates",
-        "defensive"
+        "rates"
       ],
       "country_code": "US",
       "quality_components": {
         "explicitness": 0.9,
-        "causality": 0.8,
-        "catalyst": 0.7,
+        "causality": 0.7,
+        "catalyst": 0.6,
         "confirmation": 0.8,
-        "invalidation": 0.7,
+        "invalidation": 0.5,
         "recency": 0.6
       },
       "provenance_status": "legacy_unvalidated",
@@ -445,42 +455,80 @@
   ],
   "watchlist": [
     {
-      "name": "쿠바",
+      "name": "국내 주식 및 채권 시장",
       "code": "",
-      "market": "GLOBAL",
+      "market": "KR",
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-29",
+      "decision_date": "2026-12-30",
       "evidence_posts": [
         {
-          "title": "트럼프, 결국 F35로 쿠바를 공습했다. 이유가 뭘까?",
-          "url": "https://blog.naver.com/ranto28/224534260397?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-28"
+          "title": "미래대응기금이 실제로 돈을 굴리기 시작했다. 의미는?",
+          "url": "https://blog.naver.com/ranto28/224533411651?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-29"
         }
       ],
       "source_mentioned": true,
-      "watchlist_entry_date": "2026-12-29",
-      "latest_evidence_date": "2026-12-28",
+      "watchlist_entry_date": "2026-12-30",
+      "latest_evidence_date": "2026-12-29",
       "watchlist_duration_days": 0,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 미국의 쿠바 F-35 공습과 베네수엘라 마두로 체포·대쿠바 석유 공급국 추가 관세 행정명령으로 쿠바가 극심한 에너지난 및 전력망 붕괴 피해를 입고 있음. 2027년 1월 3일 미 의회의 군사작전 예산 통제 개시 전 트럼프 행정부의 추가 압박, 중국 감청시설(CDAA)을 둘러싼 미중 안보 갈등 확산 여부, 난민 유출 및 지정학적 확전 가능성을 관찰함.",
+      "observation_reason": "AI 해석: 미래대응기금의 자산 운용 개시(총 39.4조 원 중 채권 61.9%, 주식 15.2%, 단기자산 22.9%)로 국내 채권 24조 원·주식 6조 원 규모의 신규 수급이 발생함. 2027년까지 여유자금이 129.2조 원까지 확대될 전망이나, 메르가 지적한 바와 같이 소비용 자금 성격에 따라 2028년 이후 매도세로 전환될 리스크도 함께 관찰함.",
       "linked_signal_ids": [
-        "sig_b5fee296a07c96256bf33205ac0d48562b93ce7dbf15b80c986a8d4483721213"
+        "sig_998a3b25a82f4fb8507934a72d8849f870a92df743b342c39e4797b6b0944a0f"
       ],
-      "thesis_id": "thesis_8b533ae7a450acd50e6ffc83",
-      "watchlist_kind": "event",
+      "thesis_id": "thesis_1dbc40c101ab9913fe1b5fad",
+      "watchlist_kind": "structural",
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
       "origin_signal_ids": [
-        "sig_b5fee296a07c96256bf33205ac0d48562b93ce7dbf15b80c986a8d4483721213"
+        "sig_998a3b25a82f4fb8507934a72d8849f870a92df743b342c39e4797b6b0944a0f"
       ],
       "lifecycle_status": "active",
-      "latest_material_signal_date": "2026-12-28",
-      "expires_on": "2027-01-25",
+      "latest_material_signal_date": "2026-12-29",
+      "expires_on": "2027-06-15",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "효성그룹",
+      "code": "",
+      "market": "KR",
+      "asset_type": "sector",
+      "decision_actor": "AI",
+      "basis": "섹터 분석",
+      "decision_date": "2026-12-30",
+      "evidence_posts": [
+        {
+          "title": "효성그룹 조석래 회장의 죽음의 미스테리 A/S (feat. TPN) ",
+          "url": "https://blog.naver.com/ranto28/224535024035?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-29"
+        }
+      ],
+      "source_mentioned": true,
+      "watchlist_entry_date": "2026-12-30",
+      "latest_evidence_date": "2026-12-29",
+      "watchlist_duration_days": 0,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "sector_only",
+      "observation_reason": "AI 해석: 효성그룹 조석래 명예회장 사망 당시 의료 행위에 대한 경찰의 살인 및 마약류관리법 위반 혐의 수사가 진행 중임. 향후 수사 확대가 효성그룹 전반의 경영 리스크 및 지배구조 불확실성으로 번지는지 관찰함.",
+      "linked_signal_ids": [
+        "sig_34089e61ed65302441ffa38f3857247b50ef5bcb293deeea83e4928f63c71a37"
+      ],
+      "thesis_id": "thesis_d2b7871175a82676b5c1fbd9",
+      "watchlist_kind": "event",
+      "provenance_status": "legacy_unvalidated",
+      "origin_signal_type": "LEGACY_UNVALIDATED",
+      "origin_signal_ids": [],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2026-12-29",
+      "expires_on": "2027-01-26",
       "archived_date": null,
       "archive_reason": null
     }

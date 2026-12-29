@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "github_run_id": "52414811913",
+  "github_run_id": "52621282170",
   "mode": "scheduled",
   "run_label": "scheduled",
   "configured_decision_model": "gemini-helium",
-  "completed_at": "2026-12-29T09:12:49.025898",
+  "completed_at": "2026-12-30T06:50:59.197067",
   "state_bundle_committed": true,
-  "report_path": "report_20261229.md",
+  "report_path": "report_20261230.md",
   "chart_path": "chart_latest.png",
   "no_changes": false,
   "telegram_delivery_required": true,
@@ -15,7 +15,7 @@
   "status_note": "",
   "ai_status": {
     "operator_action": "",
-    "last_decision_date": "2026-12-29",
+    "last_decision_date": "2026-12-30",
     "decision_age_days": 0,
     "decision_stale": false,
     "waiting_posts": 0
