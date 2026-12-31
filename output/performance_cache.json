@@ -1,39 +1,39 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "epoch_id": "clean-v4-2026-07-14",
   "inception_date": "2026-07-14",
   "legacy_epoch_count": 1,
-  "portfolio_return_krw": -3.89949011,
+  "portfolio_return_krw": -4.02605931,
   "cash": 64.31067174,
   "realized_pnl": -0.06555753,
   "dividend_income": 0.2076292364051324,
   "cumulative_costs": 0.22346940125066186,
-  "actual_cash_weight": 66.92021906399066,
+  "actual_cash_weight": 67.00847258916487,
   "risk_metrics": {
-    "total_return": -0.03899490110000059,
-    "annualized_volatility": 0.06995436965847664,
-    "sharpe": -0.8332843259941158,
-    "sortino": -1.0944436677608096,
+    "total_return": -0.04026059310000052,
+    "annualized_volatility": 0.06975609637583692,
+    "sharpe": -0.8592811877671279,
+    "sortino": -1.128267821044165,
     "max_drawdown": -0.07082896199723066,
-    "benchmark_return": -0.17691092649098517,
-    "excess_return": 0.13791602539098458,
-    "information_ratio": 0.6072772072281645
+    "benchmark_return": -0.17691095889566366,
+    "excess_return": 0.13665036579566314,
+    "information_ratio": 0.5990271036085374
   },
   "benchmark": {
     "policy": "KOSPI200 TR 및 S&P500 TR(KRW) 비교 벤치마크",
     "status": "ok",
     "period_returns": [
       0.0,
-      0.03223644670474801,
-      -0.03429442618111128,
-      -0.012738906832108876,
-      0.0036407413112852227,
-      0.01823787353224038,
+      0.03223644439370921,
+      -0.03429442392993559,
+      -0.012738907708359337,
+      0.003640669403354946,
+      0.018237908865466945,
       -0.03608779961252567,
       0.0,
       0.0,
-      0.015316957364075456,
-      -0.06715425242139911,
+      0.015316993755006392,
+      -0.06715428737466977,
       -0.0349832379957592,
       -0.018999463637155767,
       0.1292008476974814,
@@ -187,6 +187,7 @@
       -0.010217930978238532,
       0.014610890410536592,
       -0.008904713189885394,
+      0.0,
       0.0
     ]
   },
@@ -205,7 +206,7 @@
       "target_weight": 1.5,
       "current_price": 176100.0,
       "return_pct_krw": -31.01246359154365,
-      "actual_weight": 1.078868098518245
+      "actual_weight": 1.0802908959335384
     },
     {
       "key": "stock:KR:042660",
@@ -221,7 +222,7 @@
       "target_weight": 1.5,
       "current_price": 52900.0,
       "return_pct_krw": -33.068813862979596,
-      "actual_weight": 1.046709670739403
+      "actual_weight": 1.0480900580324706
     },
     {
       "key": "etf:KR:305720",
@@ -237,7 +238,7 @@
       "target_weight": 5.0,
       "current_price": 14030.0,
       "return_pct_krw": 2.105357537435415,
-      "actual_weight": 5.449727473512947
+      "actual_weight": 5.456914504229693
     },
     {
       "key": "stock:KR:000660",
@@ -253,7 +254,7 @@
       "target_weight": 5.0,
       "current_price": 1124000.0,
       "return_pct_krw": -32.092934338408504,
-      "actual_weight": 4.912195778122861
+      "actual_weight": 4.918673918931851
     },
     {
       "key": "etf:KR:091170",
@@ -269,7 +270,7 @@
       "target_weight": 7.0,
       "current_price": 13765.0,
       "return_pct_krw": -14.235998712526932,
-      "actual_weight": 7.346745443218379
+      "actual_weight": 7.356434236910384
     },
     {
       "key": "etf:KR:233160",
@@ -285,7 +286,7 @@
       "target_weight": 3.0,
       "current_price": 5565.0,
       "return_pct_krw": -14.52884470619743,
-      "actual_weight": 3.390730503203497
+      "actual_weight": 3.3952021551158484
     },
     {
       "key": "etf:US:IEF",
@@ -299,9 +300,9 @@
       "opened_date": "2026-10-09",
       "episode_realized_pnl": 0.0027295270803558156,
       "target_weight": 10.0,
-      "current_price": 120863.6620009644,
-      "return_pct_krw": 0.32816998133551323,
-      "actual_weight": 9.854803967745113
+      "current_price": 119248.3734666137,
+      "return_pct_krw": -1.0126709294913105,
+      "actual_weight": 9.735921639041576
     }
   ],
   "closed_positions": [
@@ -1254,6 +1255,10 @@
     {
       "date": "2026-12-31",
       "avg_return_krw": -3.89949011
+    },
+    {
+      "date": "2027-01-01",
+      "avg_return_krw": -4.02605931
     }
   ]
 }
