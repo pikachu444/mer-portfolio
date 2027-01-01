@@ -9,7 +9,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "알래스카 LNG 프로젝트에 대해 알아보자",
@@ -21,7 +21,7 @@
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 이트륨(희토류) 수출통제 관련 글에서 한화오션과 연결된 신규 직접 근거가 없어 기존 LNG 수송선 및 특수선/MRO 수주 논지에 따라 1.5% 비중을 유지함.",
+      "change_reason": "이번 분석 대상 글들에서 한화오션의 펀더멘털을 바꿀 신규 직접 근거가 없어 기존 1.5% 비중을 유지함.",
       "source_scope": "previous_decision",
       "investment_rationale": "글로벌 지정학 위기 및 미 알래스카 LNG 해상 인프라 수주 가능성 장기 보존.",
       "current_entry_reason": "특수선/MRO 경쟁력에 기반한 새틀라이트 성장 포지션 지지.",
@@ -40,18 +40,18 @@
       ],
       "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
       "linked_signal_ids": [],
-      "issuer_id": "KRX:042660",
+      "issuer_id": "KR_042660",
       "theme_ids": [
-        "lng_shipbuilding",
-        "defense_mro"
+        "lng_infrastructure",
+        "defense_shipbuilding"
       ],
       "country_code": "KR",
       "quality_components": {
         "explicitness": 0.6,
-        "causality": 0.7,
-        "catalyst": 0.6,
-        "confirmation": 0.6,
-        "invalidation": 0.7,
+        "causality": 0.6,
+        "catalyst": 0.5,
+        "confirmation": 0.5,
+        "invalidation": 0.6,
         "recency": 0.3
       },
       "decision_model_id": "gemini-helium",
@@ -67,9 +67,14 @@
       "asset_type": "stock",
       "decision_actor": "AI",
       "action": "보유",
-      "basis": "이전 판단 유지",
-      "decision_date": "2026-12-31",
+      "basis": "종목 분석",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
+        {
+          "title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+          "url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+          "published_date": "2027-01-01"
+        },
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
           "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
@@ -79,31 +84,27 @@
           "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
           "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-22"
-        },
-        {
-          "title": "이번주 국장에 체크해야 할 한가지가 있다면?",
-          "url": "https://blog.naver.com/ranto28/224514578748?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-13"
         }
       ],
-      "source_mentioned": false,
+      "source_mentioned": true,
       "previous_weight": 1.5,
       "proposed_weight": 1.5,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 삼성전자 개별 펀더멘털을 바꿀 직접 근거는 없어 기존 1.5% 비중을 유지하되, 산화이트륨(반도체 식각 장비 코팅 소모품) 역외 가격 급등 및 일본산 소재 조달 차질 가능성을 리스크로 추가 반영함.",
+      "change_reason": "신규 글(2027-01-01)에서 SK하이닉스의 공격적 노광장비 증설과 대비되는 보수적 전략으로 언급되었으나 비중을 변경할 직접 실적·수급 근거는 없어 1.5%를 유지함.",
       "allocation_role": "core",
-      "source_scope": "previous_decision",
-      "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성 보유.",
+      "source_scope": "source_named_security",
+      "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성, 상대적으로 보수적인 설비투자 기조에 따른 리스크 관리 역량 보유.",
       "current_entry_reason": "국내 테크 코어 포지션으로서 밸류에이션 하단 지지 매력 유효.",
       "key_risks": [
         "대중 반도체 장비 통제 장기화 및 시안 공장 연례 허가 범위 제한 리스크",
         "미국 MATCH법 시행 및 중국의 희토류·반도체 장비 맞대응에 따른 노광장비 수급·유지보수 불확실성",
         "중국의 이트륨 수출통제 장기화에 따른 반도체 식각 장비 코팅용 소모품 가격 급등 및 일본산 부품·소재 수급 차질 가능성",
         "낸드 가격 하락 사이클 진입 및 중국 YMTC 추격",
-        "외국인 수급 유출입에 따른 변동성"
+        "경쟁사(SK하이닉스)의 공격적 증설 성공 시 시장 점유율 열위 가능성"
       ],
       "linked_insight_ids": [
-        "INSIGHT-20261231-1"
+        "INSIGHT-20270102-1",
+        "INSIGHT-20270102-2"
       ],
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
@@ -112,19 +113,19 @@
       ],
       "thesis_id": "thesis_d440cb53229e025ace44361f",
       "linked_signal_ids": [],
-      "issuer_id": "KRX:005930",
+      "issuer_id": "KR_005930",
       "theme_ids": [
         "memory_semiconductor",
-        "foundry"
+        "supply_chain_geopolitics"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.7,
-        "causality": 0.75,
-        "catalyst": 0.65,
-        "confirmation": 0.7,
-        "invalidation": 0.7,
-        "recency": 0.85
+        "explicitness": 0.6,
+        "causality": 0.7,
+        "catalyst": 0.5,
+        "confirmation": 0.6,
+        "invalidation": 0.6,
+        "recency": 0.9
       },
       "decision_model_id": "gemini-helium",
       "rejected_linked_signal_ids": [],
@@ -210,13 +211,13 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 5.0,
       "proposed_weight": 5.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 2차전지 산업 관련 신규 근거가 없어 기존 5.0% 비중을 변경하지 않고 보유함.",
+      "change_reason": "이번 분석 대상 글들에서 2차전지 산업 관련 신규 근거가 없어 기존 5.0% 비중을 변경하지 않고 보유함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
@@ -228,18 +229,18 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
-      "issuer_id": "KRX:305720",
+      "issuer_id": "KR_ETF_305720",
       "theme_ids": [
-        "secondary_battery",
+        "battery",
         "ess"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
-        "causality": 0.65,
-        "catalyst": 0.55,
-        "confirmation": 0.55,
-        "invalidation": 0.65,
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.4,
+        "confirmation": 0.4,
+        "invalidation": 0.5,
         "recency": 0.2
       },
       "provenance_status": "verified",
@@ -258,7 +259,7 @@
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "한국은행 적립금을 서민금융 지원에 활용한다고?",
@@ -269,18 +270,13 @@
           "title": "금융권에 폭탄 하나가 터지나? (feat 대부업) ",
           "url": "https://blog.naver.com/ranto28/224526127229?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-22"
-        },
-        {
-          "title": "연준과 재무부의 돈풀기 합동작전이?",
-          "url": "https://blog.naver.com/ranto28/224517161047?fromRss=true&trackingCode=rss",
-          "published_date": "2026-12-15"
         }
       ],
       "source_mentioned": false,
       "previous_weight": 7.0,
       "proposed_weight": 7.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 국내 은행업과 관련된 신규 근거가 없어 기존 7.0% 비중을 변경하지 않고 보유함.",
+      "change_reason": "이번 분석 대상 글들에서 국내 은행업과 관련된 신규 근거가 없어 기존 7.0% 비중을 변경하지 않고 보유함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
@@ -294,19 +290,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
-      "issuer_id": "KRX:091170",
+      "issuer_id": "KR_ETF_091170",
       "theme_ids": [
         "kr_banks",
-        "high_dividend"
+        "rates"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.65,
-        "causality": 0.7,
-        "catalyst": 0.6,
-        "confirmation": 0.65,
-        "invalidation": 0.7,
-        "recency": 0.7
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.4,
+        "confirmation": 0.5,
+        "invalidation": 0.6,
+        "recency": 0.4
       },
       "provenance_status": "verified",
       "origin_signal_type": "AI_INFERRED",
@@ -317,20 +313,20 @@
       "rejected_linked_signal_ids": []
     },
     {
-      "name": "KODEX 은선물(H)",
+      "name": "KODEX 은선물(H) ",
       "code": "233160",
       "market": "KR",
       "asset_type": "etf",
       "decision_actor": "AI",
       "action": "보유",
       "basis": "이전 판단 유지",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [],
       "source_mentioned": false,
       "previous_weight": 3.0,
       "proposed_weight": 3.0,
       "weight_source": "AI 제안",
-      "change_reason": "이번 글에서 원자재 및 실물 은 수요 관련 신규 근거가 없어 기존 3.0% 비중을 변경하지 않고 보유함.",
+      "change_reason": "이번 분석 대상 글들에서 원자재 및 실물 은 수요 관련 신규 근거가 없어 기존 3.0% 비중을 변경하지 않고 보유함.",
       "allocation_role": "satellite",
       "source_scope": "previous_decision",
       "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
@@ -343,19 +339,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_2a0301e7cc713d74708d03be",
-      "issuer_id": "KRX:233160",
+      "issuer_id": "KR_ETF_233160",
       "theme_ids": [
         "silver",
         "ai_datacenter"
       ],
       "country_code": "KR",
       "quality_components": {
-        "explicitness": 0.6,
-        "causality": 0.65,
-        "catalyst": 0.55,
-        "confirmation": 0.55,
-        "invalidation": 0.65,
-        "recency": 0.25
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.5,
+        "confirmation": 0.4,
+        "invalidation": 0.5,
+        "recency": 0.2
       },
       "provenance_status": "verified",
       "origin_signal_type": "AI_INFERRED",
@@ -373,7 +369,7 @@
       "decision_actor": "메르",
       "action": "보유",
       "basis": "직접 발언",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "연준과 재무부의 돈풀기 합동작전이?",
@@ -395,7 +391,7 @@
       "previous_weight": 10.0,
       "proposed_weight": 10.0,
       "weight_source": "메르 직접 발언 기반",
-      "change_reason": "이번 글에서 미국국채 10년물 관련 신규 변동 근거가 없으며, 메르 직접 매수 포지션 10.0%를 유지함.",
+      "change_reason": "이번 분석 대상 글들에서 미국국채 10년물 관련 신규 변동 근거가 없으며, 메르 직접 매수 포지션 10.0%를 유지함.",
       "allocation_role": "defensive",
       "source_scope": "blogger_trade_disclosure",
       "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
@@ -407,19 +403,19 @@
       "linked_insight_ids": [],
       "linked_signal_ids": [],
       "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
-      "issuer_id": "US:IEF",
+      "issuer_id": "US_ETF_IEF",
       "theme_ids": [
         "us_treasury",
-        "defensive_rates"
+        "defensive"
       ],
       "country_code": "US",
       "quality_components": {
-        "explicitness": 0.95,
-        "causality": 0.8,
-        "catalyst": 0.7,
-        "confirmation": 0.85,
-        "invalidation": 0.7,
-        "recency": 0.65
+        "explicitness": 0.9,
+        "causality": 0.7,
+        "catalyst": 0.6,
+        "confirmation": 0.8,
+        "invalidation": 0.6,
+        "recency": 0.4
       },
       "provenance_status": "verified",
       "origin_signal_type": "MER_THESIS",
@@ -454,7 +450,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-09",
       "latest_evidence_date": "2026-07-31",
-      "watchlist_duration_days": 145,
+      "watchlist_duration_days": 146,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -495,7 +491,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-08-14",
       "latest_evidence_date": "2026-08-12",
-      "watchlist_duration_days": 140,
+      "watchlist_duration_days": 141,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -535,7 +531,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-20",
-      "watchlist_duration_days": 121,
+      "watchlist_duration_days": 122,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -588,7 +584,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-02",
       "latest_evidence_date": "2026-08-30",
-      "watchlist_duration_days": 121,
+      "watchlist_duration_days": 122,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -627,7 +623,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-07",
-      "watchlist_duration_days": 114,
+      "watchlist_duration_days": 115,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -667,7 +663,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 114,
+      "watchlist_duration_days": 115,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -707,7 +703,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-09-03",
-      "watchlist_duration_days": 114,
+      "watchlist_duration_days": 115,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -745,7 +741,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-09-21",
-      "watchlist_duration_days": 96,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -790,7 +786,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 96,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -830,7 +826,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-09-30",
       "latest_evidence_date": "2026-09-29",
-      "watchlist_duration_days": 93,
+      "watchlist_duration_days": 94,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -869,7 +865,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-27",
       "latest_evidence_date": "2026-10-08",
-      "watchlist_duration_days": 96,
+      "watchlist_duration_days": 97,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -915,7 +911,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-10",
       "latest_evidence_date": "2026-12-06",
-      "watchlist_duration_days": 22,
+      "watchlist_duration_days": 23,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -969,7 +965,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-12-19",
-      "watchlist_duration_days": 114,
+      "watchlist_duration_days": 115,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1018,7 +1014,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-14",
       "latest_evidence_date": "2026-12-17",
-      "watchlist_duration_days": 18,
+      "watchlist_duration_days": 19,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1061,7 +1057,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-14",
       "latest_evidence_date": "2026-12-14",
-      "watchlist_duration_days": 18,
+      "watchlist_duration_days": 19,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1101,7 +1097,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-15",
       "latest_evidence_date": "2026-12-14",
-      "watchlist_duration_days": 17,
+      "watchlist_duration_days": 18,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1141,7 +1137,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-15",
       "latest_evidence_date": "2026-12-14",
-      "watchlist_duration_days": 17,
+      "watchlist_duration_days": 18,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1181,7 +1177,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-16",
       "latest_evidence_date": "2026-12-15",
-      "watchlist_duration_days": 16,
+      "watchlist_duration_days": 17,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1226,7 +1222,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-19",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1267,7 +1263,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-17",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1307,7 +1303,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-17",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1347,7 +1343,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-18",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1387,7 +1383,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-12",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1427,7 +1423,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-11",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1465,7 +1461,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-11",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1506,7 +1502,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-19",
       "latest_evidence_date": "2026-12-13",
-      "watchlist_duration_days": 13,
+      "watchlist_duration_days": 14,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1546,7 +1542,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-21",
       "latest_evidence_date": "2026-12-20",
-      "watchlist_duration_days": 11,
+      "watchlist_duration_days": 12,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1586,7 +1582,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-21",
       "latest_evidence_date": "2026-12-20",
-      "watchlist_duration_days": 11,
+      "watchlist_duration_days": 12,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1626,7 +1622,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-22",
       "latest_evidence_date": "2026-12-21",
-      "watchlist_duration_days": 10,
+      "watchlist_duration_days": 11,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1666,7 +1662,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-22",
       "latest_evidence_date": "2026-12-21",
-      "watchlist_duration_days": 10,
+      "watchlist_duration_days": 11,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1704,7 +1700,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-23",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 9,
+      "watchlist_duration_days": 10,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1744,7 +1740,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-23",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 9,
+      "watchlist_duration_days": 10,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1784,7 +1780,7 @@
       "source_mentioned": false,
       "watchlist_entry_date": "2026-12-23",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 9,
+      "watchlist_duration_days": 10,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1824,7 +1820,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1864,7 +1860,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1906,7 +1902,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1944,7 +1940,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -1982,7 +1978,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2020,7 +2016,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-25",
       "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 7,
+      "watchlist_duration_days": 8,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2075,7 +2071,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-09-09",
       "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 114,
+      "watchlist_duration_days": 115,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2115,7 +2111,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-25",
       "latest_evidence_date": "2026-12-23",
-      "watchlist_duration_days": 7,
+      "watchlist_duration_days": 8,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2153,7 +2149,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-26",
       "latest_evidence_date": "2026-12-22",
-      "watchlist_duration_days": 6,
+      "watchlist_duration_days": 7,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2191,7 +2187,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-27",
       "latest_evidence_date": "2026-12-26",
-      "watchlist_duration_days": 5,
+      "watchlist_duration_days": 6,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2220,7 +2216,7 @@
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-28",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
@@ -2231,12 +2227,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-28",
       "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 4,
+      "watchlist_duration_days": 5,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 미국의 MATCH법 통과(동맹국 수출통제 기준 통일 및 AS·원격지원 규제 포함, 2027년 5월 말~6월 초 시행 준비 예정)와 중국의 희토류 포함 외국산 반도체 장비 수출통제 검토로 양방향 규제 리스크에 직면함. 2027년 7월 10일 휴전 만료 전까지 일본·네덜란드의 동참 여부 및 실제 매출 타격을 관찰함.",
+      "observation_reason": "AI 해석: 미국의 MATCH법 통과(동맹국 수출통제 기준 통일 및 AS·원격지원 규제)와 중국의 희토류 포함 외국산 반도체 장비 수출통제 검토라는 양방향 규제 리스크를 관찰함.",
       "linked_signal_ids": [
         "sig_5777b6a0809afad31c99012d6e03536ece082376dfe26abcc62f86f23e728163"
       ],
@@ -2271,7 +2267,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-28",
       "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 4,
+      "watchlist_duration_days": 5,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2316,7 +2312,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-24",
       "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 8,
+      "watchlist_duration_days": 9,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2356,7 +2352,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-28",
       "latest_evidence_date": "2026-12-27",
-      "watchlist_duration_days": 4,
+      "watchlist_duration_days": 5,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2394,7 +2390,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-29",
       "latest_evidence_date": "2026-12-28",
-      "watchlist_duration_days": 3,
+      "watchlist_duration_days": 4,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2423,7 +2419,7 @@
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-30",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "미래대응기금이 실제로 돈을 굴리기 시작했다. 의미는?",
@@ -2434,12 +2430,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-30",
       "latest_evidence_date": "2026-12-29",
-      "watchlist_duration_days": 2,
+      "watchlist_duration_days": 3,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 미래대응기금의 자산 운용 개시(총 39.4조 원 중 채권 61.9%, 주식 15.2%, 단기자산 22.9%)로 국내 채권 24조 원·주식 6조 원 규모의 신규 수급이 발생함. 2027년까지 여유자금이 129.2조 원까지 확대될 전망이나, 메르가 지적한 바와 같이 소비용 자금 성격에 따라 2028년 이후 매도세로 전환될 리스크도 함께 관찰함.",
+      "observation_reason": "AI 해석: 미래대응기금 자산 운용 개시(채권 24조원·주식 6조원)로 신규 수급이 발생했으며, 2027년까지 여유자금 확대 기대와 2028년 이후 소비용 자금 성격에 따른 매도세 전환 리스크를 함께 관찰함.",
       "linked_signal_ids": [
         "sig_998a3b25a82f4fb8507934a72d8849f870a92df743b342c39e4797b6b0944a0f"
       ],
@@ -2474,7 +2470,7 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-30",
       "latest_evidence_date": "2026-12-29",
-      "watchlist_duration_days": 2,
+      "watchlist_duration_days": 3,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
@@ -2501,7 +2497,7 @@
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "중국의 일본 희토류 규제가 일으키는 나비효과",
@@ -2512,12 +2508,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-31",
       "latest_evidence_date": "2026-12-30",
-      "watchlist_duration_days": 1,
+      "watchlist_duration_days": 2,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 2026년 1월 중국의 대일 이중용도 물품(이트륨 포함) 수출통제 이후 일본향 산화이트륨 수출이 중단되며 재고 소진 및 공장 가동 중단 리스크가 제기됨. 허리펑 중국 부총리의 발언으로 사태 장기화가 예상됨에 따라 일본 고부가가치 소재·부품 기업의 생산 차질 여부와 수출허가·통관 정상화(무효화 조건) 시점을 관찰함.",
+      "observation_reason": "AI 해석: 중국의 대일 이중용도 물품(이트륨 포함) 수출통제 이후 일본향 산화이트륨 수출이 중단되며 재고 소진 및 공장 가동 중단 리스크가 제기됨. 허리펑 중국 부총리의 발언으로 사태 장기화가 예상됨에 따라 생산 차질 여부와 통관 정상화 시점을 관찰함.",
       "linked_signal_ids": [
         "sig_8268405dc41e48cb9e73d9a87e372d74efe21c71d698e8e0e40218afe381c89b"
       ],
@@ -2541,7 +2537,7 @@
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "중국의 일본 희토류 규제가 일으키는 나비효과",
@@ -2552,12 +2548,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-31",
       "latest_evidence_date": "2026-12-30",
-      "watchlist_duration_days": 1,
+      "watchlist_duration_days": 2,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 중국 내수(1kg당 9달러)와 역외 시장(1,150달러) 간 128배에 달하는 산화이트륨 가격 격차를 활용해, 중국 희토류 가공업체들이 기존 일본 기업이 장악하던 고급 세라믹·고부가가치 소재 시장에 진입할 수혜 가능성을 구조적 관점에서 관찰함.",
+      "observation_reason": "AI 해석: 중국 내수(1kg당 9달러)와 역외 시장(1,150달러) 간 128배 산화이트륨 가격 격차를 활용해 중국 가공업체들이 기존 일본이 장악하던 고급 세라믹·소재 시장에 진입할 구조적 수혜 가능성을 관찰함.",
       "linked_signal_ids": [
         "sig_7679b04bf027d19c88efc26560158a1b6900dad6a6d6a116570765b603e2a252"
       ],
@@ -2575,13 +2571,13 @@
       "archive_reason": null
     },
     {
-      "name": "중국 외 희토류 사업(호주, 미국 등)",
+      "name": "중국 외 희토류 사업(호주, 미국 등) ",
       "code": "",
       "market": "GLOBAL",
       "asset_type": "sector",
       "decision_actor": "AI",
       "basis": "섹터 분석",
-      "decision_date": "2026-12-31",
+      "decision_date": "2027-01-02",
       "evidence_posts": [
         {
           "title": "중국의 일본 희토류 규제가 일으키는 나비효과",
@@ -2592,12 +2588,12 @@
       "source_mentioned": true,
       "watchlist_entry_date": "2026-12-31",
       "latest_evidence_date": "2026-12-30",
-      "watchlist_duration_days": 1,
+      "watchlist_duration_days": 2,
       "portfolio_entry_date": null,
       "watchlist_closed_date": null,
       "status": "관심",
       "source_scope": "sector_only",
-      "observation_reason": "AI 해석: 중국의 수출통제와 역외 산화이트륨 가격 급등(1kg당 1,150달러)이 장기화될 경우 기존에 채산성 부족으로 추진되지 못했던 호주·미국 등 비중국 희토류 사업의 경제성이 확보될 수 있어 구조적 수혜 가능성을 관찰함.",
+      "observation_reason": "AI 해석: 중국의 수출통제와 역외 산화이트륨 가격 급등(1kg당 1,150달러) 장기화 시 호주·미국 등 비중국 희토류 사업의 경제성이 확보될 수 있어 구조적 수혜 가능성을 관찰함.",
       "linked_signal_ids": [
         "sig_fa11f93cca59e562127d582fe2f04a7997ffb47779481bbea118412422813676"
       ],
@@ -2611,6 +2607,53 @@
       "lifecycle_status": "active",
       "latest_material_signal_date": "2026-12-30",
       "expires_on": "2027-06-16",
+      "archived_date": null,
+      "archive_reason": null
+    },
+    {
+      "name": "ASML",
+      "code": "ASML",
+      "market": "US",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "basis": "종목 분석",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [
+        {
+          "title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+          "url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+          "published_date": "2027-01-01"
+        },
+        {
+          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
+          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-27"
+        }
+      ],
+      "source_mentioned": true,
+      "watchlist_entry_date": "2026-12-24",
+      "latest_evidence_date": "2027-01-01",
+      "watchlist_duration_days": 9,
+      "portfolio_entry_date": null,
+      "watchlist_closed_date": null,
+      "status": "관심",
+      "source_scope": "source_named_security",
+      "observation_reason": "AI 해석: 신규 글(2027-01-01)에서 SK하이닉스가 2025년 ASML 전 세계 DUV 매출(120억 유로)의 54%에 달하는 9조3천억원 규모 DUV 장비를 계약하며 강력한 수주 기반이 확인됨. 다만 기존에 확인된 미국의 MATCH법 통과(동맹국 수출규제·AS 통제) 및 중국의 희토류 포함 외국산 장비 수출통제 검토 리스크가 공존하므로 양면 요인을 함께 관찰함.",
+      "linked_signal_ids": [
+        "sig_2201832f47fbce348c74fab7c61ee60d14091ecba3daea58e1207efbe5bafc9d",
+        "sig_11aba3c70ff01f0d456cbd627582b350da2563f0adc1a0c0aa395ec4fc4a730b"
+      ],
+      "thesis_id": "thesis_34f7f833cdcbd69e7ecc5dbf",
+      "watchlist_kind": "cyclical",
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_2201832f47fbce348c74fab7c61ee60d14091ecba3daea58e1207efbe5bafc9d",
+        "sig_11aba3c70ff01f0d456cbd627582b350da2563f0adc1a0c0aa395ec4fc4a730b"
+      ],
+      "lifecycle_status": "active",
+      "latest_material_signal_date": "2027-01-01",
+      "expires_on": "2027-03-26",
       "archived_date": null,
       "archive_reason": null
     }
@@ -20874,19 +20917,388 @@
       ],
       "decision_model_id": "gemini-helium",
       "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "한화오션",
+      "code": "042660",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [
+        {
+          "title": "알래스카 LNG 프로젝트에 대해 알아보자",
+          "url": "https://blog.naver.com/ranto28/224428298482?fromRss=true&trackingCode=rss",
+          "published_date": "2026-10-01"
+        }
+      ],
+      "source_mentioned": false,
+      "previous_weight": 1.5,
+      "proposed_weight": 1.5,
+      "weight_source": "AI 제안",
+      "change_reason": "이번 분석 대상 글들에서 한화오션의 펀더멘털을 바꿀 신규 직접 근거가 없어 기존 1.5% 비중을 유지함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "글로벌 지정학 위기 및 미 알래스카 LNG 해상 인프라 수주 가능성 장기 보존.",
+      "current_entry_reason": "특수선/MRO 경쟁력에 기반한 새틀라이트 성장 포지션 지지.",
+      "key_risks": [
+        "조선 가공 인력 수급 병목 현상",
+        "알래스카 프로젝트 FID 추진 지연 가능성"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_10c2680e31c656ca8932e2c7",
+      "issuer_id": "KR_042660",
+      "theme_ids": [
+        "lng_infrastructure",
+        "defense_shipbuilding"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.6,
+        "causality": 0.6,
+        "catalyst": 0.5,
+        "confirmation": 0.5,
+        "invalidation": 0.6,
+        "recency": 0.3
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_801c6b21e36a044835339691ccadb7cc6de20303a7db303fadf7932baee6c88f"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "삼성전자",
+      "code": "005930",
+      "market": "KR",
+      "asset_type": "stock",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "종목 분석",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [
+        {
+          "title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+          "url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+          "published_date": "2027-01-01"
+        },
+        {
+          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
+          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-27"
+        },
+        {
+          "title": "삼성전자와 SK하이닉스가 12월 31일을 신경 쓰는 이유",
+          "url": "https://blog.naver.com/ranto28/224527449434?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 1.5,
+      "proposed_weight": 1.5,
+      "weight_source": "AI 제안",
+      "change_reason": "신규 글(2027-01-01)에서 SK하이닉스의 공격적 노광장비 증설과 대비되는 보수적 전략으로 언급되었으나 비중을 변경할 직접 실적·수급 근거는 없어 1.5%를 유지함.",
+      "allocation_role": "core",
+      "source_scope": "source_named_security",
+      "investment_rationale": "DRAM 과점 체제의 주주환원 재원과 정밀 파운드리 공정 확장성, 상대적으로 보수적인 설비투자 기조에 따른 리스크 관리 역량 보유.",
+      "current_entry_reason": "국내 테크 코어 포지션으로서 밸류에이션 하단 지지 매력 유효.",
+      "key_risks": [
+        "대중 반도체 장비 통제 장기화 및 시안 공장 연례 허가 범위 제한 리스크",
+        "미국 MATCH법 시행 및 중국의 희토류·반도체 장비 맞대응에 따른 노광장비 수급·유지보수 불확실성",
+        "중국의 이트륨 수출통제 장기화에 따른 반도체 식각 장비 코팅용 소모품 가격 급등 및 일본산 부품·소재 수급 차질 가능성",
+        "낸드 가격 하락 사이클 진입 및 중국 YMTC 추격",
+        "경쟁사(SK하이닉스)의 공격적 증설 성공 시 시장 점유율 열위 가능성"
+      ],
+      "linked_insight_ids": [
+        "INSIGHT-20270102-1",
+        "INSIGHT-20270102-2"
+      ],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_d440cb53229e025ace44361f",
+      "issuer_id": "KR_005930",
+      "theme_ids": [
+        "memory_semiconductor",
+        "supply_chain_geopolitics"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.6,
+        "causality": 0.7,
+        "catalyst": 0.5,
+        "confirmation": 0.6,
+        "invalidation": 0.6,
+        "recency": 0.9
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_ad2170fd380757f5f112202a0ac941ea2eacfc278ef655d2d973541fbde830df"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 2차전지산업",
+      "code": "305720",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [],
+      "source_mentioned": false,
+      "previous_weight": 5.0,
+      "proposed_weight": 5.0,
+      "weight_source": "AI 제안",
+      "change_reason": "이번 분석 대상 글들에서 2차전지 산업 관련 신규 근거가 없어 기존 5.0% 비중을 변경하지 않고 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "메이저 배터리 제조업체의 글로벌 무역 제재 방어 기제 및 규제 보조금 혜택 유효.",
+      "current_entry_reason": "핵심 셀 업체의 구조적 과점력 관망.",
+      "key_risks": [
+        "전기차 수요 회복 속도 지연",
+        "원자재 유통 가격 하락 우려"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_f1681dfea0bd6980c0e2330c",
+      "issuer_id": "KR_ETF_305720",
+      "theme_ids": [
+        "battery",
+        "ess"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.4,
+        "confirmation": 0.4,
+        "invalidation": 0.5,
+        "recency": 0.2
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_3de60dd2e605343b1d57923b550b5dfa91c3e238ae725c4ed35cfa17bc3e3c0b"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 은행",
+      "code": "091170",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [
+        {
+          "title": "한국은행 적립금을 서민금융 지원에 활용한다고?",
+          "url": "https://blog.naver.com/ranto28/224531155030?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-26"
+        },
+        {
+          "title": "금융권에 폭탄 하나가 터지나? (feat 대부업) ",
+          "url": "https://blog.naver.com/ranto28/224526127229?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-22"
+        }
+      ],
+      "source_mentioned": false,
+      "previous_weight": 7.0,
+      "proposed_weight": 7.0,
+      "weight_source": "AI 제안",
+      "change_reason": "이번 분석 대상 글들에서 국내 은행업과 관련된 신규 근거가 없어 기존 7.0% 비중을 변경하지 않고 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "고금리 장기화 수혜에 따른 순이자마진 방어 및 안정적인 연간 배당 지지 매력.",
+      "current_entry_reason": "매파적 통화정책 사이클에서 자산 방어력 지속 주시.",
+      "key_risks": [
+        "가계 및 자영업 차주 대손 부담 증가",
+        "금융당국의 예대금리 차 규제 및 수수료 통제",
+        "2027년 전세대출 보증비율 축소에 따른 여신 성장 둔화",
+        "대부업체 대출채권 중복담보 의혹 확산에 따른 금융권 익스포저 리스크"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_8c72c1f9e05e65107ff54127",
+      "issuer_id": "KR_ETF_091170",
+      "theme_ids": [
+        "kr_banks",
+        "rates"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.4,
+        "confirmation": 0.5,
+        "invalidation": 0.6,
+        "recency": 0.4
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_2d653a55b8db675f42bf0499d05631af76cc1fb1747bb6a4ddb006be38d28c01"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "KODEX 은선물(H) ",
+      "code": "233160",
+      "market": "KR",
+      "asset_type": "etf",
+      "decision_actor": "AI",
+      "action": "보유",
+      "basis": "이전 판단 유지",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [],
+      "source_mentioned": false,
+      "previous_weight": 3.0,
+      "proposed_weight": 3.0,
+      "weight_source": "AI 제안",
+      "change_reason": "이번 분석 대상 글들에서 원자재 및 실물 은 수요 관련 신규 근거가 없어 기존 3.0% 비중을 변경하지 않고 보유함.",
+      "allocation_role": "satellite",
+      "source_scope": "previous_decision",
+      "investment_rationale": "AI 하드웨어 데이터센터 전극용 실물 은의 수급 불균형 수혜.",
+      "current_entry_reason": "산업용 대체재 전환 장벽이 지속되는 동인 확인 관망.",
+      "key_risks": [
+        "고금리 장기화에 따른 원자재 단기 변동성",
+        "은 박막 정밀 가공 기술 도입에 따른 세대당 사용량 축소",
+        "AI 데이터센터 사업자의 자금조달 여건 악화 시 증설 속도 둔화 가능성"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_2a0301e7cc713d74708d03be",
+      "issuer_id": "KR_ETF_233160",
+      "theme_ids": [
+        "silver",
+        "ai_datacenter"
+      ],
+      "country_code": "KR",
+      "quality_components": {
+        "explicitness": 0.5,
+        "causality": 0.6,
+        "catalyst": 0.5,
+        "confirmation": 0.4,
+        "invalidation": 0.5,
+        "recency": 0.2
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "AI_INFERRED",
+      "origin_signal_ids": [
+        "sig_39123850642707242596d046adaa2a15235ed6a86bf25477b55ae5a80d9efd97"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
+    },
+    {
+      "name": "미국국채 10년물",
+      "code": "IEF",
+      "market": "US",
+      "asset_type": "etf",
+      "decision_actor": "메르",
+      "action": "보유",
+      "basis": "직접 발언",
+      "decision_date": "2027-01-02",
+      "evidence_posts": [
+        {
+          "title": "연준과 재무부의 돈풀기 합동작전이?",
+          "url": "https://blog.naver.com/ranto28/224517161047?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-15"
+        },
+        {
+          "title": "연준이 다시 돈을 푸는 이유가 뭘까? (feat 유동성, RMP",
+          "url": "https://blog.naver.com/ranto28/224515834052?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-14"
+        },
+        {
+          "title": "미국 국채가 돌아왔다. 하지만, 큰 돈이 움직인 곳은?",
+          "url": "https://blog.naver.com/ranto28/224509383397?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-08"
+        }
+      ],
+      "source_mentioned": true,
+      "previous_weight": 10.0,
+      "proposed_weight": 10.0,
+      "weight_source": "메르 직접 발언 기반",
+      "change_reason": "이번 분석 대상 글들에서 미국국채 10년물 관련 신규 변동 근거가 없으며, 메르 직접 매수 포지션 10.0%를 유지함.",
+      "allocation_role": "defensive",
+      "source_scope": "blogger_trade_disclosure",
+      "investment_rationale": "고금리 상단 영역에서의 무위험 수익률 매력 및 대형 해외 기관의 탄탄한 간접 입찰 수요.",
+      "current_entry_reason": "블로거 직접 매수 진입 공개 및 국채 시장의 강한 하방 안정성 확인.",
+      "key_risks": [
+        "미 재무부의 추가 대규모 국채 발행 재개",
+        "고용지표 재반등 시 금리 상승 압력"
+      ],
+      "linked_insight_ids": [],
+      "linked_signal_ids": [],
+      "thesis_id": "thesis_d3aae23cef640ebed20cabc4",
+      "issuer_id": "US_ETF_IEF",
+      "theme_ids": [
+        "us_treasury",
+        "defensive"
+      ],
+      "country_code": "US",
+      "quality_components": {
+        "explicitness": 0.9,
+        "causality": 0.7,
+        "catalyst": 0.6,
+        "confirmation": 0.8,
+        "invalidation": 0.6,
+        "recency": 0.4
+      },
+      "provenance_status": "verified",
+      "origin_signal_type": "MER_THESIS",
+      "origin_signal_ids": [
+        "sig_f904b181e5b67eb50578581acbbf04c179ef8af0019f47d0ed3651024f2e4266"
+      ],
+      "decision_model_id": "gemini-helium",
+      "rejected_linked_signal_ids": []
     }
   ],
   "insights": [
     {
-      "id": "INSIGHT-20261231-1",
-      "title": "중국의 대일 이트륨(희토류) 수출통제와 128배 역외 가격 격차의 산업 파급효과",
-      "summary": "산화이트륨(Y2O3)은 반도체 식각 장비 내부 코팅, 항공기 엔진 열차폐 코팅, AI 데이터센터용 가스발전소 터빈에 필수적인 소모성 소재로 중국이 전 세계 생산능력의 90% 이상을 점유함. 2026년 1월 중국이 이중용도 물품 수출통제를 발표한 이후 일본향 수출이 사실상 중단되었으며(2024년 중국 수출 대상국 1위 일본, 2위 미국, 3위 네덜란드, 4위 한국), FT는 일본 재고가 수개월 내 바닥날 수 있다고 보도함. 아거스 기준 산화이트륨 가격은 중국 내수 1kg당 9달러 대비 역외 1,150달러로 128배 격차가 발생함. 2026년 12월 21일 허리펑 중국 부총리가 '정치와 경제는 무관하지 않다'고 언급해 사태 장기화가 예상됨.",
-      "investment_implication": "AI 해석: 단기적으로는 원재료 확보가 어려운 일본 고부가가치 소재·부품 기업의 가동 중단 리스크가 부각되는 반면, 구조적으로는 중국 희토류 가공·소재 기업의 원가 경쟁력을 통한 고급 세라믹·소재 시장 진입 기회와 중국 외 지역(호주·미국 등) 희토류 프로젝트의 경제성 개선이 기대됨. 한국이 중국산 산화이트륨 4위 수입국이고 반도체 식각 장비 코팅에 필수적인 만큼, 기존 반도체 보유 종목(삼성전자, SK하이닉스)의 비중은 유지하되 간접 공급망 리스크로 추적 관찰함.",
+      "id": "INSIGHT-20270102-1",
+      "title": "SK하이닉스 9.3조원 구형 DUV 발주가 확인한 EUV 시대의 병목 구조와 공격적 증설 베팅",
+      "summary": "SK하이닉스는 2026년 12월 30일 네덜란드 ASML로부터 DUV 노광장비를 9조3,134억7,780만원(약 65억3천만 유로, 자산총액 대비 5.3%, 취득예정일 2028-12-31)에 취득한다고 공시함. 이는 ASML의 2025년 전 세계 DUV 매출(120억 유로)의 54%에 달하는 규모임. 반도체 공정은 미세 배선에 EUV(대당 3,480억원), 일반 회로·굵은 전원선에 DUV(대당 619억원)를 병행 사용하므로 증설 시 EUV만 늘리면 DUV 병목이 발생해 동반 확보가 필수적임. SK하이닉스는 2026년 3월 EUV 12조원에 이어 12월 DUV 9.3조원까지 1년간 21조원 이상의 노광장비를 공시하며 보수적인 삼성전자와 대비되는 풀스윙 증설에 나섬.",
+      "investment_implication": "AI 해석: ASML의 경우 미중 양측의 규제 리스크(MATCH법 및 중국 희토류 수출통제 검토)에도 불구하고 SK하이닉스 단일 계약만으로 2025년 글로벌 DUV 매출의 절반을 넘는 강력한 수주 기반이 확인됨. SK하이닉스는 메모리 업황 호조 시 높은 레버리지 효과가 기대되나 대규모 설비투자에 따른 사이클 하강 및 현금흐름 부담도 동반되는 혼합 요인이므로 기존 비중(5.0%)을 유지하며 수급 및 업황을 점검함. 삼성전자는 상대적으로 보수적 증설 기조를 유지 중인 점이 대비됨.",
+      "evidence_posts": [
+        {
+          "title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+          "url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+          "published_date": "2027-01-01"
+        }
+      ],
+      "related_decision_codes": [
+        "000660",
+        "005930",
+        "ASML"
+      ]
+    },
+    {
+      "id": "INSIGHT-20270102-2",
+      "title": "중국의 대일 이트륨(희토류) 수출통제 장기화와 글로벌 공급망 파급효과",
+      "summary": "산화이트륨(Y2O3)은 반도체 식각 장비 코팅, 항공기 엔진 열차폐, AI 데이터센터 가스발전소 터빈의 필수 소모품으로 중국이 생산능력의 90% 이상을 점유함. 2026년 1월 중국의 대일 이중용도 물품 수출통제 이후 일본향 수출이 사실상 중단되었으며, 산화이트륨 가격은 중국 내수 1kg당 9달러 대비 역외 1,150달러로 128배 격차가 발생함. 허리펑 중국 부총리의 '정치와 경제는 무관하지 않다'는 발언으로 장기화 가능성이 높아짐.",
+      "investment_implication": "AI 해석: 일본 고부가가치 소재·부품 기업의 생산 차질 리스크가 커지는 반면, 중국 희토류 가공업체의 고급 세라믹 시장 진입 기회와 호주·미국 등 비중국 희토류 사업의 채산성 개선이 기대됨. 한국이 중국산 산화이트륨 4위 수입국인 만큼 국내 메모리 보유 종목(삼성전자, SK하이닉스)의 소모품 조달 비용·공급망 리스크로 추적 관찰함.",
       "evidence_posts": [
         {
           "title": "중국의 일본 희토류 규제가 일으키는 나비효과",
           "url": "https://blog.naver.com/ranto28/224536237512?fromRss=true&trackingCode=rss",
           "published_date": "2026-12-30"
+        },
+        {
+          "title": "미국 반도체 vs 중국 희토류 전쟁이 다시 시작되나?",
+          "url": "https://blog.naver.com/ranto28/224532313154?fromRss=true&trackingCode=rss",
+          "published_date": "2026-12-27"
         }
       ],
       "related_decision_codes": [
@@ -35232,21 +35644,88 @@
       "created_at": "2026-12-31T06:26:30.637163",
       "source_classification": "DIRECTIONAL_THESIS",
       "signal_id": "sig_fa11f93cca59e562127d582fe2f04a7997ffb47779481bbea118412422813676"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224539637156",
+      "post_title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+      "post_url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+      "published_date": "2027-01-01",
+      "evidence_text": "83. 네덜란드의 ASML로부터 DUV 장비를 9조3천억원어치 구입하겠다는 내용이었음.",
+      "evidence_sha256": "0afb9cf87f7a5403e303205a37ab31cedc4543d799d62ea01f823fdfb6f5740b",
+      "entity": {
+        "name": "ASML",
+        "code": "",
+        "market": "",
+        "asset_type": "stock"
+      },
+      "direction": "bullish",
+      "horizon": {
+        "min_days": 20,
+        "max_days": 180
+      },
+      "catalysts": [
+        "SK하이닉스 DUV 장비 9조3천억원(65억3천만유로) 규모 공급 계약"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_34f7f833cdcbd69e7ecc5dbf",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-helium",
+      "created_at": "2027-01-02T06:42:31.565128",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_2201832f47fbce348c74fab7c61ee60d14091ecba3daea58e1207efbe5bafc9d"
+    },
+    {
+      "signal_type": "MER_THESIS",
+      "post_id": "224539637156",
+      "post_title": "SK하이닉스가 20년된 구형 DUV를 9조원어치나 사는 비밀",
+      "post_url": "https://blog.naver.com/ranto28/224539637156?fromRss=true&trackingCode=rss",
+      "published_date": "2027-01-01",
+      "evidence_text": "한 줄 코멘트. 2026년 3월 EUV 12조원에 이어 12월 DUV 9조3천억원까지, 하이닉스가 1년간 공시한 노광장비만 21조원이 넘음. SK하이닉스는 메모리 반도체 증설에 상당히 공격적으로 나오는 것 같음. 방망이를 짧게 잡고 끊어 치는 삼전에 비해서 하이닉스는 방망이를 길게 잡고 풀스윙을 하는 느낌임. 잘 맞으면 홈런인데, 부담도 그만큼 큰 베팅방법임.",
+      "evidence_sha256": "279029d7b66ded60865a6b8b8a8d7ac2073e2a23c2ed93c8c19da6ac6621c132",
+      "entity": {
+        "name": "SK하이닉스",
+        "code": "",
+        "market": "",
+        "asset_type": "stock"
+      },
+      "direction": "neutral",
+      "horizon": {
+        "min_days": 20,
+        "max_days": 180
+      },
+      "catalysts": [
+        "1년간 21조원 이상의 노광장비(EUV 12조원, DUV 9조3천억원) 공시 및 메모리 증설"
+      ],
+      "invalidation_conditions": [],
+      "thesis_id": "thesis_c1e83d7cc350ebb6d58255f7",
+      "parent_signal_ids": [],
+      "created_by": "gemini-summary-host-verified",
+      "model_id": "gemini-helium",
+      "created_at": "2027-01-02T06:42:31.565128",
+      "source_classification": "DIRECTIONAL_THESIS",
+      "signal_id": "sig_33b028d7230814d152e9ed0be397c7ba53a73330dd65f10d5e31879985bc1278"
     }
   ],
   "last_watchlist_changes": {
-    "date": "2027-01-01",
-    "added": [],
-    "updated": [],
+    "date": "2027-01-02",
+    "added": [
+      "thesis_34f7f833cdcbd69e7ecc5dbf"
+    ],
+    "updated": [
+      "thesis_b2fe3b7dbfe82bd00417ed2d",
+      "thesis_1dbc40c101ab9913fe1b5fad",
+      "thesis_9971c78d5319c976992f5bac",
+      "thesis_54ce0be5dd57f201081c6aba",
+      "thesis_533f58ce3c5ad40f0679879b"
+    ],
     "promoted": [],
     "rejected": [],
-    "expired": [
-      "thesis_a411257e00057fce0d56b8a9",
-      "thesis_2330f2a55673ca0e287e77de"
-    ],
+    "expired": [],
     "archived": []
   },
-  "last_rebalanced_date": "2026-12-26",
+  "last_rebalanced_date": "2027-01-02",
   "admin_review_queue": [
     {
       "queue_id": "admin-2026-07-15-stock:KR:006220",
